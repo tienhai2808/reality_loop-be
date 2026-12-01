@@ -1,5 +1,4 @@
 using Application.Common.Exceptions;
-using Application.LearningProgress.Models;
 
 namespace Application.LearningProgress.Validation;
 
@@ -15,7 +14,7 @@ internal static class LearningProgressValidation
         if (value < 0) throw new RequestValidationException("Version must be non-negative; use 0 only for an item that has not been started.");
     }
 
-    public static void Status(WritingSystemItemLearningState? value)
+    public static void Status<TEnum>(TEnum? value) where TEnum : struct, Enum
     {
         if (value.HasValue && !Enum.IsDefined(value.Value))
             throw new RequestValidationException("Unknown learning progress status.");

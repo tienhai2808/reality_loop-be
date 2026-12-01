@@ -29,6 +29,7 @@ public static class DependencyInjection
     {
         services.AddDatabase(configuration);
         services.AddScoped<IWritingSystemItemProgressRepository, WritingSystemItemProgressRepository>();
+        services.AddScoped<IGrammarPointProgressRepository, GrammarPointProgressRepository>();
         services.AddScoped<IWritingSystemPracticeRepository, WritingSystemPracticeRepository>();
         services.AddScoped<IHandwritingRepository, HandwritingRepository>();
         services.AddScoped<IVocabularyLearningRepository, VocabularyLearningRepository>();

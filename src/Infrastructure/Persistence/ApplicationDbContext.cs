@@ -52,6 +52,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<GrammarPoint> GrammarPoints => Set<GrammarPoint>();
     public DbSet<GrammarPointTranslation> GrammarPointTranslations => Set<GrammarPointTranslation>();
 
+    public DbSet<GrammarPointProgress> GrammarPointProgress => Set<GrammarPointProgress>();
+
     public DbSet<GrammarExercise> GrammarExercises => Set<GrammarExercise>();
     public DbSet<GrammarExerciseTranslation> GrammarExerciseTranslations => Set<GrammarExerciseTranslation>();
     public DbSet<GrammarPracticeSession> GrammarPracticeSessions => Set<GrammarPracticeSession>();

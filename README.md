@@ -20,7 +20,7 @@ src/
     Users/                          User, OAuthAccount, Session, RefreshToken và invariant
     AI/                             AiConnection, provider/status/failure enum và invariant
     LearningProfiles/               Profile theo ngôn ngữ và lựa chọn profile hiện tại
-    LearningProgress/               Tiến độ học từng chữ theo profile và invariant
+    LearningProgress/               Tiến độ học từng chữ và điểm ngữ pháp theo profile
     WritingSystemPractice/          Lượt luyện bảng chữ, đề snapshot và câu trả lời duy nhất
     Handwriting/                    Mẫu nét theo revision, lượt nộp và feedback immutable
     Languages/                      Danh mục ngôn ngữ và bản dịch
@@ -78,7 +78,7 @@ src/
       Validation/                   ID, input và due cursor
     LearningProgress/
       Commands/                     Ghi nhận học/hoàn thành/học lại có version
-      Queries/                      Summary, page và tiến độ từng chữ
+      Queries/                      Tổng quan, page và chi tiết tiến độ bảng chữ/ngữ pháp
       Models/                       Read model gồm NotStarted và DTO
     WritingSystemPractice/
       Commands/                     Tạo lượt, nộp đáp án và bỏ lượt có version
@@ -164,6 +164,7 @@ src/
     appsettings.json
 docs/                               Tài liệu tích hợp và vận hành
 tests/
+  GrammarProgress.Tests/            Domain/EF/PostgreSQL/HTTP, trạng thái, query budget và concurrency
   GrammarPractice.Tests/            Domain/EF/PostgreSQL/HTTP, bản chụp đề, query budget và concurrency
   Grammar.Tests/                    Domain/EF/PostgreSQL/HTTP, locale, cursor và query budget
   AiSetup.Tests/                    Console runner AI; PostgreSQL checks bật qua biến môi trường
@@ -465,6 +466,8 @@ riêng (0–1023). User-secrets chỉ là nguồn cấu hình cho development.
 
 ## Tài liệu chi tiết
 
+- [API tiến độ ngữ pháp và tích hợp FE](docs/grammar-progress-api.md) gồm 4 endpoint, action/version, filter/cursor và cách ghép catalog/luyện tập.
+- [Model và DB tiến độ ngữ pháp](docs/grammar-progress-model.md) gồm field, trạng thái học, version, constraints và migration.
 - [API luyện ngữ pháp và tích hợp FE](docs/grammar-practice-api.md) gồm 6 endpoint, payload, feedback, version, query budget và luồng màn hình.
 - [Model, DB và seed luyện ngữ pháp](docs/grammar-practice-model.md) gồm bốn bảng, bản chụp đề, version, transaction và 200 câu Nhật/Đức.
 - [Dữ liệu học tiếng Đức và seed đa ngôn ngữ](docs/german-seed-content.md) gồm phạm vi nội dung, migration, audio và cách tích hợp FE.

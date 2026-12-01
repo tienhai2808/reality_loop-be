@@ -22,6 +22,10 @@ using Application.WritingSystemPractice.Commands.AbandonWritingSystemPracticeSes
 using Application.WritingSystemPractice.Queries.GetWritingSystemPracticeSession;
 using Application.WritingSystemPractice.Queries.GetWritingSystemPracticeSessions;
 using Application.LearningProgress.Commands.RecordWritingSystemItemProgress;
+using Application.LearningProgress.Commands.RecordGrammarPointProgress;
+using Application.LearningProgress.Queries.GetGrammarPointProgress;
+using Application.LearningProgress.Queries.GetGrammarPointProgressPage;
+using Application.LearningProgress.Queries.GetGrammarProgressSummary;
 using Application.LearningProgress.Queries.GetWritingSystemItemProgress;
 using Application.LearningProgress.Queries.GetWritingSystemItemProgressPage;
 using Application.LearningProgress.Queries.GetWritingSystemProgressSummary;
@@ -129,6 +133,10 @@ public static class DependencyInjection
         services.AddScoped<GetPronunciationRuleQueryHandler>();
         services.AddScoped<GetPronunciationExamplesQueryHandler>();
         services.AddScoped<RecordWritingSystemItemProgressCommandHandler>();
+        services.AddScoped<RecordGrammarPointProgressCommandHandler>();
+        services.AddScoped<GetGrammarPointProgressQueryHandler>();
+        services.AddScoped<GetGrammarPointProgressPageQueryHandler>();
+        services.AddScoped<GetGrammarProgressSummaryQueryHandler>();
         services.AddScoped<GetWritingSystemItemProgressQueryHandler>();
         services.AddScoped<GetWritingSystemItemProgressPageQueryHandler>();
         services.AddScoped<GetWritingSystemProgressSummaryQueryHandler>();

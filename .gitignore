@@ -30,4 +30,6 @@ docs/*
 !docs/grammar-api.md
 !docs/grammar-practice-model.md
 !docs/grammar-practice-api.md
+!docs/grammar-progress-model.md
+!docs/grammar-progress-api.md
 .idea/

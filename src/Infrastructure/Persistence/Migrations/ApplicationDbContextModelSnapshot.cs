@@ -16971,6 +16971,78 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.LearningProgress.GrammarPointProgress", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<long>("GrammarPointId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("grammar_point_id");
+
+                    b.Property<DateTimeOffset>("LastStudiedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_studied_at");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasDefaultValue("Learning")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GrammarPointId")
+                        .HasDatabaseName("ix_grammar_point_progress_grammar_point_id");
+
+                    b.HasIndex("LearningProfileId", "GrammarPointId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_grammar_point_progress_profile_id_point_id");
+
+                    b.ToTable("grammar_point_progress", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_grammar_point_progress_completion_state", "(status = 'Learning' AND completed_at IS NULL)\nOR (status = 'Completed' AND completed_at IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_grammar_point_progress_completion_time", "completed_at IS NULL OR (completed_at >= created_at AND completed_at <= last_studied_at)");
+
+                            t.HasCheckConstraint("ck_grammar_point_progress_positive_ids", "id > 0 AND learning_profile_id > 0 AND grammar_point_id > 0");
+
+                            t.HasCheckConstraint("ck_grammar_point_progress_status", "status IN ('Learning', 'Completed')");
+
+                            t.HasCheckConstraint("ck_grammar_point_progress_study_time", "last_studied_at >= created_at AND last_studied_at <= updated_at");
+
+                            t.HasCheckConstraint("ck_grammar_point_progress_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_grammar_point_progress_version", "version > 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.LearningProgress.WritingSystemItemProgress", b =>
                 {
                     b.Property<long>("Id")
@@ -45550,6 +45622,21 @@ namespace Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("UserId", "ActiveProfileId")
                         .HasPrincipalKey("UserId", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningProgress.GrammarPointProgress", b =>
+                {
+                    b.HasOne("Domain.Grammar.GrammarPoint", null)
+                        .WithMany()
+                        .HasForeignKey("GrammarPointId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
