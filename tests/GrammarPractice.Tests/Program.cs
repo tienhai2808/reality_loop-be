@@ -13,5 +13,6 @@ if (new NpgsqlConnectionStringBuilder(database).Database != "grammar_practice_te
     throw new InvalidOperationException("Only an isolated database named grammar_practice_tests is allowed.");
 await DatabaseChecks.RunAsync(database);
 Console.WriteLine($"Passed {Check.Count} Domain/EF/PostgreSQL checks.");
+await SeedExpansionChecks.RunAsync(database);
 await ApiChecks.RunAsync(database);
 Console.WriteLine($"Passed {Check.Count} Domain/EF/PostgreSQL/HTTP checks.");

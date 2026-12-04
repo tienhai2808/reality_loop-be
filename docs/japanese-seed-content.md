@@ -10,13 +10,28 @@ Các số lượng trong tài liệu này chỉ tính bộ Nhật. Hệ thống 
 | Mục bảng chữ | 208, mỗi bảng 104 mục |
 | Cách đọc | 208, theo Hepburn |
 | Mẫu luyện viết | 208, mỗi mục một mẫu revision 1 |
-| Quy tắc phát âm | 12 với 24 bản dịch |
+| Quy tắc phát âm/cách đọc | 54 với 108 bản dịch, gồm quy tắc số, lịch, giờ và chủ đề đời sống |
 | Ví dụ phát âm | 60 |
-| Từ vựng | 200 từ, 202 nghĩa, 404 bản dịch |
+| Từ vựng | 667 entry, 669 nghĩa, 1338 bản dịch |
 | Ngữ pháp | 50 điểm, 100 bản dịch |
-| Audio đóng gói | 71 MP3, 2.13 MB, phủ 142 mục kana đơn |
+| Câu hỏi luyện ngữ pháp | 500 câu, 1000 bản dịch Việt/Anh, phủ 50/50 điểm |
+| Chủ đề Số đếm | 58 mục bảng tra, 6 nhóm quy tắc, bài luyện 5–10 câu |
+| Chủ đề Lịch | 69 mục bảng tra, 6 nhóm quy tắc |
+| Chủ đề Giờ | 98 mục bảng tra, 6 nhóm quy tắc |
+| Chủ đề đời sống | Giá tiền 36, tuổi 104, điện thoại 31, cách đếm 106 mục |
+| Audio đóng gói | 803 MP3: 71 người thật, 732 tổng hợp; phủ 208 reading, 60 ví dụ và 667 entry |
 
 ## Phạm vi nội dung
+
+Chủ đề `numbers` bổ sung bảng tra và cách ghép số theo
+[model/API chủ đề học cơ bản](learning-topics-api.md). Bộ từ cũ được giữ nguyên, 45 từ số còn thiếu
+được bổ sung qua migration `20261202113624_AddNumberLearningTopics`.
+
+Migration `20261201151449_ExpandJapaneseGrammarExercises` bổ sung đợt đầu 100 câu và 200 bản dịch
+cho 10 điểm tiếp theo, SortOrder 10–19. Nội dung gồm thời điểm với に, nơi hành động với で,
+あります/います, tính từ い và な, bổ nghĩa danh từ và thích/không thích.
+Mỗi điểm có 10 câu, sử dụng được ngay qua options và create session của API luyện ngữ pháp.
+Độ phủ và quy tắc rollback nằm trong [tài liệu seed luyện ngữ pháp](grammar-practice-model.md).
 
 Mỗi bảng có 46 chữ cơ bản, 25 âm đục/bán đục và 33 âm ghép với ya/yu/yo thông dụng.
 Code `kana-r*` cũ giữ nguyên. Code mới dùng `kana-voiced-*` và `kana-contracted-*`.
@@ -68,13 +83,12 @@ Audio được upload và gắn URL bằng lệnh khởi tạo đã có, sau khi
 dotnet run --project src/Api --no-launch-profile -- --environment Development --initialize-foundation-audio
 ```
 
-Lệnh kiểm tra 71 file embedded cùng metadata/checksum, áp migration, upload/xác minh object rồi cập nhật
-142 reading trong transaction. Những ví dụ phát âm có nội dung đúng một kana đã ghi âm cũng được gắn
-bản ghi tương ứng. URL do người quản trị tự gắn được giữ lại. Chạy lại lệnh không tạo bản ghi catalog trùng
-hoặc tăng Version của các URL đã đúng. Mapping chỉ xét những kana có bản ghi trong manifest.
-
-66 mục âm ghép, ví dụ từ/câu và 200 từ vựng chưa có bộ audio tương ứng đầy đủ.
-AudioUrl của những mục chưa có bản ghi được để null. Bộ âm đơn không được ghép lại thành audio từ/câu.
+Lệnh kiểm tra mọi file embedded, mapping và checksum, áp migration, upload/xác minh object rồi
+cập nhật URL trong transaction. Bộ Nhật hiện có audio cho đủ 208 reading, 60 ví dụ phát âm và
+667 vocabulary entry. Giữ 71 bản ghi người thật, bổ sung 732 file tổng hợp bằng Open JTalk.
+Các âm ghép và từ/câu được tổng hợp từ văn bản khớp, không ghép âm từ tên chữ cái.
+URL tùy chỉnh được giữ lại; chạy lại không tăng Version khi URL đã đúng.
+Chi tiết nguồn, giấy phép và lệnh BE ở [bộ seed đầy đủ](seed-completion.md).
 
 Hướng dẫn cấu hình bucket và public URL nằm trong tài liệu audio hiện có. [Khởi tạo audio R2](foundation-audio-seeding.md)
 
@@ -122,3 +136,8 @@ Lần kiểm chứng ngày 07/11/2026 đã build thành công và chạy qua sá
 Grammar (kèm seed và audio), Vocabulary, VocabularyLearning, Handwriting, WritingSystemPractice và
 LearningProgress. PostgreSQL chạy trong container test biệt lập. Audio kiểm tra bằng toàn bộ file thật
 với S3 giả lập và DB thật, chưa kiểm chứng bucket R2 thực tế của môi trường triển khai.
+
+## Thời gian và lịch
+
+Có thêm chủ đề `calendar` với 69 mục và `clock-time` với 98 mục, mỗi chủ đề có 6 quy tắc.
+Chi tiết phạm vi, migration, nguồn và ghép FE ở [time-and-calendar-content.md](time-and-calendar-content.md).

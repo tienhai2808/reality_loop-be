@@ -3,6 +3,7 @@ using Domain.Users;
 using Domain.AI;
 using Domain.LearningProfiles;
 using Domain.LearningProgress;
+using Domain.LearningTopics;
 using Domain.WritingSystemPractice;
 using Domain.Languages;
 using Domain.WritingSystems;
@@ -29,6 +30,10 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<Language> Languages => Set<Language>();
     public DbSet<LanguageTranslation> LanguageTranslations => Set<LanguageTranslation>();
+    public DbSet<LearningTopic> LearningTopics => Set<LearningTopic>();
+    public DbSet<LearningTopicTranslation> LearningTopicTranslations => Set<LearningTopicTranslation>();
+    public DbSet<LearningTopicItem> LearningTopicItems => Set<LearningTopicItem>();
+    public DbSet<LearningTopicRule> LearningTopicRules => Set<LearningTopicRule>();
     public DbSet<WritingSystem> WritingSystems => Set<WritingSystem>();
     public DbSet<WritingSystemTranslation> WritingSystemTranslations => Set<WritingSystemTranslation>();
     public DbSet<WritingSystemItem> WritingSystemItems => Set<WritingSystemItem>();

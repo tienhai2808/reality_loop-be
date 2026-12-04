@@ -87,13 +87,42 @@ internal static class ApiChecks
         var empty = await Read<GrammarPracticeSessionPage>(await Send("GET", Sessions, queries: 2));
         Check.That(empty.Items.Count == 0 && empty.NextCursor is null, "Owned empty history returns an empty page.");
         var options = await Read<GrammarPracticeOptionsDto>(await Send("GET", Root + "/options", queries: 1));
-        Check.That(options.LanguageCode == "ja" && options.ExplanationLanguage == "vi" && options.AvailableQuestionCount == 100 &&
-            options.GrammarPoints.Count == 10 && options.MinQuestionCount == 5 && options.MaxQuestionCount == 10,
+        Check.That(options.LanguageCode == "ja" && options.ExplanationLanguage == "vi" && options.AvailableQuestionCount == 500 &&
+            options.GrammarPoints.Count == 50 && options.MinQuestionCount == 5 && options.MaxQuestionCount == 10,
             "Japanese options reflect the actual eligible seed questions and limits.");
         Check.That(options.GrammarPoints.All(point => point.TranslationLocale == "vi" && !point.IsTranslationFallback && point.AvailableQuestionCount == 10),
             "Point names follow the profile explanation language.");
+        foreach (var code in new[] { "time-ni", "action-location-de", "existence-arimasu", "existence-imasu", "i-adjectives",
+            "i-adjective-negation", "i-adjective-past", "na-adjectives", "adjective-noun", "likes-dislikes" })
+        {
+            var detail = await Create(code, 10);
+            Check.That(detail.Items.Count == 10 && detail.Items.All(item => item.GrammarPointId == detail.Session.GrammarPointId),
+                "Each newly seeded point can be selected for ten questions through HTTP.");
+            AssertHidden(detail);
+            var resumed = await Read<GrammarPracticeSessionDto>(await Send("GET", SessionPath(detail), queries: 1));
+            Check.That(JsonSerializer.Serialize(resumed, Json) == JsonSerializer.Serialize(detail, Json),
+                "Each new point resumes with exactly the issued question snapshots and option order.");
+            foreach (var item in resumed.Items)
+            {
+                var answer = await CorrectOption(app.Services, item.Id);
+                detail = await Read<GrammarPracticeSessionDto>(await Send("POST", AnswerPath(detail, item.Id),
+                    new { selectedOptionIndex = answer, version = detail.Session.Version }, queries: 3));
+                var answered = detail.Items.Single(question => question.Id == item.Id);
+                Check.That(answered.IsCorrect == true && answered.CorrectOptionIndex == answer &&
+                    !string.IsNullOrWhiteSpace(answered.Explanation) && answered.TranslationLocale == "vi" &&
+                    detail.Items.Where(question => question.AnsweredAt is null)
+                        .All(question => question.CorrectOptionIndex is null && question.Explanation is null),
+                    "Answering each new exercise reveals its feedback while keeping pending answers hidden.");
+            }
+            Check.That(detail.Session.Status == GrammarPracticeSessionStatus.Completed && detail.Session.Version == 11 &&
+                detail.Session.CorrectCount == 10 && detail.Session.AccuracyPercentage == 100m && detail.Session.EndedAt.HasValue,
+                "Each newly covered point completes and scores ten answers through HTTP.");
+            var result = await Read<GrammarPracticeSessionDto>(await Send("GET", SessionPath(detail), queries: 1));
+            Check.That(JsonSerializer.Serialize(result, Json) == JsonSerializer.Serialize(detail, Json),
+                "Completed results for each new point are persisted and can be reopened.");
+        }
         var germanOptions = await Read<GrammarPracticeOptionsDto>(await Send("GET", (Root + "/options").Replace("7001", "7002"), queries: 1));
-        Check.That(germanOptions.LanguageCode == "de" && germanOptions.AvailableQuestionCount == 100, "The same APIs support German.");
+        Check.That(germanOptions.LanguageCode == "de" && germanOptions.AvailableQuestionCount == 500, "The same APIs support German.");
         foreach (var body in new[] { "{\"questionCount\":4}", "{\"questionCount\":11}", "{\"questionCount\":null}",
             "{\"questionCount\":5,\"userId\":8000}", "{\"correctOptionIndex\":0}", "{\"grammarPointCode\":\"\"}",
             "{\"grammarPointCode\":\"!\"}", "{" })

@@ -32,8 +32,11 @@ public sealed class FoundationAudioInitializer
             .ToDictionary(target => target.Id, target => target.Entry);
         var recordedExamples = entries.SelectMany(entry => entry.ExampleIds.Select(id => (Id: id, Entry: entry)))
             .ToDictionary(target => target.Id, target => target.Entry);
+        var recordedVocabulary = entries.SelectMany(entry => entry.VocabularyIds.Select(id => (Id: id, Entry: entry)))
+            .ToDictionary(target => target.Id, target => target.Entry);
         var expectedReadings = CatalogSeedData.WritingSystemItemReadingRows.ToDictionary(row => row.Id);
         var expectedExamples = CatalogSeedData.PronunciationExampleRows.ToDictionary(row => row.Id);
+        var expectedVocabulary = CatalogSeedData.VocabularyEntryRows.ToDictionary(row => row.Id);
         await _db.Database.MigrateAsync(ct);
         _logger.LogInformation("Uploading/verifying {Count} foundation recordings in R2.", entries.Length);
         await Parallel.ForEachAsync(entries, new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = ct },
@@ -50,10 +53,15 @@ public sealed class FoundationAudioInitializer
         var examples = await _db.PronunciationExamples.FromSqlInterpolated($"""
             SELECT * FROM pronunciation_examples WHERE id = ANY ({exampleIds}) ORDER BY id FOR UPDATE
             """).AsNoTracking().ToListAsync(ct);
-        if (readings.Count != readingIds.Length || examples.Count != exampleIds.Length)
+        var vocabularyIds = recordedVocabulary.Keys.ToArray();
+        var vocabulary = await _db.VocabularyEntries.FromSqlInterpolated($"""
+            SELECT * FROM vocabulary_entries WHERE id = ANY ({vocabularyIds}) ORDER BY id FOR UPDATE
+            """).AsNoTracking().ToListAsync(ct);
+        if (readings.Count != readingIds.Length || examples.Count != exampleIds.Length || vocabulary.Count != vocabularyIds.Length)
             throw new InvalidOperationException("Foundation audio targets are missing. Restore/review the seed before initializing audio.");
         var readingPatches = new List<AudioPatch>();
         var examplePatches = new List<AudioPatch>();
+        var vocabularyPatches = new List<AudioPatch>();
         var preserved = 0;
         var now = _clock.GetUtcNow();
         foreach (var reading in readings)
@@ -94,6 +102,24 @@ public sealed class FoundationAudioInitializer
                 now < example.UpdatedAt ? example.UpdatedAt : now);
             examplePatches.Add(new(example.Id, previousVersion, example.Version, url, example.UpdatedAt));
         }
+        foreach (var word in vocabulary)
+        {
+            var seed = expectedVocabulary[word.Id];
+            if (word.LanguageId != seed.LanguageId || word.Code != seed.Code || word.Term != seed.Term || word.Reading != seed.Reading)
+                throw new InvalidOperationException($"Vocabulary {word.Id} differs from the reviewed audio mapping.");
+            var entry = recordedVocabulary[word.Id];
+            var url = $"{publicRoot}/{entry.ObjectKey}";
+            if (word.AudioUrl == url) continue;
+            if (word.AudioUrl is not null && !word.AudioUrl.EndsWith('/' + entry.ObjectKey, StringComparison.Ordinal))
+            {
+                preserved++;
+                continue;
+            }
+            var previousVersion = word.Version;
+            word.Update(word.Term, word.Reading, url, word.IsPublished, word.SortOrder,
+                now < word.UpdatedAt ? word.UpdatedAt : now);
+            vocabularyPatches.Add(new(word.Id, previousVersion, word.Version, url, word.UpdatedAt));
+        }
         var jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
         if (readingPatches.Count > 0)
         {
@@ -119,9 +145,21 @@ public sealed class FoundationAudioInitializer
                 """, ct);
             if (updated != examplePatches.Count) throw new DbUpdateConcurrencyException("Foundation example audio update conflicted.");
         }
+        if (vocabularyPatches.Count > 0)
+        {
+            var json = JsonSerializer.Serialize(vocabularyPatches, jsonOptions);
+            var updated = await _db.Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE vocabulary_entries AS word
+                SET audio_url = seed.audio_url, version = seed.version, updated_at = seed.updated_at
+                FROM jsonb_to_recordset(CAST({json} AS jsonb)) AS seed(
+                    id bigint, previous_version bigint, version bigint, audio_url text, updated_at timestamptz)
+                WHERE word.id = seed.id AND word.version = seed.previous_version
+                """, ct);
+            if (updated != vocabularyPatches.Count) throw new DbUpdateConcurrencyException("Vocabulary audio update conflicted.");
+        }
         await transaction.CommitAsync(ct);
-        _logger.LogInformation("Foundation audio ready: {Recordings} recordings; {Readings} readings and {Examples} examples updated; {Preserved} custom URLs preserved.",
-            entries.Length, readingPatches.Count, examplePatches.Count, preserved);
+        _logger.LogInformation("Foundation audio ready: {Files} files; {Readings} readings, {Examples} examples and {Vocabulary} words updated; {Preserved} custom URLs preserved.",
+            entries.Length, readingPatches.Count, examplePatches.Count, vocabularyPatches.Count, preserved);
     }
 
     private sealed record AudioPatch(long Id, long PreviousVersion, long Version, string AudioUrl, DateTimeOffset UpdatedAt);

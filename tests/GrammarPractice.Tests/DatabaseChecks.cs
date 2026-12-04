@@ -54,9 +54,9 @@ internal static class DatabaseChecks
             "Upgrade preserves existing users, profiles and language catalogs.");
         var exercises = await db.GrammarExercises.AsNoTracking().OrderBy(row => row.Id).ToArrayAsync();
         var translations = await db.GrammarExerciseTranslations.AsNoTracking().ToArrayAsync();
-        Check.That(exercises.Length == 200 && translations.Length == 400, "Seed contains 200 exercises and 400 translations.");
-        Check.That(exercises.GroupBy(row => row.GrammarPointId).Count() == 20 && exercises.GroupBy(row => row.GrammarPointId).All(group => group.Count() == 10),
-            "Twenty introductory points each support a ten-question session.");
+        Check.That(exercises.Length == 1000 && translations.Length == 2000, "Seed contains 1000 exercises and 2000 translations.");
+        Check.That(exercises.GroupBy(row => row.GrammarPointId).Count() == 100 && exercises.GroupBy(row => row.GrammarPointId).All(group => group.Count() == 10),
+            "All hundred grammar points each support a ten-question session.");
         Check.That(exercises.All(exercise => translations.Where(t => t.GrammarExerciseId == exercise.Id)
             .Select(t => t.Locale).Order().SequenceEqual(new[] { "en", "vi" })), "Every exercise has exactly one aligned VI/EN explanation.");
         Check.That(await db.GrammarPracticeSessions.CountAsync() == 0 && await db.GrammarPracticeSessionItems.CountAsync() == 0,
@@ -149,7 +149,7 @@ internal static class DatabaseChecks
         await db.SaveChangesAsync();
         Check.That(loaded.Status == GrammarPracticeSessionStatus.Completed && loaded.Version == 6, "A persisted session completes consistently.");
         await db.LearningProfiles.Where(row => row.Id == 6001).ExecuteDeleteAsync();
-        Check.That(!await db.GrammarPracticeSessions.AnyAsync() && !await db.GrammarPracticeSessionItems.AnyAsync() && await db.GrammarExercises.CountAsync() == 200,
+        Check.That(!await db.GrammarPracticeSessions.AnyAsync() && !await db.GrammarPracticeSessionItems.AnyAsync() && await db.GrammarExercises.CountAsync() == 1000,
             "Profile deletion removes only its private graph.");
         db.ChangeTracker.Clear();
         await migrator.MigrateAsync(previous);
@@ -157,7 +157,7 @@ internal static class DatabaseChecks
             await db.GrammarPoints.CountAsync() == 100 && await db.Users.CountAsync() == 1, "Module rollback preserves earlier schema and users.");
         await migrator.MigrateAsync();
         await migrator.MigrateAsync();
-        Check.That(await db.GrammarExercises.CountAsync() == 200 && await db.GrammarExerciseTranslations.CountAsync() == 400 &&
+        Check.That(await db.GrammarExercises.CountAsync() == 1000 && await db.GrammarExerciseTranslations.CountAsync() == 2000 &&
             !db.Database.HasPendingModelChanges(), "Reapply and repeated migration seed exactly once.");
     }
 }

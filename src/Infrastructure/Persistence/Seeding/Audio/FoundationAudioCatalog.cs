@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text;
 
 namespace Infrastructure.Persistence.Seeding.Audio;
 
@@ -20,8 +21,10 @@ internal static class FoundationAudioCatalog
         var readings = CatalogSeedData.WritingSystemItemReadingRows.ToDictionary(row => row.Id);
         var examples = CatalogSeedData.PronunciationExampleRows.ToDictionary(row => row.Id);
         var rules = CatalogSeedData.PronunciationRuleRows.ToDictionary(row => row.Id);
+        var vocabulary = CatalogSeedData.VocabularyEntryRows.ToDictionary(row => row.Id);
         var recordedReadings = new HashSet<long>();
         var recordedExamples = new HashSet<long>();
+        var recordedVocabulary = new HashSet<long>();
         var objectKeys = new HashSet<string>(StringComparer.Ordinal);
         var resources = new HashSet<string>(StringComparer.Ordinal);
         var header = new byte[4];
@@ -49,20 +52,31 @@ internal static class FoundationAudioCatalog
                     entry.ContentType != "audio/mpeg" || entry.Bytes is < 128 or > 1_048_576 ||
                     string.IsNullOrWhiteSpace(entry.Author) || string.IsNullOrWhiteSpace(entry.License) ||
                     !IsHttps(entry.SourcePage) || !IsHttps(entry.LicenseUrl) ||
-                    entry.ReadingIds is not { Length: > 0 } || entry.ExampleIds is null ||
+                    entry.ReadingIds is null || entry.ExampleIds is null || entry.VocabularyIds is null ||
+                    entry.ReadingIds.Length + entry.ExampleIds.Length + entry.VocabularyIds.Length == 0 ||
+                    entry.SourceKind is not ("recording" or "synthetic") ||
+                    (entry.SourceKind == "synthetic" && (string.IsNullOrWhiteSpace(entry.SpokenText) ||
+                        string.IsNullOrWhiteSpace(entry.Engine))) ||
                     !objectKeys.Add(entry.ObjectKey) || !resources.Add(entry.ResourceName))
                     throw new InvalidOperationException($"Invalid foundation audio entry '{entry.ResourceName}'.");
                 foreach (var id in entry.ReadingIds)
                     if (!readings.TryGetValue(id, out var reading) || !recordedReadings.Add(id) ||
-                        systems[items[reading.WritingSystemItemId].WritingSystemId].LanguageId != language.Id)
+                        systems[items[reading.WritingSystemItemId].WritingSystemId].LanguageId != language.Id ||
+                        (entry.SourceKind == "synthetic" && KanaText(items[reading.WritingSystemItemId].Symbol) != KanaText(entry.SpokenText!)))
                         throw new InvalidOperationException($"Audio reading target {id} is invalid, duplicated or belongs to another language.");
                 foreach (var id in entry.ExampleIds)
                     if (!examples.TryGetValue(id, out var example) || !recordedExamples.Add(id) ||
                         rules[example.PronunciationRuleId].LanguageId != language.Id ||
+                        (entry.SourceKind == "synthetic" ? example.Text.Normalize(NormalizationForm.FormC) != entry.SpokenText!.Normalize(NormalizationForm.FormC) :
                         !entry.ReadingIds.Select(readingId => readings[readingId]).Any(reading =>
                             items[reading.WritingSystemItemId].Symbol == example.Text &&
-                            reading.Transcription == example.Transcription && reading.TranscriptionSystem == example.TranscriptionSystem))
+                            reading.Transcription == example.Transcription && reading.TranscriptionSystem == example.TranscriptionSystem)))
                         throw new InvalidOperationException($"Audio example target {id} does not match the recorded reading.");
+                foreach (var id in entry.VocabularyIds)
+                    if (!vocabulary.TryGetValue(id, out var word) || !recordedVocabulary.Add(id) || word.LanguageId != language.Id ||
+                        string.IsNullOrWhiteSpace(entry.SpokenText) ||
+                        (word.Reading ?? word.Term).Normalize(NormalizationForm.FormC) != entry.SpokenText.Normalize(NormalizationForm.FormC))
+                        throw new InvalidOperationException($"Audio vocabulary target {id} does not match its spoken text or language.");
                 using var audio = Open(entry.ResourceName);
                 audio.ReadExactly(header);
                 audio.Position = 0;
@@ -82,4 +96,7 @@ internal static class FoundationAudioCatalog
 
     private static bool IsHttps(string value) => Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
         uri.Scheme == Uri.UriSchemeHttps && uri.UserInfo.Length == 0 && !value.Any(char.IsWhiteSpace);
+
+    private static string KanaText(string text) => new(text.Normalize(NormalizationForm.FormC)
+        .Select(character => character is >= '\u30a1' and <= '\u30f6' ? (char)(character - 0x60) : character).ToArray());
 }

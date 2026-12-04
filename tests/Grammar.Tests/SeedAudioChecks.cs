@@ -39,20 +39,27 @@ internal static class SeedAudioChecks
             Readings = await db.WritingSystemItemReadings.AsNoTracking().OrderBy(x => x.Id)
                 .Select(x => new { x.Id, x.AudioUrl, x.Version }).ToArrayAsync(),
             Examples = await db.PronunciationExamples.AsNoTracking().OrderBy(x => x.Id)
+                .Select(x => new { x.Id, x.AudioUrl, x.Version }).ToArrayAsync(),
+            Vocabulary = await db.VocabularyEntries.AsNoTracking().OrderBy(x => x.Id)
                 .Select(x => new { x.Id, x.AudioUrl, x.Version }).ToArrayAsync()
         });
+        var customWordId = await db.VocabularyEntries.OrderBy(word => word.Id).Select(word => word.Id).FirstAsync();
+        await db.VocabularyEntries.Where(word => word.Id == customWordId)
+            .ExecuteUpdateAsync(update => update.SetProperty(word => word.AudioUrl, "https://example.invalid/custom-word.mp3"));
         await initializer.InitializeAsync(CancellationToken.None);
-        Check.That(storage.ObjectCount == 101, "Initializer uploads all 101 verified embedded recordings.");
-        Check.That(await db.WritingSystemItemReadings.CountAsync(x => x.AudioUrl != null) == 202,
-            "Only the 202 Japanese/German items with real recordings receive audio.");
+        Check.That(storage.ObjectCount == 1491, "Initializer uploads all human and synthetic audio assets.");
+        Check.That(await db.WritingSystemItemReadings.CountAsync(x => x.AudioUrl != null) == 268,
+            "All 268 writing readings receive an exact mapped recording or synthetic audio file.");
         Check.That(await db.WritingSystemItemReadings.CountAsync(x => x.AudioUrl == "https://example.invalid/custom-kana.mp3") == 1,
             "Initializer preserves customized audio on an existing reading.");
-        Check.That(await db.PronunciationExamples.CountAsync(x => x.AudioUrl != null) == 5,
-            "Exact one-kana examples share the correct recordings.");
-        Check.That(!await db.VocabularyEntries.AnyAsync(x => x.AudioUrl != null), "Kana audio is never attached to vocabulary words.");
+        Check.That(await db.PronunciationExamples.CountAsync(x => x.AudioUrl != null) == 120,
+            "All 120 pronunciation examples receive exact-text audio.");
+        Check.That(await db.VocabularyEntries.CountAsync(x => x.AudioUrl != null) == 1300 &&
+            await db.VocabularyEntries.AnyAsync(x => x.Id == customWordId && x.AudioUrl == "https://example.invalid/custom-word.mp3"),
+            "All 1300 words receive exact-text audio; custom audio is preserved.");
         var first = await Snapshot();
         await initializer.InitializeAsync(CancellationToken.None);
-        Check.That(await Snapshot() == first && storage.MetadataReads == 101,
+        Check.That(await Snapshot() == first && storage.MetadataReads == 1491,
             "Repeated initialization verifies existing objects and leaves every DB version unchanged.");
         storage.FailUploads = true;
         try
@@ -62,6 +69,35 @@ internal static class SeedAudioChecks
         }
         catch (IOException) { Check.That(true, "Storage failure propagates."); }
         Check.That(await Snapshot() == first, "Failed upload does not publish partial URLs or advance versions.");
+        storage.FailUploads = false;
+        var pendingReading = await db.WritingSystemItemReadings.AsNoTracking()
+            .FirstAsync(reading => reading.AudioUrl != "https://example.invalid/custom-kana.mp3");
+        var pendingExample = await db.PronunciationExamples.AsNoTracking().FirstAsync();
+        var pendingWord = await db.VocabularyEntries.AsNoTracking().FirstAsync(word => word.Id != customWordId);
+        await db.WritingSystemItemReadings.Where(row => row.Id == pendingReading.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(row => row.AudioUrl, (string?)null));
+        await db.PronunciationExamples.Where(row => row.Id == pendingExample.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(row => row.AudioUrl, (string?)null));
+        await db.VocabularyEntries.Where(row => row.Id == pendingWord.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(row => row.AudioUrl, (string?)null));
+        var source = await db.VocabularyEntries.AsNoTracking().OrderBy(word => word.Id).LastAsync();
+        await db.VocabularyEntries.Where(word => word.Id == source.Id).ExecuteUpdateAsync(update => update.SetProperty(word => word.Term, "edited-source"));
+        var changed = await Snapshot();
+        try
+        {
+            await initializer.InitializeAsync(CancellationToken.None);
+            throw new InvalidOperationException("An edited source must not receive mismatched audio.");
+        }
+        catch (InvalidOperationException error) when (error.Message.Contains("differs from the reviewed audio mapping", StringComparison.Ordinal))
+        { Check.That(true, "Source validation rejects a changed word before publishing URLs."); }
+        Check.That(await Snapshot() == changed, "Source mismatch rolls back the complete database publication transaction.");
+        await db.VocabularyEntries.Where(word => word.Id == source.Id).ExecuteUpdateAsync(update => update.SetProperty(word => word.Term, source.Term));
+        await db.WritingSystemItemReadings.Where(row => row.Id == pendingReading.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(row => row.AudioUrl, pendingReading.AudioUrl));
+        await db.PronunciationExamples.Where(row => row.Id == pendingExample.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(row => row.AudioUrl, pendingExample.AudioUrl));
+        await db.VocabularyEntries.Where(row => row.Id == pendingWord.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(row => row.AudioUrl, pendingWord.AudioUrl));
     }
 
     private sealed class MemoryS3Client() : AmazonS3Client("test-only", "test-only",

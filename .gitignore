@@ -32,4 +32,7 @@ docs/*
 !docs/grammar-practice-api.md
 !docs/grammar-progress-model.md
 !docs/grammar-progress-api.md
+!docs/learning-topics-api.md
+!docs/time-and-calendar-content.md
+!docs/seed-completion.md
 .idea/

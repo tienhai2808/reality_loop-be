@@ -29,6 +29,7 @@ internal sealed class R2FoundationAudioUploader(IAmazonS3 client, IOptions<R2Opt
         request.Metadata["author"] = entry.Author;
         request.Metadata["license"] = entry.License;
         request.Metadata["license-url"] = entry.LicenseUrl;
+        request.Metadata["source-kind"] = entry.SourceKind;
 
         try
         {

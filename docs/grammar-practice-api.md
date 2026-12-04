@@ -57,8 +57,100 @@ FE dùng kết quả để hiển thị danh sách và đặt giới hạn chọ
 Ngôn ngữ đang bật và chưa có câu trả `grammarPoints: []`, `availableQuestionCount: 0`.
 Ngôn ngữ bị ẩn, profile thiếu hoặc thuộc user khác trả 404.
 
-Seed hiện có 100 câu Nhật và 100 câu Đức, phủ 10 điểm đầu mỗi ngôn ngữ.
+Seed hiện có 500 câu Nhật và 500 câu Đức, phủ đủ 50 điểm mỗi ngôn ngữ, mỗi điểm 10 câu.
+Áp migration `20261203035634_CompleteFoundationalLearningContent`; xem [bộ seed đầy đủ](seed-completion.md).
 Options phản ánh dữ liệu thực tế sau các lần cập nhật nội dung.
+
+## Ghép 10 điểm Nhật được bổ sung trong đợt 1
+
+Áp migration `20261201151449_ExpandJapaneseGrammarExercises` vào DB của môi trường API.
+Riêng sau migration đợt 1, GET options trả 20 điểm Nhật với 200 câu. Sau migration hoàn thiện
+ngày 2026-12-03, response có 50 điểm và 500 câu cho cả Nhật và Đức.
+Mỗi điểm mới có 10 câu cùng hướng dẫn và giải thích Việt/Anh.
+
+| Code lấy từ options | Nội dung |
+| --- | --- |
+| `time-ni` | Thời điểm xác định với に |
+| `action-location-de` | Địa điểm diễn ra hành động với で |
+| `existence-arimasu` | Sự tồn tại của đồ vật/cây cối với あります |
+| `existence-imasu` | Người/động vật với います |
+| `i-adjectives` | Khẳng định phi quá khứ của tính từ い |
+| `i-adjective-negation` | Phủ định tính từ い |
+| `i-adjective-past` | Quá khứ tính từ い |
+| `na-adjectives` | Cách dùng tính từ な |
+| `adjective-noun` | Bổ nghĩa danh từ bằng tính từ |
+| `likes-dislikes` | Thích/không thích |
+
+FE dựng danh sách từ options, mỗi card giữ `id`, `code`, `name` và `availableQuestionCount`.
+Tên point hiển thị theo locale profile. Khi vào từ trang lý thuyết, ghép catalog `id` với
+options `grammarPoints[].id`, rồi dùng `code` của point để tạo lượt luyện.
+
+```ts
+interface GrammarPracticePointOption {
+  id: string;
+  code: string;
+  nativeName: string;
+  name: string;
+  translationLocale: string | null;
+  isTranslationFallback: boolean;
+  availableQuestionCount: number;
+  sortOrder: number;
+}
+
+interface GrammarPracticeOptions {
+  learningProfileId: string;
+  languageId: string;
+  languageCode: string;
+  explanationLanguage: string;
+  grammarPoints: GrammarPracticePointOption[];
+  availableQuestionCount: number;
+  minQuestionCount: number;
+  maxQuestionCount: number;
+  defaultQuestionCount: number;
+}
+```
+
+Ví dụ request theo thứ tự màn hình cho point `time-ni`. Thay các biến ID bằng giá trị thực tế
+trong response. Tất cả request dùng Bearer access token của user hiện tại.
+
+```http
+GET /api/v1/learning-profiles/{profileId}/grammar-practice/options
+```
+
+```http
+POST /api/v1/learning-profiles/{profileId}/grammar-practice/sessions
+Content-Type: application/json
+
+{"grammarPointCode":"time-ni","questionCount":10}
+```
+
+Response tạo lượt có `session.id`, `session.version` ban đầu 1 và `items` đã sắp thứ tự.
+FE hiển thị `instruction` cùng `prompt`, thay token `{blank}` bằng vùng trống trong câu.
+Instruction cung cấp yêu cầu về thời, khẳng định/phủ định hoặc ý nghĩa, đặc biệt ở các bài tính từ
+và thích/không thích. Các lựa chọn dùng nguyên thứ tự `options` server trả.
+
+```http
+POST /api/v1/learning-profiles/{profileId}/grammar-practice/sessions/{sessionId}/items/{itemId}/answer
+Content-Type: application/json
+
+{"selectedOptionIndex":0,"version":1}
+```
+
+Trong ví dụ, 0 là lựa chọn đầu tiên do người dùng chọn. Server chấm và trả DTO mới.
+FE thay state bằng response, hiển thị `isCorrect`, `correctOptionIndex` và `explanation`
+của câu đã trả lời, rồi dùng `session.version` mới cho câu tiếp theo.
+Câu cuối chuyển session sang `Completed` trong cùng request ghi đáp án.
+
+Khi quay lại màn hình, đọc lượt đã phát để tiếp tục hoặc xem kết quả.
+
+```http
+GET /api/v1/learning-profiles/{profileId}/grammar-practice/sessions/{sessionId}
+GET /api/v1/learning-profiles/{profileId}/grammar-practice/sessions?grammarPointCode=time-ni&pageSize=10
+```
+
+Nếu nhận 409 hoặc timeout lúc nộp, GET detail trước để đồng bộ đáp án đã ghi và version hiện tại.
+Tài liệu về tiến độ Study/Complete/Restart của point nằm trong
+[API tiến độ ngữ pháp](grammar-progress-api.md).
 
 ## Tạo lượt
 
@@ -312,3 +404,12 @@ Lần xác minh đạt 313 kiểm tra Domain/EF/PostgreSQL/HTTP của module và
 `Grammar.Tests`. Build toàn solution thành công. Môi trường có warning NU1900 khi gọi NuGet audit.
 Lần biên dịch Application cũng báo CS8604 có sẵn tại `OAuthLoginService` với email nullable.
 Các kiểm thử DB chạy trên PostgreSQL 17 trong container biệt lập.
+
+Sau đợt seed Nhật đầu tiên, runner đạt 592 kiểm tra. Cả 10 point mới được kiểm tra tạo lượt
+10 câu qua HTTP với query budget hiện có, đáp án được giữ ẩn trước khi trả lời.
+
+Vòng xác minh tích hợp FE mở rộng runner lên 962 kiểm tra Domain/EF/PostgreSQL/HTTP.
+Mỗi point mới được tạo lượt 10 câu, resume bằng GET detail, trả lời đủ 10 câu qua HTTP và
+mở lại kết quả Completed. Kiểm tra xác nhận bản chụp/thứ tự lựa chọn giữ nguyên khi resume,
+feedback chỉ xuất hiện cho câu đã trả lời, điểm cuối và version được lưu nhất quán.
+Build project kiểm thử cùng các project ứng dụng được tham chiếu thành công, 0 warning/0 error.

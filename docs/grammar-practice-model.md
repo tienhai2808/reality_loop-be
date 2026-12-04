@@ -150,15 +150,17 @@ DTO để chỉ công bố đáp án/giải thích khi câu tương ứng đã �
 Xóa profile/user cascade lịch sử cá nhân. Nguồn đã có lịch sử được FK RESTRICT bảo vệ.
 Có thể dùng `IsPublished` để ngừng phát câu mới.
 
-## Dữ liệu ban đầu
+## Dữ liệu câu hỏi
 
-Seed chứa 200 câu, mỗi câu có hướng dẫn/giải thích Việt và Anh, tổng cộng 400 bản dịch.
-Phạm vi ban đầu gồm 10 điểm tiếng Nhật và 10 điểm tiếng Đức, mỗi điểm 10 câu.
-Danh mục hiện có 100 điểm ngữ pháp, bộ câu hỏi bước này phủ 20 điểm nhập môn.
+Seed hiện chứa 1000 câu, mỗi câu có hướng dẫn/giải thích Việt và Anh, tổng cộng 2000 bản dịch.
+Sau migration hoàn thiện, có đủ 50 điểm tiếng Nhật và 50 điểm tiếng Đức, mỗi điểm 10 câu.
+Phạm vi, key và lệnh triển khai ở [seed-completion.md](seed-completion.md).
+Danh mục hiện có 100 điểm ngữ pháp, bộ câu hỏi phủ 30 điểm.
 
 | Ngôn ngữ | Mã điểm có câu hỏi |
 | --- | --- |
 | `ja` | `noun-copula`, `noun-negation`, `question-ka`, `noun-modifier-no`, `additive-mo`, `demonstratives`, `polite-verbs`, `polite-verb-negation`, `polite-verb-past`, `object-o` |
+| `ja`, mở rộng đợt 1 | `time-ni`, `action-location-de`, `existence-arimasu`, `existence-imasu`, `i-adjectives`, `i-adjective-negation`, `i-adjective-past`, `na-adjectives`, `adjective-noun`, `likes-dislikes` |
 | `de` | `statement-v2`, `yes-no-questions`, `w-questions`, `personal-pronouns`, `sein-present`, `haben-present`, `regular-present`, `verb-stem-changes`, `formal-address`, `noun-capitals` |
 
 Dữ liệu tách theo ngôn ngữ trong `Seeding/Japanese` và `Seeding/German`, được nối qua
@@ -166,6 +168,18 @@ Dữ liệu tách theo ngôn ngữ trong `Seeding/Japanese` và `Seeding/German`
 cho seed, hai millisecond allocation +3/+4 sau allocation Nhật gốc, sequence 0–99 cho
 exercise và 200–399 cho translation. Code `fill-{key}` dùng khóa tường minh trong seed.
 Mỗi giải thích có câu hoàn chỉnh theo đáp án đã chọn.
+
+Đợt Nhật bổ sung nằm trong `Japanese/GrammarExerciseExpansionSeedData.cs`, dùng allocation
+millisecond +5 với base `1563703640089161728`, sequence exercise 0–99 và translation 200–399.
+Timestamp của đợt mới là `2026-12-01T00:00:00Z`. Mỗi bundle giữ timestamp phát hành riêng.
+
+Các câu mới được biên soạn theo quy tắc ngữ pháp đã đối chiếu với tài liệu Japan Foundation.
+Hướng dẫn nêu cụ thể thời, dạng khẳng định/phủ định và ý nghĩa thích/không thích cần diễn đạt.
+Điều này làm rõ yêu cầu khi các lựa chọn gồm nhiều dạng hợp lệ trong những ngữ cảnh khác nhau.
+Các dạng bất quy tắc của いい dùng gốc よ trong phủ định và quá khứ. Tham khảo
+[Marugoto về tính từ](https://a2.marugotoweb.jp/ja/grammar/reference/003.html),
+[hướng dẫn giảng dạy nhập môn](https://marugoto.jpf.go.jp/assets/docs/teacher/resource/starter_c/starter_competences_teachers_notes_JP.pdf)
+và [các mẫu nhập môn](https://a1.marugotoweb.jp/ja/grammar_topic2_3.php).
 
 Nội dung được biên soạn cho module này. Kiểm thử xác nhận cấu trúc, số lượng, liên kết và
 khả năng khởi tạo Domain. Chưa có vòng thẩm định nội dung bởi giáo viên bản ngữ.
@@ -175,6 +189,13 @@ khả năng khởi tạo Domain. Chưa có vòng thẩm định nội dung bởi
 Migration `20261111042903_AddGrammarPractice` tạo bốn bảng, constraints, index và seed
 600 dòng. `Down` xóa bảng câu trong lượt trước khi xóa session và nguồn câu hỏi.
 Rollback module sẽ xóa cả lịch sử luyện ngữ pháp nằm trong bốn bảng này.
+
+Migration `20261201151449_ExpandJapaneseGrammarExercises` chỉ INSERT 100 exercise và 200 translation
+cho 10 điểm Nhật tiếp theo theo SortOrder 10–19. Các field của 200 câu và 400 bản dịch cũ được kiểm tra
+giữ nguyên qua nâng cấp. `Down` xóa bản dịch mới trước rồi exercise mới.
+Nếu câu mới đã có session item tham chiếu, FK RESTRICT từ chối rollback và transaction khôi phục
+toàn bộ thay đổi trong lần rollback đó. Cần xử lý các lượt liên quan theo quy trình dữ liệu của môi trường
+trước khi rollback seed đã được sử dụng.
 
 Áp migration bằng cấu hình connection string của môi trường triển khai.
 
@@ -204,3 +225,8 @@ Build toàn solution thành công, 0 error, còn warning NU1900 vì môi trườ
 
 Bước API mở rộng runner lên 313 kiểm tra Domain/EF/PostgreSQL/HTTP.
 Chi tiết endpoint và transaction/query budget nằm trong [tài liệu tích hợp FE](grammar-practice-api.md).
+
+Đợt mở rộng Nhật ngày 2026-12-01 đạt 592 kiểm tra Domain/EF/PostgreSQL/HTTP, gồm cả
+kiểm tra 100 câu mới, hai locale, khởi tạo/chấm đủ 10 câu cho từng point, bảo toàn dữ liệu cũ
+và rollback seed có lịch sử tham chiếu. Suite tiến độ ngữ pháp đạt thêm 384 kiểm tra hồi quy.
+Build toàn solution và bản build cuối của runner đều thành công.

@@ -68,8 +68,8 @@ internal static class DatabaseChecks
         await migrator.MigrateAsync();
         Check.That(!db.Database.HasPendingModelChanges(), "Runtime model matches the migration snapshot.");
         Check.That(await db.Users.CountAsync() == 3 && await db.LearningProfiles.CountAsync() == 4 &&
-            await db.GrammarPoints.CountAsync() == 100 && await db.GrammarExercises.CountAsync() == 200 &&
-            await db.GrammarExerciseTranslations.CountAsync() == 400 && await db.GrammarPracticeSessions.CountAsync() == 1 &&
+            await db.GrammarPoints.CountAsync() == 100 && await db.GrammarExercises.CountAsync() == 1000 &&
+            await db.GrammarExerciseTranslations.CountAsync() == 2000 && await db.GrammarPracticeSessions.CountAsync() == 1 &&
             await db.GrammarPracticeSessionItems.CountAsync() == 5, "Upgrade preserves profiles, catalogs and issued practice history.");
         Check.That(!await db.GrammarPointProgress.AnyAsync(), "The new progress table starts empty.");
 
@@ -179,7 +179,7 @@ internal static class DatabaseChecks
             progress.LearningProfileId == profile.Id && progress.GrammarPointId == points[2].Id) == 1,
             "Concurrent creation of the same profile/point pair has one winner.");
         await Reject($"DELETE FROM grammar_points WHERE id = {germanPoint.Id}", PostgresErrorCodes.ForeignKeyViolation);
-        Check.That(await db.GrammarPoints.CountAsync() == 100 && await db.GrammarExercises.CountAsync() == 200,
+        Check.That(await db.GrammarPoints.CountAsync() == 100 && await db.GrammarExercises.CountAsync() == 1000,
             "Rejected catalog deletion preserves its catalog graph.");
         await db.LearningProfiles.Where(profile => profile.Id == 1001).ExecuteDeleteAsync();
         Check.That(await db.GrammarPointProgress.CountAsync() == 2 && !await db.GrammarPointProgress.AnyAsync(progress => progress.LearningProfileId == 1001),
@@ -199,6 +199,6 @@ internal static class DatabaseChecks
         await migrator.MigrateAsync();
         await migrator.MigrateAsync();
         Check.That(!await db.GrammarPointProgress.AnyAsync() && !db.Database.HasPendingModelChanges() &&
-            await db.GrammarExercises.CountAsync() == 200, "Repeated migration recreates an empty personal table and a stable model.");
+            await db.GrammarExercises.CountAsync() == 1000, "Repeated migration recreates an empty personal table and a stable model.");
     }
 }

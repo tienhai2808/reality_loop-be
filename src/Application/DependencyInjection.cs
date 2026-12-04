@@ -1,4 +1,9 @@
 using Application.Grammar.Queries.GetGrammarPoints;
+using Application.LearningTopics.Queries.GetLearningTopics;
+using Application.LearningTopics.Queries.GetLearningTopic;
+using Application.LearningTopics.Queries.GetLearningTopicItems;
+using Application.LearningTopics.Commands.CreateLearningTopicPractice;
+using Application.LearningTopics.Commands.CheckLearningTopicPractice;
 using Application.Grammar.Queries.GetGrammarPoint;
 using Application.GrammarPractice.Commands.CreateGrammarPracticeSession;
 using Application.GrammarPractice.Commands.AnswerGrammarPracticeQuestion;
@@ -123,6 +128,11 @@ public static class DependencyInjection
         services.AddScoped<GetWritingSystemItemReadingsQueryHandler>();
         services.AddScoped<GetPronunciationRulesQueryHandler>();
         services.AddScoped<GetGrammarPointsQueryHandler>();
+        services.AddScoped<GetLearningTopicsQueryHandler>();
+        services.AddScoped<GetLearningTopicQueryHandler>();
+        services.AddScoped<GetLearningTopicItemsQueryHandler>();
+        services.AddScoped<CreateLearningTopicPracticeCommandHandler>();
+        services.AddScoped<CheckLearningTopicPracticeCommandHandler>();
         services.AddScoped<GetGrammarPointQueryHandler>();
         services.AddScoped<GetGrammarPracticeOptionsQueryHandler>();
         services.AddScoped<CreateGrammarPracticeSessionCommandHandler>();

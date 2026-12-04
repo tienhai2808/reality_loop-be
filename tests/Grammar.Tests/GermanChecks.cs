@@ -103,7 +103,7 @@ internal static class GermanChecks
                 Check.That(seenWords.Add(word.GetProperty("id").GetString()!), "German word pagination has no duplicate identity.");
             after = page.GetProperty("nextCursor").GetString();
         } while (after is not null);
-        Check.That(seenWords.Count == 200, "All 200 German words are reachable.");
+        Check.That(seenWords.Count == 633, "All 633 German words are reachable.");
         var meanings = await Send("GET", "/languages/de/vocabulary/man/senses?locale=vi");
         var sense = meanings.GetProperty("items")[0];
         var note = sense.GetProperty("usageNote").GetString()!;
@@ -114,7 +114,7 @@ internal static class GermanChecks
         var rule = await Send("GET", "/languages/de/grammar-points/definite-articles?locale=vi");
         Check.That(rule.GetProperty("explanation").GetString()!.Contains("der Tisch", StringComparison.Ordinal), "Grammar has localized German examples.");
         var pronunciation = await Send("GET", "/languages/de/pronunciation-rules?locale=vi&pageSize=100");
-        Check.That(pronunciation.GetProperty("items").GetArrayLength() == 12, "All German pronunciation rules are localized and available.");
+        Check.That(pronunciation.GetProperty("items").GetArrayLength() == 54, "All German pronunciation rules are localized and available.");
         var pronunciationExamples = await Send("GET", "/languages/de/pronunciation-rules/umlauts/examples?pageSize=100");
         Check.That(pronunciationExamples.GetProperty("items").GetArrayLength() == 5 &&
             pronunciationExamples.GetProperty("items").EnumerateArray().All(example => example.GetProperty("transcriptionSystem").GetString() == "ipa"),
@@ -188,8 +188,10 @@ internal static class GermanChecks
                     await db.VocabularyReviews.CountAsync(review => review.ProgressId == long.Parse(cardId!)) == 1,
                     "Rejected rollback preserves German attempts and vocabulary review history.");
             }
+            // Earlier migrations in a multi-step rollback can already have committed.
+            await db.GetService<IMigrator>().MigrateAsync();
             await db.Users.Where(user => user.Id == 93000).ExecuteDeleteAsync();
-            Check.That(await db.VocabularyEntries.CountAsync() == 400 && await db.HandwritingTemplates.CountAsync() == 268,
+            Check.That(await db.VocabularyEntries.CountAsync() == 1300 && await db.HandwritingTemplates.CountAsync() == 268,
                 "Deleting a learner preserves both shared language catalogs.");
         }
     }

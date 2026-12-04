@@ -11,10 +11,14 @@ Mã có vùng như `de-de` vẫn là profile tag riêng theo quy tắc hiện t�
 | Mục chữ | 60, gồm 26 chữ A–Z và Ä/Ö/Ü/ẞ ở cả hai dạng hoa/thường |
 | Tên chữ | 60 cách đọc IPA |
 | Mẫu luyện viết | 60, tổng 136 nét |
-| Quy tắc phát âm | 12, có 24 bản dịch và 60 ví dụ IPA |
-| Từ vựng | 200 từ, 200 nghĩa, 400 bản dịch |
-| Ngữ pháp | 50 điểm, 100 bản dịch |
-| Audio | 30 bản ghi tên chữ, gắn rõ tới 60 reading |
+| Quy tắc phát âm/cách đọc | 54, có 108 bản dịch và 60 ví dụ IPA của bộ phát âm |
+| Từ vựng | 633 entry, 633 nghĩa, 1266 bản dịch |
+| Chủ đề Số đếm | 58 mục bảng tra, 6 nhóm quy tắc, bài luyện 5–10 câu |
+| Chủ đề Lịch | 69 mục bảng tra, 6 nhóm quy tắc |
+| Chủ đề Giờ | 98 mục bảng tra, 6 nhóm quy tắc |
+| Chủ đề đời sống | Giá tiền 32, tuổi 104, điện thoại 31, cách đếm 106 mục |
+| Ngữ pháp | 50 điểm, 100 bản dịch; 500 câu luyện và 1000 bản dịch câu |
+| Audio | 688 MP3: 30 người thật, 658 tổng hợp; phủ 60 reading, 60 ví dụ và 633 entry |
 
 ## Phạm vi học
 
@@ -22,8 +26,13 @@ Bảng chữ phân biệt đầy đủ dạng hoa/thường, gồm ß và ẞ. I
 **tên chữ cái**, như tên V là /faʊ/. Cách đọc V trong Vater hoặc Vase được giải thích bằng quy tắc phát âm.
 
 Phát âm có độ dài nguyên âm, umlaut, ei/ie, au/eu/äu, ch, sch/sp/st, z/w/v, s/ss/ß,
-vô thanh hóa phụ âm cuối, biến thể r, h chỉ độ dài nguyên âm và trọng âm. Mỗi quy tắc có năm ví dụ.
+vô thanh hóa phụ âm cuối, biến thể r, h chỉ độ dài nguyên âm và trọng âm. Mười hai quy tắc phát âm
+có năm ví dụ mỗi quy tắc. Sáu quy tắc số đếm bổ sung ví dụ trực tiếp trong giải thích.
 IPA là phiên âm rộng mang tính hướng dẫn, có các biến thể chuẩn vùng miền phù hợp.
+
+Chủ đề `numbers` tái sử dụng các từ số đã có và bổ sung 43 từ còn thiếu qua migration
+`20261202113624_AddNumberLearningTopics`. Bảng tra, cách ghép và ngoại lệ được mô tả trong
+[tài liệu API chủ đề cơ bản](learning-topics-api.md).
 
 Từ vựng gồm chào hỏi, đại từ, số, thời gian, gia đình, nơi ở, đi lại, đồ ăn, đồ dùng, động từ,
 tính từ và các từ nối thường dùng. Danh từ có ghi chú mạo từ và số nhiều theo nghĩa được giới thiệu.
@@ -32,8 +41,9 @@ Giống và số nhiều được trình bày bằng UsageNote theo model hiện
 morphology riêng để lọc hoặc sinh bài luyện chia giống/số nhiều tự động.
 
 Term giữ đúng chữ hoa/thường tiếng Đức. Reading của từ vựng được để null khi chưa biên tập phiên âm
-riêng. Tên chữ cái không được dùng để giả lập cách đọc của cả từ. Audio từ/câu và ví dụ phát âm từ/câu
-còn để null khi chưa có bản ghi đúng nội dung.
+riêng. Tên chữ cái không được dùng để giả lập cách đọc của cả từ. Bộ hiện tại có audio cho đủ từ/câu và ví dụ phát âm,
+gồm bản ghi người thật giữ nguyên và giọng tổng hợp eSpeak NG. URL được gắn khi chạy initializer;
+xem [seed-completion.md](seed-completion.md) để triển khai và phân biệt nguồn audio.
 
 Ngữ pháp có vị trí động từ, câu hỏi, đại từ, hiện tại, giống/mạo từ/số nhiều, phủ định, sở hữu,
 Nominativ/Akkusativ/Dativ, giới từ, giờ giấc, động từ tình thái, động từ tách, yêu cầu, liên từ,
@@ -60,8 +70,8 @@ dotnet run --project src/Api --no-launch-profile -- --environment Development --
 ```
 
 Lệnh thứ hai dùng cấu hình Storage:R2 và FoundationAudioSeed:PublicBaseUrl hiện có. Lệnh xử lý tất cả
-manifest được đóng gói, gồm Nhật và Đức. Tổng hiện tại là 101 bản ghi, phủ 202 reading và năm ví dụ
-kana đơn. URLs chỉ được cập nhật sau khi mọi upload/xác minh object thành công, trong một transaction.
+manifest được đóng gói, gồm Nhật và Đức. Tổng hiện tại là 1491 file, gồm 101 bản ghi người thật và 1390 file tổng hợp,
+phủ 268 reading, 120 ví dụ và 1300 vocabulary entry. URLs chỉ được cập nhật sau khi mọi upload/xác minh object thành công, trong một transaction.
 Chạy lại bảo toàn URL tùy chỉnh và không tăng Version khi URL đã đúng. Khởi tạo không phụ thuộc
 Wikimedia, Python hoặc font ngoài môi trường runtime.
 
@@ -150,3 +160,8 @@ Bucket R2 thực tế vẫn cần được xác minh khi chạy khởi tạo tro
 Vocabulary, Handwriting, VocabularyLearning, WritingSystemPractice và LearningProgress đều pass trên
 PostgreSQL/HTTP biệt lập. Rollback bị chặn khi còn profile Đức và giữ nguyên lượt viết/lịch sử ôn từ.
 Hai importer mẫu viết tái tạo đúng bytes đóng gói khi chạy offline.
+
+## Thời gian và lịch
+
+Có thêm chủ đề `calendar` với 69 mục và `clock-time` với 98 mục, mỗi chủ đề có 6 quy tắc.
+Chi tiết phạm vi, migration, nguồn và ghép FE ở [time-and-calendar-content.md](time-and-calendar-content.md).

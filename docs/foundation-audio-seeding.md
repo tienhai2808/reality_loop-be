@@ -2,15 +2,18 @@
 
 ## Kết quả
 
-Initializer hiện xử lý manifest theo ngôn ngữ, gồm 71 bản ghi kana Nhật và 30 bản ghi tên chữ Đức, tổng 101 file cho 202 reading. Phần cấu hình R2 và lệnh init bên dưới áp dụng cho cả hai bộ. Phạm vi, license và mapping Đức được mô tả trong [Dữ liệu tiếng Đức](german-seed-content.md). Nội dung nguồn kana Nhật được ghi lại bên dưới.
+Initializer xử lý toàn bộ 1491 file trong manifest Nhật/Đức, gồm 101 bản ghi người thật và
+1390 file tổng hợp offline. Phủ đủ 268 reading, 120 pronunciation example và 1300 vocabulary entry.
+Các đoạn mô tả nguồn kana bên dưới nói riêng về bản ghi người thật gốc. Phạm vi, nguồn tổng hợp,
+giấy phép và lệnh triển khai hiện tại ở [seed-completion.md](seed-completion.md).
 
 Bộ `ja-kana-v2` cung cấp 71 bản ghi âm tiếng Nhật cho 142 cách đọc kana đơn đang seed, gồm 46 chữ cơ bản và 25 chữ có dấu ở mỗi bảng. Hai bảng chữ dùng chung âm tương ứng nên không upload hai lần. Ví dụ あ và ア cùng dùng audio `a`.
 
 Nguồn: bộ của **Hakatanoshio117117** trên [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Audio_files_of_hiragana_(set_by_Hakatanoshio117117)), cùng các file [Ja-Ka.oga](https://commons.wikimedia.org/wiki/File:Ja-Ka.oga), [Ja-So.oga](https://commons.wikimedia.org/wiki/File:Ja-So.oga) của cùng tác giả. Metadata từng file công bố **public domain / PD-self**; không suy diễn giấy phép từ giấy phép chung của website. Manifest lưu tác giả, trang nguồn, URL gốc, timestamp, SHA-1 của bản nguồn gốc, SHA-256 của file và giấy phép cho từng bản ghi. Đây là bản ghi người thật, không dùng AI/TTS.
 
-Bản MP3 transcode do Wikimedia cung cấp được giữ nguyên bytes và đóng gói làm embedded resource của Infrastructure. App publish có sẵn cả manifest lẫn audio; lần khởi tạo trên server không cần Python, Wikimedia, ffmpeg hay thư mục audio bên ngoài. Đây là bộ dữ liệu bootstrap nhỏ có nguồn cố định; media người dùng và các bộ lớn tiếp theo vẫn lưu ở R2, không nhét vào Git.
+Bản MP3 transcode do Wikimedia cung cấp được giữ nguyên bytes và đóng gói làm embedded resource của Infrastructure. App publish có sẵn cả manifest lẫn audio; lần khởi tạo trên server không cần Python, Wikimedia, ffmpeg hay thư mục audio bên ngoài. Các nguồn bootstrap được đóng gói cố định. Media người dùng vẫn lưu ở R2; runtime không cần công cụ tạo audio.
 
-Phạm vi chỉ là cách đọc kana cơ bản hiện có. Không gắn âm đơn vào ví dụ từ/câu trong `pronunciation_examples`; các ví dụ đó cần bản ghi đúng toàn bộ từ/câu. Bộ hiện tại không được quảng cáo là đủ mọi phát âm tiếng Nhật hoặc mọi ngôn ngữ. Kana を vẫn giữ phiên âm chart `wo` của codebase; nghe âm theo bản ghi, không dùng tên file nguồn để suy ra mọi cách đọc trong câu.
+Riêng phần bản ghi người thật gốc có phạm vi cách đọc kana đơn. Phần bổ sung tổng hợp offline phủ âm ghép và văn bản từ/câu khớp nguồn. Không gắn âm đơn vào ví dụ từ/câu trong `pronunciation_examples`; các ví dụ đó cần bản ghi đúng toàn bộ từ/câu. Bộ hiện tại không được quảng cáo là đủ mọi phát âm tiếng Nhật hoặc mọi ngôn ngữ. Kana を vẫn giữ phiên âm chart `wo` của codebase; nghe âm theo bản ghi, không dùng tên file nguồn để suy ra mọi cách đọc trong câu.
 
 ## 1. Chuẩn bị bucket và credentials
 
@@ -74,10 +77,10 @@ Thứ tự thực hiện:
 1. Resolve/validate cấu hình R2 và public URL.
 2. Kiểm tra manifest, mapping với bộ kana hiện tại, file của từng manifest theo ExpectedRecordings và checksum, kích thước, MP3 header và SHA-256.
 3. `MigrateAsync` áp dụng các migration chưa chạy, bao gồm seed ngôn ngữ/bảng chữ hiện có. Migration dùng cơ chế khóa của EF Core/PostgreSQL.
-4. Upload hoặc xác minh 101 object, tối đa 4 tác vụ đồng thời; object key chứa hash nội dung.
-5. Chỉ sau khi tất cả upload thành công, mở transaction PostgreSQL, lấy advisory lock để các lượt init không ghi đè nhau, khóa 202 reading và các ví dụ được khai báo trong manifest theo thứ tự ID.
+4. Upload hoặc xác minh 1491 object, tối đa 4 tác vụ đồng thời; object key chứa hash nội dung.
+5. Chỉ sau khi tất cả upload thành công, mở transaction PostgreSQL, lấy advisory lock để các lượt init không ghi đè nhau, khóa 268 reading, 120 ví dụ và 1300 vocabulary entry được khai báo trong manifest theo thứ tự ID.
 6. Kiểm tra mapping ID/item/cách đọc vẫn đúng seed. Dùng method update của Domain để validate URL và tăng Version/UpdatedAt.
-7. Ghi các dòng thay đổi bằng **một câu UPDATE theo tập dữ liệu JSON**, có điều kiện version; commit toàn bộ.
+7. Ghi theo tập dữ liệu JSON, tối đa ba câu UPDATE cho reading/example/vocabulary, có điều kiện version; commit toàn bộ.
 8. Log số file, số reading đã cập nhật, số URL tự nhập được giữ nguyên; thoát với mã 0 nếu thành công.
 
 Không cần `dotnet ef database update` riêng trước lệnh này. Nếu đã chạy update DB thì initializer chỉ tiếp tục từ trạng thái hiện tại. **Chạy riêng `dotnet ef database update` sẽ không upload hay gắn URL audio**: không nhét thao tác HTTP/R2 vào migration. Không có migration/schema mới cho bước này vì `audio_url`, Version và timestamp đã có sẵn.
@@ -90,7 +93,7 @@ Nếu muốn deployment “init xong là có audio”, chạy lệnh init này l
 - PUT có `If-None-Match: *`; không overwrite object đã có.
 - Nếu object đã tồn tại, đọc metadata kiểm tra kích thước và SHA-256; sai thì dừng để bạn kiểm tra, không ghi đè tùy tiện.
 - SDK dùng timeout/retry đã cấu hình; lỗi không được bỏ qua. Nếu bị 409 khi hai lượt upload tranh nhau, chạy lại sau khi lượt kia xong.
-- Không tạo thêm reading; sử dụng 202 seed reading ID có bản ghi trong manifest.
+- Không tạo thêm reading; sử dụng 268 seed reading ID có mapping trong manifest.
 - URL bằng giá trị mong muốn: không UPDATE, không tăng version.
 - URL đang null: gắn URL mới.
 - URL có cùng object key của bundle nhưng khác public domain: cho phép chuyển sang PublicBaseUrl mới.

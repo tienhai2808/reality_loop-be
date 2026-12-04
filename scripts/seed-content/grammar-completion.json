@@ -1,0 +1,7702 @@
+[
+  {
+    "language": "ja",
+    "code": "want-noun",
+    "instructionVi": "Chọn trợ từ が trong mẫu muốn có một vật.",
+    "instructionEn": "Choose が in the pattern for wanting an object.",
+    "explanationVi": "Dùng N が欲しいです để nói mong muốn có một vật.",
+    "explanationEn": "Use N が欲しいです to express wanting an object.",
+    "questions": [
+      {
+        "prompt": "新しい辞書{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 0
+      },
+      {
+        "prompt": "水{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 1
+      },
+      {
+        "prompt": "大きいかばん{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 2
+      },
+      {
+        "prompt": "自転車{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 3
+      },
+      {
+        "prompt": "暖かいコート{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 4
+      },
+      {
+        "prompt": "日本語の本{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 5
+      },
+      {
+        "prompt": "新しい靴{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 6
+      },
+      {
+        "prompt": "休み{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 7
+      },
+      {
+        "prompt": "小さい机{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 8
+      },
+      {
+        "prompt": "カメラ{blank}欲しいです。",
+        "answer": "が",
+        "distractors": [
+          "に",
+          "で",
+          "と"
+        ],
+        "key": 9
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "want-action",
+    "instructionVi": "Chọn dạng たい của động từ trong ngoặc.",
+    "instructionEn": "Choose the たい form of the verb in parentheses.",
+    "explanationVi": "Bỏ ます rồi thêm たい để diễn đạt mong muốn thực hiện hành động.",
+    "explanationEn": "Remove ます and add たい to express wanting to perform an action.",
+    "questions": [
+      {
+        "prompt": "日本へ{blank}です。（行きます）",
+        "answer": "行きたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 10
+      },
+      {
+        "prompt": "寿司を{blank}です。（食べます）",
+        "answer": "食べたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 11
+      },
+      {
+        "prompt": "水を{blank}です。（飲みます）",
+        "answer": "飲みたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 12
+      },
+      {
+        "prompt": "この本を{blank}です。（読みます）",
+        "answer": "読みたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 13
+      },
+      {
+        "prompt": "映画を{blank}です。（見ます）",
+        "answer": "見たい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 14
+      },
+      {
+        "prompt": "友達に{blank}です。（会います）",
+        "answer": "会いたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 15
+      },
+      {
+        "prompt": "日本語を{blank}です。（勉強します）",
+        "answer": "勉強したい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 16
+      },
+      {
+        "prompt": "海で{blank}です。（泳ぎます）",
+        "answer": "泳ぎたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 17
+      },
+      {
+        "prompt": "新しい靴を{blank}です。（買います）",
+        "answer": "買いたい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 18
+      },
+      {
+        "prompt": "今日は早く{blank}です。（寝ます）",
+        "answer": "寝たい",
+        "distractors": [
+          "行きます",
+          "食べます",
+          "飲みます"
+        ],
+        "key": 19
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "destination-ni-e",
+    "instructionVi": "Chọn に để đánh dấu đích đến.",
+    "instructionEn": "Choose に to mark the destination.",
+    "explanationVi": "に đứng sau đích đến của 行く・来る・帰る. へ cũng dùng được nhưng không nằm trong các lựa chọn của bài này.",
+    "explanationEn": "に follows the destination of 行く, 来る or 帰る. へ is also possible but is not offered in this exercise.",
+    "questions": [
+      {
+        "prompt": "明日、学校{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 20
+      },
+      {
+        "prompt": "午後、銀行{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 21
+      },
+      {
+        "prompt": "週末、京都{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 22
+      },
+      {
+        "prompt": "六時に家{blank}帰ります。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 23
+      },
+      {
+        "prompt": "友達が私の部屋{blank}来ます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 24
+      },
+      {
+        "prompt": "日曜日に公園{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 25
+      },
+      {
+        "prompt": "母はスーパー{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 26
+      },
+      {
+        "prompt": "昼休みに食堂{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 27
+      },
+      {
+        "prompt": "父は会社{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 28
+      },
+      {
+        "prompt": "夏休みに国{blank}帰ります。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "で",
+          "と"
+        ],
+        "key": 29
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "transport-de",
+    "instructionVi": "Chọn trợ từ chỉ phương tiện đi lại.",
+    "instructionEn": "Choose the particle marking transport.",
+    "explanationVi": "Dùng phương tiện + で. Đi bộ dùng 歩いて.",
+    "explanationEn": "Use the means of transport followed by で. Walking is expressed with 歩いて.",
+    "questions": [
+      {
+        "prompt": "バス{blank}学校に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 30
+      },
+      {
+        "prompt": "電車{blank}会社に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 31
+      },
+      {
+        "prompt": "自転車{blank}図書館に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 32
+      },
+      {
+        "prompt": "飛行機{blank}日本に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 33
+      },
+      {
+        "prompt": "タクシー{blank}ホテルに帰ります。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 34
+      },
+      {
+        "prompt": "船{blank}島に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 35
+      },
+      {
+        "prompt": "車{blank}病院に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 36
+      },
+      {
+        "prompt": "地下鉄{blank}駅まで行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 37
+      },
+      {
+        "prompt": "新幹線{blank}大阪に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 38
+      },
+      {
+        "prompt": "バイク{blank}店に行きます。",
+        "answer": "で",
+        "distractors": [
+          "を",
+          "が",
+          "と"
+        ],
+        "key": 39
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "companion-to",
+    "instructionVi": "Chọn trợ từ chỉ người cùng hành động.",
+    "instructionEn": "Choose the particle marking a companion.",
+    "explanationVi": "Người + と chỉ người cùng tham gia hành động.",
+    "explanationEn": "A person followed by と identifies a companion.",
+    "questions": [
+      {
+        "prompt": "友達{blank}映画を見ます。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 40
+      },
+      {
+        "prompt": "母{blank}買い物に行きます。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 41
+      },
+      {
+        "prompt": "兄{blank}テニスをします。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 42
+      },
+      {
+        "prompt": "同僚{blank}昼ご飯を食べます。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 43
+      },
+      {
+        "prompt": "妹{blank}公園で遊びます。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 44
+      },
+      {
+        "prompt": "先生{blank}話します。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 45
+      },
+      {
+        "prompt": "家族{blank}旅行します。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 46
+      },
+      {
+        "prompt": "姉{blank}料理を作ります。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 47
+      },
+      {
+        "prompt": "父{blank}散歩します。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 48
+      },
+      {
+        "prompt": "クラスメート{blank}勉強します。",
+        "answer": "と",
+        "distractors": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "key": 49
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "from-until",
+    "instructionVi": "Chọn から cho điểm bắt đầu hoặc まで cho điểm kết thúc.",
+    "instructionEn": "Choose から for a starting point or まで for an endpoint.",
+    "explanationVi": "から đánh dấu điểm đầu, まで đánh dấu điểm cuối của khoảng.",
+    "explanationEn": "から marks the start and まで the end of an interval.",
+    "questions": [
+      {
+        "prompt": "授業は九時{blank}十二時までです。",
+        "answer": "から",
+        "distractors": [
+          "まで",
+          "を",
+          "と"
+        ],
+        "key": 50
+      },
+      {
+        "prompt": "店は十時から八時{blank}です。",
+        "answer": "まで",
+        "distractors": [
+          "から",
+          "を",
+          "と"
+        ],
+        "key": 51
+      },
+      {
+        "prompt": "月曜日{blank}金曜日まで働きます。",
+        "answer": "から",
+        "distractors": [
+          "まで",
+          "を",
+          "と"
+        ],
+        "key": 52
+      },
+      {
+        "prompt": "駅から学校{blank}歩きます。",
+        "answer": "まで",
+        "distractors": [
+          "から",
+          "を",
+          "と"
+        ],
+        "key": 53
+      },
+      {
+        "prompt": "昼休みは十二時{blank}一時までです。",
+        "answer": "から",
+        "distractors": [
+          "まで",
+          "を",
+          "と"
+        ],
+        "key": 54
+      },
+      {
+        "prompt": "家から会社{blank}三十分です。",
+        "answer": "まで",
+        "distractors": [
+          "から",
+          "を",
+          "と"
+        ],
+        "key": 55
+      },
+      {
+        "prompt": "日本語の授業は二時{blank}始まります。",
+        "answer": "から",
+        "distractors": [
+          "まで",
+          "を",
+          "と"
+        ],
+        "key": 56
+      },
+      {
+        "prompt": "仕事は朝九時から五時{blank}です。",
+        "answer": "まで",
+        "distractors": [
+          "から",
+          "を",
+          "と"
+        ],
+        "key": 57
+      },
+      {
+        "prompt": "東京{blank}大阪まで新幹線で行きます。",
+        "answer": "から",
+        "distractors": [
+          "まで",
+          "を",
+          "と"
+        ],
+        "key": 58
+      },
+      {
+        "prompt": "朝から夜{blank}雨でした。",
+        "answer": "まで",
+        "distractors": [
+          "から",
+          "を",
+          "と"
+        ],
+        "key": 59
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "frequency",
+    "instructionVi": "Chọn dạng động từ theo trạng từ tần suất và động từ trong ngoặc.",
+    "instructionEn": "Choose the verb form required by the frequency expression and the verb in parentheses.",
+    "explanationVi": "あまり và 全然 thường đi với phủ định; よく và いつも có thể đi với khẳng định.",
+    "explanationEn": "あまり and 全然 normally pair with a negative; よく and いつも can pair with an affirmative.",
+    "questions": [
+      {
+        "prompt": "あまりコーヒーを{blank}。（飲みます）",
+        "answer": "飲みません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 60
+      },
+      {
+        "prompt": "全然テレビを{blank}。（見ます）",
+        "answer": "見ません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 61
+      },
+      {
+        "prompt": "あまり肉を{blank}。（食べます）",
+        "answer": "食べません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 62
+      },
+      {
+        "prompt": "全然お酒を{blank}。（飲みます）",
+        "answer": "飲みません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 63
+      },
+      {
+        "prompt": "あまり映画を{blank}。（見ます）",
+        "answer": "見ません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 64
+      },
+      {
+        "prompt": "あまり新聞を{blank}。（読みます）",
+        "answer": "読みません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 65
+      },
+      {
+        "prompt": "全然たばこを{blank}。（吸います）",
+        "answer": "吸いません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 66
+      },
+      {
+        "prompt": "あまり料理を{blank}。（作ります）",
+        "answer": "作りません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 67
+      },
+      {
+        "prompt": "全然車を{blank}。（運転します）",
+        "answer": "運転しません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 68
+      },
+      {
+        "prompt": "あまりスポーツを{blank}。（します）",
+        "answer": "しません",
+        "distractors": [
+          "飲みます",
+          "見ます",
+          "食べます"
+        ],
+        "key": 69
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "invitations",
+    "instructionVi": "Chọn lời mời với ませんか theo động từ trong ngoặc.",
+    "instructionEn": "Choose an invitation using ませんか and the verb in parentheses.",
+    "explanationVi": "Bỏ ます rồi thêm ませんか để mời người nghe cùng làm gì.",
+    "explanationEn": "Replace ます with ませんか to invite someone to do something together.",
+    "questions": [
+      {
+        "prompt": "一緒に昼ご飯を{blank}。（食べます）",
+        "answer": "食べませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 70
+      },
+      {
+        "prompt": "公園に{blank}。（行きます）",
+        "answer": "行きませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 71
+      },
+      {
+        "prompt": "映画を{blank}。（見ます）",
+        "answer": "見ませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 72
+      },
+      {
+        "prompt": "お茶を{blank}。（飲みます）",
+        "answer": "飲みませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 73
+      },
+      {
+        "prompt": "明日、テニスを{blank}。（します）",
+        "answer": "しませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 74
+      },
+      {
+        "prompt": "図書館で{blank}。（勉強します）",
+        "answer": "勉強しませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 75
+      },
+      {
+        "prompt": "海で{blank}。（泳ぎます）",
+        "answer": "泳ぎませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 76
+      },
+      {
+        "prompt": "土曜日に{blank}。（会います）",
+        "answer": "会いませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 77
+      },
+      {
+        "prompt": "一緒に{blank}。（帰ります）",
+        "answer": "帰りませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 78
+      },
+      {
+        "prompt": "この音楽を{blank}。（聞きます）",
+        "answer": "聞きませんか",
+        "distractors": [
+          "食べました",
+          "行きました",
+          "見ました"
+        ],
+        "key": 79
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "verb-te-form",
+    "instructionVi": "Chọn thể て của động từ trong ngoặc.",
+    "instructionEn": "Choose the て form of the verb in parentheses.",
+    "explanationVi": "Thể て có biến âm theo nhóm động từ; 行く đổi thành 行って, する thành して, 来る thành 来て.",
+    "explanationEn": "The て form varies by verb group; 行く becomes 行って, する becomes して and 来る becomes 来て.",
+    "questions": [
+      {
+        "prompt": "食べる → {blank}",
+        "answer": "食べて",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 80
+      },
+      {
+        "prompt": "飲む → {blank}",
+        "answer": "飲んで",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 81
+      },
+      {
+        "prompt": "書く → {blank}",
+        "answer": "書いて",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 82
+      },
+      {
+        "prompt": "話す → {blank}",
+        "answer": "話して",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 83
+      },
+      {
+        "prompt": "待つ → {blank}",
+        "answer": "待って",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 84
+      },
+      {
+        "prompt": "読む → {blank}",
+        "answer": "読んで",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 85
+      },
+      {
+        "prompt": "行く → {blank}",
+        "answer": "行って",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 86
+      },
+      {
+        "prompt": "買う → {blank}",
+        "answer": "買って",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 87
+      },
+      {
+        "prompt": "する → {blank}",
+        "answer": "して",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 88
+      },
+      {
+        "prompt": "来る → {blank}",
+        "answer": "来て",
+        "distractors": [
+          "食べた",
+          "飲んだ",
+          "書いた"
+        ],
+        "key": 89
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "requests-te-kudasai",
+    "instructionVi": "Chọn thể て để tạo yêu cầu với ください.",
+    "instructionEn": "Choose the て form to make a request with ください.",
+    "explanationVi": "Dùng Vて + ください cho lời yêu cầu lịch sự.",
+    "explanationEn": "Use Vて + ください for a polite request.",
+    "questions": [
+      {
+        "prompt": "ここに名前を{blank}ください。（書く）",
+        "answer": "書いて",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 90
+      },
+      {
+        "prompt": "ドアを{blank}ください。（開ける）",
+        "answer": "開けて",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 91
+      },
+      {
+        "prompt": "少し{blank}ください。（待つ）",
+        "answer": "待って",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 92
+      },
+      {
+        "prompt": "この本を{blank}ください。（読む）",
+        "answer": "読んで",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 93
+      },
+      {
+        "prompt": "もう一度{blank}ください。（言う）",
+        "answer": "言って",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 94
+      },
+      {
+        "prompt": "静かに{blank}ください。（する）",
+        "answer": "して",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 95
+      },
+      {
+        "prompt": "こちらへ{blank}ください。（来る）",
+        "answer": "来て",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 96
+      },
+      {
+        "prompt": "窓を{blank}ください。（閉める）",
+        "answer": "閉めて",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 97
+      },
+      {
+        "prompt": "写真を{blank}ください。（見る）",
+        "answer": "見て",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 98
+      },
+      {
+        "prompt": "ゆっくり{blank}ください。（話す）",
+        "answer": "話して",
+        "distractors": [
+          "書く",
+          "開ける",
+          "待つ"
+        ],
+        "key": 99
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "actions-in-progress",
+    "instructionVi": "Chọn dạng ています của động từ trong ngoặc để nói hành động đang diễn ra.",
+    "instructionEn": "Choose the ています form of the verb in parentheses for an ongoing action.",
+    "explanationVi": "Dùng thể て + います cho hành động đang diễn ra trong các tình huống này.",
+    "explanationEn": "Use the て form + います for the ongoing actions in these situations.",
+    "questions": [
+      {
+        "prompt": "今、本を{blank}。（読む）",
+        "answer": "読んでいます",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 100
+      },
+      {
+        "prompt": "母は今、料理を{blank}。（作る）",
+        "answer": "作っています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 101
+      },
+      {
+        "prompt": "弟は今、テレビを{blank}。（見る）",
+        "answer": "見ています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 102
+      },
+      {
+        "prompt": "今、雨が{blank}。（降る）",
+        "answer": "降っています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 103
+      },
+      {
+        "prompt": "父は今、新聞を{blank}。（読む）",
+        "answer": "読んでいます",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 104
+      },
+      {
+        "prompt": "友達は今、電話で{blank}。（話す）",
+        "answer": "話しています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 105
+      },
+      {
+        "prompt": "私は今、メールを{blank}。（書く）",
+        "answer": "書いています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 106
+      },
+      {
+        "prompt": "子どもは今、公園で{blank}。（遊ぶ）",
+        "answer": "遊んでいます",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 107
+      },
+      {
+        "prompt": "姉は今、音楽を{blank}。（聞く）",
+        "answer": "聞いています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 108
+      },
+      {
+        "prompt": "田中さんは今、駅で{blank}。（待つ）",
+        "answer": "待っています",
+        "distractors": [
+          "読みました",
+          "作りました",
+          "見ました"
+        ],
+        "key": 109
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "permission",
+    "instructionVi": "Chọn thể て để hỏi xin phép với もいいですか.",
+    "instructionEn": "Choose the て form to ask permission with もいいですか.",
+    "explanationVi": "Vてもいいですか là cách hỏi xin phép.",
+    "explanationEn": "Vてもいいですか asks permission.",
+    "questions": [
+      {
+        "prompt": "ここに{blank}もいいですか。（座る）",
+        "answer": "座って",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 110
+      },
+      {
+        "prompt": "写真を{blank}もいいですか。（撮る）",
+        "answer": "撮って",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 111
+      },
+      {
+        "prompt": "窓を{blank}もいいですか。（開ける）",
+        "answer": "開けて",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 112
+      },
+      {
+        "prompt": "この辞書を{blank}もいいですか。（使う）",
+        "answer": "使って",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 113
+      },
+      {
+        "prompt": "ここで{blank}もいいですか。（食べる）",
+        "answer": "食べて",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 114
+      },
+      {
+        "prompt": "先に{blank}もいいですか。（帰る）",
+        "answer": "帰って",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 115
+      },
+      {
+        "prompt": "水を{blank}もいいですか。（飲む）",
+        "answer": "飲んで",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 116
+      },
+      {
+        "prompt": "質問を{blank}もいいですか。（する）",
+        "answer": "して",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 117
+      },
+      {
+        "prompt": "名前を{blank}もいいですか。（書く）",
+        "answer": "書いて",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 118
+      },
+      {
+        "prompt": "この本を{blank}もいいですか。（借りる）",
+        "answer": "借りて",
+        "distractors": [
+          "座る",
+          "撮る",
+          "開ける"
+        ],
+        "key": 119
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "prohibition",
+    "instructionVi": "Chọn thể て trong mẫu cấm てはいけません.",
+    "instructionEn": "Choose the て form in the prohibition pattern てはいけません.",
+    "explanationVi": "Dùng Vて + はいけません để diễn đạt điều cấm.",
+    "explanationEn": "Use Vて + はいけません to express a prohibition.",
+    "questions": [
+      {
+        "prompt": "ここでたばこを{blank}はいけません。（吸う）",
+        "answer": "吸って",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 120
+      },
+      {
+        "prompt": "この水を{blank}はいけません。（飲む）",
+        "answer": "飲んで",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 121
+      },
+      {
+        "prompt": "ここに車を{blank}はいけません。（止める）",
+        "answer": "止めて",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 122
+      },
+      {
+        "prompt": "写真を{blank}はいけません。（撮る）",
+        "answer": "撮って",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 123
+      },
+      {
+        "prompt": "授業中に{blank}はいけません。（食べる）",
+        "answer": "食べて",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 124
+      },
+      {
+        "prompt": "このドアを{blank}はいけません。（開ける）",
+        "answer": "開けて",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 125
+      },
+      {
+        "prompt": "廊下を{blank}はいけません。（走る）",
+        "answer": "走って",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 126
+      },
+      {
+        "prompt": "大きな声で{blank}はいけません。（話す）",
+        "answer": "話して",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 127
+      },
+      {
+        "prompt": "ここで{blank}はいけません。（泳ぐ）",
+        "answer": "泳いで",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 128
+      },
+      {
+        "prompt": "展示品に{blank}はいけません。（触る）",
+        "answer": "触って",
+        "distractors": [
+          "吸う",
+          "飲む",
+          "止める"
+        ],
+        "key": 129
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "sequence-te",
+    "instructionVi": "Chọn thể て để nối hành động theo thứ tự.",
+    "instructionEn": "Choose the て form to link actions in sequence.",
+    "explanationVi": "Thể て nối hành động trước với hành động sau.",
+    "explanationEn": "The て form links an earlier action with a following action.",
+    "questions": [
+      {
+        "prompt": "朝ご飯を{blank}、学校に行きます。（食べる）",
+        "answer": "食べて",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 130
+      },
+      {
+        "prompt": "歯を{blank}、寝ます。（磨く）",
+        "answer": "磨いて",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 131
+      },
+      {
+        "prompt": "駅で友達に{blank}、一緒に帰ります。（会う）",
+        "answer": "会って",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 132
+      },
+      {
+        "prompt": "本を{blank}、感想を書きます。（読む）",
+        "answer": "読んで",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 133
+      },
+      {
+        "prompt": "窓を{blank}、掃除します。（開ける）",
+        "answer": "開けて",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 134
+      },
+      {
+        "prompt": "野菜を{blank}、料理します。（洗う）",
+        "answer": "洗って",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 135
+      },
+      {
+        "prompt": "切符を{blank}、電車に乗ります。（買う）",
+        "answer": "買って",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 136
+      },
+      {
+        "prompt": "シャワーを{blank}、寝ます。（浴びる）",
+        "answer": "浴びて",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 137
+      },
+      {
+        "prompt": "宿題を{blank}、テレビを見ます。（する）",
+        "answer": "して",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 138
+      },
+      {
+        "prompt": "靴を{blank}、部屋に入ります。（脱ぐ）",
+        "answer": "脱いで",
+        "distractors": [
+          "食べる",
+          "磨く",
+          "会う"
+        ],
+        "key": 139
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "verb-nai-form",
+    "instructionVi": "Chọn thể ない của động từ.",
+    "instructionEn": "Choose the ない form of the verb.",
+    "explanationVi": "Đổi động từ sang thể phủ định thường; ある có dạng phủ định ない.",
+    "explanationEn": "Form the plain negative; the negative of ある is ない.",
+    "questions": [
+      {
+        "prompt": "行く → {blank}",
+        "answer": "行かない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 140
+      },
+      {
+        "prompt": "食べる → {blank}",
+        "answer": "食べない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 141
+      },
+      {
+        "prompt": "飲む → {blank}",
+        "answer": "飲まない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 142
+      },
+      {
+        "prompt": "話す → {blank}",
+        "answer": "話さない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 143
+      },
+      {
+        "prompt": "待つ → {blank}",
+        "answer": "待たない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 144
+      },
+      {
+        "prompt": "買う → {blank}",
+        "answer": "買わない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 145
+      },
+      {
+        "prompt": "見る → {blank}",
+        "answer": "見ない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 146
+      },
+      {
+        "prompt": "する → {blank}",
+        "answer": "しない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 147
+      },
+      {
+        "prompt": "来る → {blank}",
+        "answer": "来ない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 148
+      },
+      {
+        "prompt": "ある → {blank}",
+        "answer": "ない",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 149
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "negative-requests",
+    "instructionVi": "Chọn thể ない trước でください để yêu cầu đừng làm gì.",
+    "instructionEn": "Choose the ない form before でください to ask someone not to do something.",
+    "explanationVi": "Dùng Vない + でください cho yêu cầu không thực hiện hành động.",
+    "explanationEn": "Use Vない + でください to request that an action not be performed.",
+    "questions": [
+      {
+        "prompt": "ここで写真を{blank}でください。（撮る）",
+        "answer": "撮らない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 150
+      },
+      {
+        "prompt": "窓を{blank}でください。（開ける）",
+        "answer": "開けない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 151
+      },
+      {
+        "prompt": "この水を{blank}でください。（飲む）",
+        "answer": "飲まない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 152
+      },
+      {
+        "prompt": "廊下を{blank}でください。（走る）",
+        "answer": "走らない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 153
+      },
+      {
+        "prompt": "名前を{blank}でください。（忘れる）",
+        "answer": "忘れない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 154
+      },
+      {
+        "prompt": "ここに車を{blank}でください。（止める）",
+        "answer": "止めない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 155
+      },
+      {
+        "prompt": "大きな声で{blank}でください。（話す）",
+        "answer": "話さない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 156
+      },
+      {
+        "prompt": "このボタンを{blank}でください。（押す）",
+        "answer": "押さない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 157
+      },
+      {
+        "prompt": "まだ{blank}でください。（帰る）",
+        "answer": "帰らない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 158
+      },
+      {
+        "prompt": "授業に{blank}でください。（遅れる）",
+        "answer": "遅れない",
+        "distractors": [
+          "撮る",
+          "開ける",
+          "飲む"
+        ],
+        "key": 159
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "obligation",
+    "instructionVi": "Chọn gốc thể ない trước なければなりません để diễn đạt nghĩa vụ.",
+    "instructionEn": "Choose the negative stem before なければなりません to express obligation.",
+    "explanationVi": "Bỏ ない của thể ない rồi thêm なければなりません.",
+    "explanationEn": "Remove ない from the negative form and add なければなりません.",
+    "questions": [
+      {
+        "prompt": "明日、会社に{blank}なければなりません。（行く）",
+        "answer": "行か",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 160
+      },
+      {
+        "prompt": "宿題を{blank}なければなりません。（する）",
+        "answer": "し",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 161
+      },
+      {
+        "prompt": "薬を{blank}なければなりません。（飲む）",
+        "answer": "飲ま",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 162
+      },
+      {
+        "prompt": "早く{blank}なければなりません。（寝る）",
+        "answer": "寝",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 163
+      },
+      {
+        "prompt": "切符を{blank}なければなりません。（買う）",
+        "answer": "買わ",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 164
+      },
+      {
+        "prompt": "名前を{blank}なければなりません。（書く）",
+        "answer": "書か",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 165
+      },
+      {
+        "prompt": "部屋を{blank}なければなりません。（掃除する）",
+        "answer": "掃除し",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 166
+      },
+      {
+        "prompt": "本を{blank}なければなりません。（返す）",
+        "answer": "返さ",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 167
+      },
+      {
+        "prompt": "先生に{blank}なければなりません。（聞く）",
+        "answer": "聞か",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 168
+      },
+      {
+        "prompt": "九時までに{blank}なければなりません。（来る）",
+        "answer": "来",
+        "distractors": [
+          "行き",
+          "して",
+          "飲み"
+        ],
+        "key": 169
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "no-obligation",
+    "instructionVi": "Chọn gốc phủ định trước なくてもいいです để nói không cần làm gì.",
+    "instructionEn": "Choose the negative stem before なくてもいいです to say an action is unnecessary.",
+    "explanationVi": "Bỏ ない rồi thêm なくてもいいです để nói không bắt buộc.",
+    "explanationEn": "Replace ない with なくてもいいです to say an action is not required.",
+    "questions": [
+      {
+        "prompt": "明日は学校に{blank}なくてもいいです。（行く）",
+        "answer": "行か",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 170
+      },
+      {
+        "prompt": "名前を{blank}なくてもいいです。（書く）",
+        "answer": "書か",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 171
+      },
+      {
+        "prompt": "今日は{blank}なくてもいいです。（働く）",
+        "answer": "働か",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 172
+      },
+      {
+        "prompt": "この本を{blank}なくてもいいです。（買う）",
+        "answer": "買わ",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 173
+      },
+      {
+        "prompt": "全部{blank}なくてもいいです。（食べる）",
+        "answer": "食べ",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 174
+      },
+      {
+        "prompt": "急いで{blank}なくてもいいです。（帰る）",
+        "answer": "帰ら",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 175
+      },
+      {
+        "prompt": "靴を{blank}なくてもいいです。（脱ぐ）",
+        "answer": "脱が",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 176
+      },
+      {
+        "prompt": "ここで{blank}なくてもいいです。（待つ）",
+        "answer": "待た",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 177
+      },
+      {
+        "prompt": "明日{blank}なくてもいいです。（来る）",
+        "answer": "来",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 178
+      },
+      {
+        "prompt": "宿題を{blank}なくてもいいです。（する）",
+        "answer": "し",
+        "distractors": [
+          "行き",
+          "書き",
+          "働き"
+        ],
+        "key": 179
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "ability-koto-ga-dekiru",
+    "instructionVi": "Chọn thể từ điển trước ことができます để nói khả năng.",
+    "instructionEn": "Choose the dictionary form before ことができます to express ability.",
+    "explanationVi": "Động từ ở thể từ điển đứng trước ことができます.",
+    "explanationEn": "The dictionary form precedes ことができます.",
+    "questions": [
+      {
+        "prompt": "日本語を{blank}ことができます。（話します）",
+        "answer": "話す",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 180
+      },
+      {
+        "prompt": "漢字を{blank}ことができます。（読みます）",
+        "answer": "読む",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 181
+      },
+      {
+        "prompt": "ピアノを{blank}ことができます。（弾きます）",
+        "answer": "弾く",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 182
+      },
+      {
+        "prompt": "海で{blank}ことができます。（泳ぎます）",
+        "answer": "泳ぐ",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 183
+      },
+      {
+        "prompt": "車を{blank}ことができます。（運転します）",
+        "answer": "運転する",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 184
+      },
+      {
+        "prompt": "一人で{blank}ことができます。（料理します）",
+        "answer": "料理する",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 185
+      },
+      {
+        "prompt": "ひらがなを{blank}ことができます。（書きます）",
+        "answer": "書く",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 186
+      },
+      {
+        "prompt": "ここで切符を{blank}ことができます。（買います）",
+        "answer": "買う",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 187
+      },
+      {
+        "prompt": "この部屋を{blank}ことができます。（使います）",
+        "answer": "使う",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 188
+      },
+      {
+        "prompt": "インターネットで{blank}ことができます。（予約します）",
+        "answer": "予約する",
+        "distractors": [
+          "話します",
+          "読みます",
+          "弾きます"
+        ],
+        "key": 189
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "before-after",
+    "instructionVi": "Chọn thể từ điển trước 前に hoặc thể た trước 後で.",
+    "instructionEn": "Choose the dictionary form before 前に or the た form before 後で.",
+    "explanationVi": "Dùng Vる前に và Vた後で để nêu thứ tự trước/sau.",
+    "explanationEn": "Use Vる前に and Vた後で to express before and after.",
+    "questions": [
+      {
+        "prompt": "寝る{blank}、歯を磨きます。",
+        "answer": "前に",
+        "distractors": [
+          "後で",
+          "ために",
+          "ながら"
+        ],
+        "key": 190
+      },
+      {
+        "prompt": "食べた{blank}、皿を洗います。",
+        "answer": "後で",
+        "distractors": [
+          "前に",
+          "ために",
+          "ながら"
+        ],
+        "key": 191
+      },
+      {
+        "prompt": "出かける{blank}、天気を調べます。",
+        "answer": "前に",
+        "distractors": [
+          "後で",
+          "ために",
+          "ながら"
+        ],
+        "key": 192
+      },
+      {
+        "prompt": "宿題をした{blank}、遊びます。",
+        "answer": "後で",
+        "distractors": [
+          "前に",
+          "ために",
+          "ながら"
+        ],
+        "key": 193
+      },
+      {
+        "prompt": "薬を飲む{blank}、説明を読みます。",
+        "answer": "前に",
+        "distractors": [
+          "後で",
+          "ために",
+          "ながら"
+        ],
+        "key": 194
+      },
+      {
+        "prompt": "映画を見た{blank}、感想を話します。",
+        "answer": "後で",
+        "distractors": [
+          "前に",
+          "ために",
+          "ながら"
+        ],
+        "key": 195
+      },
+      {
+        "prompt": "電車に乗る{blank}、切符を買います。",
+        "answer": "前に",
+        "distractors": [
+          "後で",
+          "ために",
+          "ながら"
+        ],
+        "key": 196
+      },
+      {
+        "prompt": "仕事が終わった{blank}、買い物に行きます。",
+        "answer": "後で",
+        "distractors": [
+          "前に",
+          "ために",
+          "ながら"
+        ],
+        "key": 197
+      },
+      {
+        "prompt": "料理を作る{blank}、手を洗います。",
+        "answer": "前に",
+        "distractors": [
+          "後で",
+          "ために",
+          "ながら"
+        ],
+        "key": 198
+      },
+      {
+        "prompt": "運動した{blank}、水を飲みます。",
+        "answer": "後で",
+        "distractors": [
+          "前に",
+          "ために",
+          "ながら"
+        ],
+        "key": 199
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "verb-ta-form",
+    "instructionVi": "Chọn thể た của động từ.",
+    "instructionEn": "Choose the た form of the verb.",
+    "explanationVi": "Thể た diễn đạt quá khứ thường và có biến âm tương ứng với thể て.",
+    "explanationEn": "The た form expresses the plain past and follows the sound changes of the て form.",
+    "questions": [
+      {
+        "prompt": "食べる → {blank}",
+        "answer": "食べた",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 200
+      },
+      {
+        "prompt": "飲む → {blank}",
+        "answer": "飲んだ",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 201
+      },
+      {
+        "prompt": "書く → {blank}",
+        "answer": "書いた",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 202
+      },
+      {
+        "prompt": "話す → {blank}",
+        "answer": "話した",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 203
+      },
+      {
+        "prompt": "待つ → {blank}",
+        "answer": "待った",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 204
+      },
+      {
+        "prompt": "読む → {blank}",
+        "answer": "読んだ",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 205
+      },
+      {
+        "prompt": "行く → {blank}",
+        "answer": "行った",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 206
+      },
+      {
+        "prompt": "買う → {blank}",
+        "answer": "買った",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 207
+      },
+      {
+        "prompt": "する → {blank}",
+        "answer": "した",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 208
+      },
+      {
+        "prompt": "来る → {blank}",
+        "answer": "来た",
+        "distractors": [
+          "食べて",
+          "飲んで",
+          "書いて"
+        ],
+        "key": 209
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "experience",
+    "instructionVi": "Chọn thể た trước ことがあります để kể trải nghiệm.",
+    "instructionEn": "Choose the た form before ことがあります to describe experience.",
+    "explanationVi": "Vたことがあります diễn đạt đã từng thực hiện hành động.",
+    "explanationEn": "Vたことがあります expresses having experienced an action.",
+    "questions": [
+      {
+        "prompt": "日本に{blank}ことがあります。（行く）",
+        "answer": "行った",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 210
+      },
+      {
+        "prompt": "寿司を{blank}ことがあります。（食べる）",
+        "answer": "食べた",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 211
+      },
+      {
+        "prompt": "富士山に{blank}ことがあります。（登る）",
+        "answer": "登った",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 212
+      },
+      {
+        "prompt": "新幹線に{blank}ことがあります。（乗る）",
+        "answer": "乗った",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 213
+      },
+      {
+        "prompt": "着物を{blank}ことがあります。（着る）",
+        "answer": "着た",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 214
+      },
+      {
+        "prompt": "日本語で手紙を{blank}ことがあります。（書く）",
+        "answer": "書いた",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 215
+      },
+      {
+        "prompt": "京都に{blank}ことがあります。（行く）",
+        "answer": "行った",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 216
+      },
+      {
+        "prompt": "納豆を{blank}ことがあります。（食べる）",
+        "answer": "食べた",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 217
+      },
+      {
+        "prompt": "日本の映画を{blank}ことがあります。（見る）",
+        "answer": "見た",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 218
+      },
+      {
+        "prompt": "海で{blank}ことがあります。（泳ぐ）",
+        "answer": "泳いだ",
+        "distractors": [
+          "行く",
+          "食べる",
+          "登る"
+        ],
+        "key": 219
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "listing-tari",
+    "instructionVi": "Chọn dạng たり của động từ trong ngoặc.",
+    "instructionEn": "Choose the たり form of the verb in parentheses.",
+    "explanationVi": "Thêm り vào thể た để liệt kê các hành động tiêu biểu, thường kết thúc bằng します.",
+    "explanationEn": "Add り to the た form to list representative actions, usually ending with します.",
+    "questions": [
+      {
+        "prompt": "休みの日は本を{blank}、音楽を聞いたりします。（読む）",
+        "answer": "読んだり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 220
+      },
+      {
+        "prompt": "公園で{blank}、写真を撮ったりします。（歩く）",
+        "answer": "歩いたり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 221
+      },
+      {
+        "prompt": "家で料理を{blank}、掃除したりします。（する）",
+        "answer": "したり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 222
+      },
+      {
+        "prompt": "旅行で海に{blank}、山に登ったりします。（行く）",
+        "answer": "行ったり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 223
+      },
+      {
+        "prompt": "友達と映画を{blank}、お茶を飲んだりします。（見る）",
+        "answer": "見たり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 224
+      },
+      {
+        "prompt": "週末は服を{blank}、散歩したりします。（買う）",
+        "answer": "買ったり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 225
+      },
+      {
+        "prompt": "夏休みは{blank}、キャンプをしたりします。（泳ぐ）",
+        "answer": "泳いだり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 226
+      },
+      {
+        "prompt": "子どもは歌を{blank}、踊ったりします。（歌う）",
+        "answer": "歌ったり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 227
+      },
+      {
+        "prompt": "日曜日は長く{blank}、ゲームをしたりします。（寝る）",
+        "answer": "寝たり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 228
+      },
+      {
+        "prompt": "祖母と電話で{blank}、手紙を書いたりします。（話す）",
+        "answer": "話したり",
+        "distractors": [
+          "読んで",
+          "歩いて",
+          "して"
+        ],
+        "key": 229
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "reason-kara",
+    "instructionVi": "Chọn から để nối lý do theo mẫu đang học.",
+    "instructionEn": "Choose から to connect a reason in the target pattern.",
+    "explanationVi": "Mệnh đề lý do có thể kết thúc bằng から.",
+    "explanationEn": "A reason clause can end in から.",
+    "questions": [
+      {
+        "prompt": "雨です{blank}、傘を持っていきます。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 230
+      },
+      {
+        "prompt": "明日は試験です{blank}、勉強します。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 231
+      },
+      {
+        "prompt": "この店は安いです{blank}、よく来ます。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 232
+      },
+      {
+        "prompt": "今日は寒いです{blank}、コートを着ます。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 233
+      },
+      {
+        "prompt": "もう遅いです{blank}、帰ります。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 234
+      },
+      {
+        "prompt": "頭が痛いです{blank}、休みます。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 235
+      },
+      {
+        "prompt": "時間がありません{blank}、タクシーに乗ります。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 236
+      },
+      {
+        "prompt": "おいしいです{blank}、もう一つ食べます。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 237
+      },
+      {
+        "prompt": "駅が近いです{blank}、便利です。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 238
+      },
+      {
+        "prompt": "日曜日です{blank}、会社に行きません。",
+        "answer": "から",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 239
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "contrast-ga",
+    "instructionVi": "Chọn が để nối hai ý tương phản.",
+    "instructionEn": "Choose が to link contrasting statements.",
+    "explanationVi": "Dùng が sau mệnh đề đầu để nối ý tương phản trong các câu này.",
+    "explanationEn": "Use が after the first clause to link contrasting ideas in these sentences.",
+    "questions": [
+      {
+        "prompt": "この店は小さいです{blank}、便利です。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 240
+      },
+      {
+        "prompt": "日本語は難しいです{blank}、おもしろいです。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 241
+      },
+      {
+        "prompt": "この料理は辛いです{blank}、おいしいです。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 242
+      },
+      {
+        "prompt": "昨日は雨でした{blank}、今日は晴れです。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 243
+      },
+      {
+        "prompt": "このかばんは高いです{blank}、丈夫です。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 244
+      },
+      {
+        "prompt": "兄は背が高いです{blank}、弟は低いです。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 245
+      },
+      {
+        "prompt": "駅は近いです{blank}、道が分かりません。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 246
+      },
+      {
+        "prompt": "話せます{blank}、漢字は書けません。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 247
+      },
+      {
+        "prompt": "仕事は忙しいです{blank}、楽しいです。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 248
+      },
+      {
+        "prompt": "コーヒーは好きです{blank}、お酒は嫌いです。",
+        "answer": "が",
+        "distractors": [
+          "を",
+          "へ",
+          "に"
+        ],
+        "key": 249
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "comparison-yori",
+    "instructionVi": "Chọn より để đánh dấu đối tượng làm mốc so sánh.",
+    "instructionEn": "Choose より to mark the comparison standard.",
+    "explanationVi": "A は B より tính từ nghĩa là A có tính chất đó hơn B.",
+    "explanationEn": "A は B より adjective means A has more of that quality than B.",
+    "questions": [
+      {
+        "prompt": "電車はバス{blank}速いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 250
+      },
+      {
+        "prompt": "この本はあの本{blank}安いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 251
+      },
+      {
+        "prompt": "今日は昨日{blank}寒いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 252
+      },
+      {
+        "prompt": "兄は私{blank}背が高いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 253
+      },
+      {
+        "prompt": "新幹線は電車{blank}速いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 254
+      },
+      {
+        "prompt": "この部屋は前の部屋{blank}広いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 255
+      },
+      {
+        "prompt": "日本の夏は春{blank}暑いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 256
+      },
+      {
+        "prompt": "この靴はあの靴{blank}軽いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 257
+      },
+      {
+        "prompt": "駅は学校{blank}近いです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 258
+      },
+      {
+        "prompt": "この問題は前の問題{blank}難しいです。",
+        "answer": "より",
+        "distractors": [
+          "まで",
+          "だけ",
+          "しか"
+        ],
+        "key": 259
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "superlative",
+    "instructionVi": "Chọn 一番 để diễn đạt mức cao nhất trong nhóm.",
+    "instructionEn": "Choose 一番 to express the highest degree within a group.",
+    "explanationVi": "N の中で … が一番 … diễn đạt so sánh nhất trong phạm vi nêu ra.",
+    "explanationEn": "N の中で … が一番 … expresses a superlative within a stated group.",
+    "questions": [
+      {
+        "prompt": "果物の中でりんごが{blank}好きです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 260
+      },
+      {
+        "prompt": "一年で八月が{blank}暑いです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 261
+      },
+      {
+        "prompt": "クラスで田中さんが{blank}背が高いです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 262
+      },
+      {
+        "prompt": "この店が町で{blank}安いです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 263
+      },
+      {
+        "prompt": "家族の中で父が{blank}早く起きます。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 264
+      },
+      {
+        "prompt": "スポーツの中で水泳が{blank}好きです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 265
+      },
+      {
+        "prompt": "この料理が{blank}おいしいです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 266
+      },
+      {
+        "prompt": "三つの部屋でここが{blank}広いです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 267
+      },
+      {
+        "prompt": "旅行で京都が{blank}楽しかったです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 268
+      },
+      {
+        "prompt": "この問題が{blank}難しいです。",
+        "answer": "一番",
+        "distractors": [
+          "あまり",
+          "全然",
+          "まだ"
+        ],
+        "key": 269
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "quantity-counters",
+    "instructionVi": "Chọn cách đọc đúng của số kèm lượng từ trong ngoặc.",
+    "instructionEn": "Choose the reading of the number and counter in parentheses.",
+    "explanationVi": "Chọn lượng từ theo loại đối tượng và chú ý các cách đọc đặc biệt.",
+    "explanationEn": "Choose counters by object type and note irregular readings.",
+    "questions": [
+      {
+        "prompt": "教室に一人います。一人 → {blank}",
+        "answer": "ひとり",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 270
+      },
+      {
+        "prompt": "二人で行きます。二人 → {blank}",
+        "answer": "ふたり",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 271
+      },
+      {
+        "prompt": "猫が三匹います。三匹 → {blank}",
+        "answer": "さんびき",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 272
+      },
+      {
+        "prompt": "鉛筆を一本買います。一本 → {blank}",
+        "answer": "いっぽん",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 273
+      },
+      {
+        "prompt": "本を八冊読みました。八冊 → {blank}",
+        "answer": "はっさつ",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 274
+      },
+      {
+        "prompt": "水を一杯飲みます。一杯 → {blank}",
+        "answer": "いっぱい",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 275
+      },
+      {
+        "prompt": "紙が四枚あります。四枚 → {blank}",
+        "answer": "よんまい",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 276
+      },
+      {
+        "prompt": "車が二台あります。二台 → {blank}",
+        "answer": "にだい",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 277
+      },
+      {
+        "prompt": "りんごを三個ください。三個 → {blank}",
+        "answer": "さんこ",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 278
+      },
+      {
+        "prompt": "二十歳です。二十歳 → {blank}",
+        "answer": "はたち",
+        "distractors": [
+          "いちにん",
+          "ににん",
+          "さんひき"
+        ],
+        "key": 279
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "purpose-ni",
+    "instructionVi": "Chọn に sau gốc ます để nói mục đích di chuyển.",
+    "instructionEn": "Choose に after the ます stem to mark the purpose of movement.",
+    "explanationVi": "Dùng gốc ます + に + động từ di chuyển để nói đi làm gì.",
+    "explanationEn": "Use the ます stem + に + a movement verb to express purpose.",
+    "questions": [
+      {
+        "prompt": "図書館へ勉強し{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 280
+      },
+      {
+        "prompt": "レストランへ食べ{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 281
+      },
+      {
+        "prompt": "公園へ遊び{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 282
+      },
+      {
+        "prompt": "海へ泳ぎ{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 283
+      },
+      {
+        "prompt": "店へパンを買い{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 284
+      },
+      {
+        "prompt": "映画を見{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 285
+      },
+      {
+        "prompt": "友達に会い{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 286
+      },
+      {
+        "prompt": "水を飲み{blank}来ました。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 287
+      },
+      {
+        "prompt": "写真を撮り{blank}行きます。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 288
+      },
+      {
+        "prompt": "忘れ物を取り{blank}帰ります。",
+        "answer": "に",
+        "distractors": [
+          "を",
+          "が",
+          "で"
+        ],
+        "key": 289
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "code": "plain-forms",
+    "instructionVi": "Chọn dạng thường khẳng định hiện tại tương ứng.",
+    "instructionEn": "Choose the corresponding plain affirmative non-past form.",
+    "explanationVi": "Động từ dùng thể từ điển; danh từ và tính từ な kết thúc bằng だ; tính từ い giữ đuôi い.",
+    "explanationEn": "Use the dictionary form for verbs, だ for nouns and na-adjectives, and retain final い for i-adjectives.",
+    "questions": [
+      {
+        "prompt": "行きます → {blank}",
+        "answer": "行く",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 290
+      },
+      {
+        "prompt": "食べます → {blank}",
+        "answer": "食べる",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 291
+      },
+      {
+        "prompt": "飲みます → {blank}",
+        "answer": "飲む",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 292
+      },
+      {
+        "prompt": "読みます → {blank}",
+        "answer": "読む",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 293
+      },
+      {
+        "prompt": "します → {blank}",
+        "answer": "する",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 294
+      },
+      {
+        "prompt": "来ます → {blank}",
+        "answer": "来る",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 295
+      },
+      {
+        "prompt": "学生です → {blank}",
+        "answer": "学生だ",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 296
+      },
+      {
+        "prompt": "静かです → {blank}",
+        "answer": "静かだ",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 297
+      },
+      {
+        "prompt": "高いです → {blank}",
+        "answer": "高い",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 298
+      },
+      {
+        "prompt": "便利です → {blank}",
+        "answer": "便利だ",
+        "distractors": [
+          "行った",
+          "食べた",
+          "飲んだ"
+        ],
+        "key": 299
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "definite-articles",
+    "instructionVi": "Chọn mạo từ xác định ở Nominativ.",
+    "instructionEn": "Choose the definite article in the nominative.",
+    "explanationVi": "Chọn der/die/das theo giống danh từ số ít; số nhiều dùng die.",
+    "explanationEn": "Choose der/die/das by singular noun gender; plural uses die.",
+    "questions": [
+      {
+        "prompt": "{blank} Tisch ist neu.",
+        "answer": "Der",
+        "distractors": [
+          "Die",
+          "Das",
+          "Den"
+        ],
+        "key": 0
+      },
+      {
+        "prompt": "{blank} Lampe ist hell.",
+        "answer": "Die",
+        "distractors": [
+          "Der",
+          "Das",
+          "Den"
+        ],
+        "key": 1
+      },
+      {
+        "prompt": "{blank} Buch liegt hier.",
+        "answer": "Das",
+        "distractors": [
+          "Der",
+          "Die",
+          "Den"
+        ],
+        "key": 2
+      },
+      {
+        "prompt": "{blank} Stuhl ist bequem.",
+        "answer": "Der",
+        "distractors": [
+          "Die",
+          "Das",
+          "Den"
+        ],
+        "key": 3
+      },
+      {
+        "prompt": "{blank} Fenster ist offen.",
+        "answer": "Das",
+        "distractors": [
+          "Der",
+          "Die",
+          "Den"
+        ],
+        "key": 4
+      },
+      {
+        "prompt": "{blank} Schule ist groß.",
+        "answer": "Die",
+        "distractors": [
+          "Der",
+          "Das",
+          "Den"
+        ],
+        "key": 5
+      },
+      {
+        "prompt": "{blank} Auto ist rot.",
+        "answer": "Das",
+        "distractors": [
+          "Der",
+          "Die",
+          "Den"
+        ],
+        "key": 6
+      },
+      {
+        "prompt": "{blank} Mann wartet.",
+        "answer": "Der",
+        "distractors": [
+          "Die",
+          "Das",
+          "Den"
+        ],
+        "key": 7
+      },
+      {
+        "prompt": "{blank} Frau arbeitet.",
+        "answer": "Die",
+        "distractors": [
+          "Der",
+          "Das",
+          "Den"
+        ],
+        "key": 8
+      },
+      {
+        "prompt": "{blank} Kind spielt.",
+        "answer": "Das",
+        "distractors": [
+          "Der",
+          "Die",
+          "Den"
+        ],
+        "key": 9
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "indefinite-articles",
+    "instructionVi": "Chọn mạo từ bất định ở Nominativ.",
+    "instructionEn": "Choose the indefinite article in the nominative.",
+    "explanationVi": "Ở Nominativ số ít, danh từ giống đực/trung dùng ein, giống cái dùng eine.",
+    "explanationEn": "In the singular nominative, masculine/neuter nouns take ein and feminine nouns take eine.",
+    "questions": [
+      {
+        "prompt": "Das ist {blank} Tisch.",
+        "answer": "ein",
+        "distractors": [
+          "eine",
+          "einen",
+          "einem"
+        ],
+        "key": 10
+      },
+      {
+        "prompt": "Das ist {blank} Lampe.",
+        "answer": "eine",
+        "distractors": [
+          "ein",
+          "einen",
+          "einem"
+        ],
+        "key": 11
+      },
+      {
+        "prompt": "Hier steht {blank} Stuhl.",
+        "answer": "ein",
+        "distractors": [
+          "eine",
+          "einen",
+          "einem"
+        ],
+        "key": 12
+      },
+      {
+        "prompt": "Dort ist {blank} Schule.",
+        "answer": "eine",
+        "distractors": [
+          "ein",
+          "einen",
+          "einem"
+        ],
+        "key": 13
+      },
+      {
+        "prompt": "Das ist {blank} Buch.",
+        "answer": "ein",
+        "distractors": [
+          "eine",
+          "einen",
+          "einem"
+        ],
+        "key": 14
+      },
+      {
+        "prompt": "Hier wartet {blank} Frau.",
+        "answer": "eine",
+        "distractors": [
+          "ein",
+          "einen",
+          "einem"
+        ],
+        "key": 15
+      },
+      {
+        "prompt": "Dort spielt {blank} Kind.",
+        "answer": "ein",
+        "distractors": [
+          "eine",
+          "einen",
+          "einem"
+        ],
+        "key": 16
+      },
+      {
+        "prompt": "Das ist {blank} Tasche.",
+        "answer": "eine",
+        "distractors": [
+          "ein",
+          "einen",
+          "einem"
+        ],
+        "key": 17
+      },
+      {
+        "prompt": "Vor dem Haus steht {blank} Auto.",
+        "answer": "ein",
+        "distractors": [
+          "eine",
+          "einen",
+          "einem"
+        ],
+        "key": 18
+      },
+      {
+        "prompt": "Hier ist {blank} Flasche.",
+        "answer": "eine",
+        "distractors": [
+          "ein",
+          "einen",
+          "einem"
+        ],
+        "key": 19
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "plural-nouns",
+    "instructionVi": "Chọn dạng số nhiều của danh từ trong ngoặc, ở Nominativ.",
+    "instructionEn": "Choose the nominative plural of the noun in parentheses.",
+    "explanationVi": "Số nhiều cần học cùng danh từ; chú ý umlaut và hậu tố.",
+    "explanationEn": "Learn plurals with each noun; note umlauts and suffixes.",
+    "questions": [
+      {
+        "prompt": "Hier sind zwei {blank}. (Buch)",
+        "answer": "Bücher",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 20
+      },
+      {
+        "prompt": "Dort stehen drei {blank}. (Tisch)",
+        "answer": "Tische",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 21
+      },
+      {
+        "prompt": "Im Park spielen viele {blank}. (Kind)",
+        "answer": "Kinder",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 22
+      },
+      {
+        "prompt": "Hier warten zwei {blank}. (Frau)",
+        "answer": "Frauen",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 23
+      },
+      {
+        "prompt": "Auf dem Tisch liegen vier {blank}. (Apfel)",
+        "answer": "Äpfel",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 24
+      },
+      {
+        "prompt": "Vor der Schule stehen fünf {blank}. (Auto)",
+        "answer": "Autos",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 25
+      },
+      {
+        "prompt": "Im Haus sind drei {blank}. (Zimmer)",
+        "answer": "Zimmer",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 26
+      },
+      {
+        "prompt": "Dort wohnen zwei {blank}. (Mann)",
+        "answer": "Männer",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 27
+      },
+      {
+        "prompt": "Im Schrank stehen sechs {blank}. (Glas)",
+        "answer": "Gläser",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 28
+      },
+      {
+        "prompt": "Hier sind zwei {blank}. (Stadt)",
+        "answer": "Städte",
+        "distractors": [
+          "Buch",
+          "Tisch",
+          "Kind"
+        ],
+        "key": 29
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "negation-kein",
+    "instructionVi": "Chọn dạng kein phù hợp để phủ định danh từ.",
+    "instructionEn": "Choose the appropriate form of kein to negate the noun.",
+    "explanationVi": "kein biến đổi theo giống, số và cách như nhóm ein.",
+    "explanationEn": "kein inflects by gender, number and case like the ein group.",
+    "questions": [
+      {
+        "prompt": "Das ist {blank} Tisch. (Nominativ)",
+        "answer": "kein",
+        "distractors": [
+          "keine",
+          "keinen",
+          "keinem"
+        ],
+        "key": 30
+      },
+      {
+        "prompt": "Das ist {blank} Lampe. (Nominativ)",
+        "answer": "keine",
+        "distractors": [
+          "kein",
+          "keinen",
+          "keinem"
+        ],
+        "key": 31
+      },
+      {
+        "prompt": "Ich habe {blank} Auto. (Akkusativ)",
+        "answer": "kein",
+        "distractors": [
+          "keine",
+          "keinen",
+          "keinem"
+        ],
+        "key": 32
+      },
+      {
+        "prompt": "Ich habe {blank} Bruder. (Akkusativ)",
+        "answer": "keinen",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinem"
+        ],
+        "key": 33
+      },
+      {
+        "prompt": "Hier sind {blank} Bücher. (Plural)",
+        "answer": "keine",
+        "distractors": [
+          "kein",
+          "keinen",
+          "keinem"
+        ],
+        "key": 34
+      },
+      {
+        "prompt": "Sie kauft {blank} Tasche. (Akkusativ)",
+        "answer": "keine",
+        "distractors": [
+          "kein",
+          "keinen",
+          "keinem"
+        ],
+        "key": 35
+      },
+      {
+        "prompt": "Er hat {blank} Zeit. (Akkusativ)",
+        "answer": "keine",
+        "distractors": [
+          "kein",
+          "keinen",
+          "keinem"
+        ],
+        "key": 36
+      },
+      {
+        "prompt": "Wir haben {blank} Hund. (Akkusativ)",
+        "answer": "keinen",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinem"
+        ],
+        "key": 37
+      },
+      {
+        "prompt": "Das ist {blank} Problem. (Nominativ)",
+        "answer": "kein",
+        "distractors": [
+          "keine",
+          "keinen",
+          "keinem"
+        ],
+        "key": 38
+      },
+      {
+        "prompt": "Hier wohnen {blank} Kinder. (Plural)",
+        "answer": "keine",
+        "distractors": [
+          "kein",
+          "keinen",
+          "keinem"
+        ],
+        "key": 39
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "negation-nicht",
+    "instructionVi": "Chọn nicht để phủ định câu, tính từ hoặc cụm được nêu.",
+    "instructionEn": "Choose nicht to negate the sentence, adjective or phrase.",
+    "explanationVi": "nicht phủ định động từ, tính từ hoặc thành phần câu; kein dùng với danh từ phù hợp.",
+    "explanationEn": "nicht negates verbs, adjectives or phrases; kein is used with appropriate nouns.",
+    "questions": [
+      {
+        "prompt": "Ich komme heute {blank}.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 40
+      },
+      {
+        "prompt": "Das Wetter ist {blank} gut.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 41
+      },
+      {
+        "prompt": "Er arbeitet morgen {blank}.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 42
+      },
+      {
+        "prompt": "Die Suppe ist {blank} heiß.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 43
+      },
+      {
+        "prompt": "Wir wohnen {blank} in Berlin.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 44
+      },
+      {
+        "prompt": "Sie ist heute {blank} müde.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 45
+      },
+      {
+        "prompt": "Der Bus fährt {blank} nach Hamburg.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 46
+      },
+      {
+        "prompt": "Ich verstehe das {blank}.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 47
+      },
+      {
+        "prompt": "Das Buch ist {blank} teuer.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 48
+      },
+      {
+        "prompt": "Wir gehen heute {blank} ins Kino.",
+        "answer": "nicht",
+        "distractors": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "key": 49
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "possessives",
+    "instructionVi": "Chọn dạng mein phù hợp với danh từ và cách.",
+    "instructionEn": "Choose the appropriate form of mein for the noun and case.",
+    "explanationVi": "Từ sở hữu có đuôi theo giống, số và cách của danh từ đi sau.",
+    "explanationEn": "Possessives take endings based on the following noun gender, number and case.",
+    "questions": [
+      {
+        "prompt": "Das ist {blank} Vater. (mein)",
+        "answer": "mein",
+        "distractors": [
+          "meine",
+          "meinen",
+          "meinem"
+        ],
+        "key": 50
+      },
+      {
+        "prompt": "Das ist {blank} Mutter. (mein)",
+        "answer": "meine",
+        "distractors": [
+          "mein",
+          "meinen",
+          "meinem"
+        ],
+        "key": 51
+      },
+      {
+        "prompt": "Ich sehe {blank} Bruder. (mein)",
+        "answer": "meinen",
+        "distractors": [
+          "mein",
+          "meine",
+          "meinem"
+        ],
+        "key": 52
+      },
+      {
+        "prompt": "Hier ist {blank} Buch. (mein)",
+        "answer": "mein",
+        "distractors": [
+          "meine",
+          "meinen",
+          "meinem"
+        ],
+        "key": 53
+      },
+      {
+        "prompt": "Das sind {blank} Freunde. (mein)",
+        "answer": "meine",
+        "distractors": [
+          "mein",
+          "meinen",
+          "meinem"
+        ],
+        "key": 54
+      },
+      {
+        "prompt": "Ich helfe {blank} Schwester. (mein)",
+        "answer": "meiner",
+        "distractors": [
+          "mein",
+          "meine",
+          "meinen"
+        ],
+        "key": 55
+      },
+      {
+        "prompt": "Ich fahre mit {blank} Auto. (mein)",
+        "answer": "meinem",
+        "distractors": [
+          "mein",
+          "meine",
+          "meinen"
+        ],
+        "key": 56
+      },
+      {
+        "prompt": "Ich besuche {blank} Tante. (mein)",
+        "answer": "meine",
+        "distractors": [
+          "mein",
+          "meinen",
+          "meinem"
+        ],
+        "key": 57
+      },
+      {
+        "prompt": "Das ist {blank} Zimmer. (mein)",
+        "answer": "mein",
+        "distractors": [
+          "meine",
+          "meinen",
+          "meinem"
+        ],
+        "key": 58
+      },
+      {
+        "prompt": "Ich spreche mit {blank} Vater. (mein)",
+        "answer": "meinem",
+        "distractors": [
+          "mein",
+          "meine",
+          "meinen"
+        ],
+        "key": 59
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "predicate-adjectives",
+    "instructionVi": "Chọn tính từ ở vị trí vị ngữ sau sein.",
+    "instructionEn": "Choose the predicative adjective after sein.",
+    "explanationVi": "Tính từ sau sein không mang đuôi theo danh từ.",
+    "explanationEn": "Predicative adjectives after sein do not take noun agreement endings.",
+    "questions": [
+      {
+        "prompt": "Das Zimmer ist {blank}. (klein)",
+        "answer": "klein",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 60
+      },
+      {
+        "prompt": "Die Tasche ist {blank}. (neu)",
+        "answer": "neu",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 61
+      },
+      {
+        "prompt": "Das Auto ist {blank}. (schnell)",
+        "answer": "schnell",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 62
+      },
+      {
+        "prompt": "Die Bücher sind {blank}. (teuer)",
+        "answer": "teuer",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 63
+      },
+      {
+        "prompt": "Der Kaffee ist {blank}. (heiß)",
+        "answer": "heiß",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 64
+      },
+      {
+        "prompt": "Die Suppe ist {blank}. (kalt)",
+        "answer": "kalt",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 65
+      },
+      {
+        "prompt": "Das Kind ist {blank}. (müde)",
+        "answer": "müde",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 66
+      },
+      {
+        "prompt": "Die Straße ist {blank}. (lang)",
+        "answer": "lang",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 67
+      },
+      {
+        "prompt": "Der Tisch ist {blank}. (alt)",
+        "answer": "alt",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 68
+      },
+      {
+        "prompt": "Die Wohnung ist {blank}. (schön)",
+        "answer": "schön",
+        "distractors": [
+          "kleine",
+          "neue",
+          "schnelle"
+        ],
+        "key": 69
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "accusative",
+    "instructionVi": "Chọn mạo từ xác định ở Akkusativ.",
+    "instructionEn": "Choose the definite article in the accusative.",
+    "explanationVi": "Ở Akkusativ, giống đực der thành den; die/das không đổi.",
+    "explanationEn": "In the accusative, masculine der becomes den; die/das remain unchanged.",
+    "questions": [
+      {
+        "prompt": "Ich sehe {blank} Mann.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 70
+      },
+      {
+        "prompt": "Sie kauft {blank} Tasche.",
+        "answer": "die",
+        "distractors": [
+          "den",
+          "das",
+          "dem"
+        ],
+        "key": 71
+      },
+      {
+        "prompt": "Wir lesen {blank} Buch.",
+        "answer": "das",
+        "distractors": [
+          "den",
+          "die",
+          "dem"
+        ],
+        "key": 72
+      },
+      {
+        "prompt": "Er nimmt {blank} Bus.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 73
+      },
+      {
+        "prompt": "Ich öffne {blank} Tür.",
+        "answer": "die",
+        "distractors": [
+          "den",
+          "das",
+          "dem"
+        ],
+        "key": 74
+      },
+      {
+        "prompt": "Sie besucht {blank} Vater.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 75
+      },
+      {
+        "prompt": "Wir finden {blank} Schlüssel.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 76
+      },
+      {
+        "prompt": "Er trinkt {blank} Wasser.",
+        "answer": "das",
+        "distractors": [
+          "den",
+          "die",
+          "dem"
+        ],
+        "key": 77
+      },
+      {
+        "prompt": "Ich höre {blank} Musik.",
+        "answer": "die",
+        "distractors": [
+          "den",
+          "das",
+          "dem"
+        ],
+        "key": 78
+      },
+      {
+        "prompt": "Sie sucht {blank} Bahnhof.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 79
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "accusative-pronouns",
+    "instructionVi": "Chọn đại từ Akkusativ tương ứng với đại từ trong ngoặc.",
+    "instructionEn": "Choose the accusative pronoun corresponding to the pronoun in parentheses.",
+    "explanationVi": "Đại từ Akkusativ gồm mich, dich, ihn, sie, es, uns, euch, sie, Sie.",
+    "explanationEn": "Accusative pronouns include mich, dich, ihn, sie, es, uns, euch, sie and Sie.",
+    "questions": [
+      {
+        "prompt": "Kannst du {blank} hören? (ich)",
+        "answer": "mich",
+        "distractors": [
+          "dich",
+          "ihn",
+          "uns"
+        ],
+        "key": 80
+      },
+      {
+        "prompt": "Ich sehe {blank}. (du)",
+        "answer": "dich",
+        "distractors": [
+          "mich",
+          "ihn",
+          "uns"
+        ],
+        "key": 81
+      },
+      {
+        "prompt": "Wir besuchen {blank}. (er)",
+        "answer": "ihn",
+        "distractors": [
+          "mich",
+          "dich",
+          "uns"
+        ],
+        "key": 82
+      },
+      {
+        "prompt": "Er kennt {blank}. (sie, Singular)",
+        "answer": "sie",
+        "distractors": [
+          "mich",
+          "dich",
+          "ihn"
+        ],
+        "key": 83
+      },
+      {
+        "prompt": "Ich kaufe {blank}. (es)",
+        "answer": "es",
+        "distractors": [
+          "mich",
+          "dich",
+          "ihn"
+        ],
+        "key": 84
+      },
+      {
+        "prompt": "Sie besucht {blank}. (wir)",
+        "answer": "uns",
+        "distractors": [
+          "mich",
+          "dich",
+          "ihn"
+        ],
+        "key": 85
+      },
+      {
+        "prompt": "Wir hören {blank}. (ihr)",
+        "answer": "euch",
+        "distractors": [
+          "mich",
+          "dich",
+          "ihn"
+        ],
+        "key": 86
+      },
+      {
+        "prompt": "Ich sehe {blank}. (Sie, höflich)",
+        "answer": "Sie",
+        "distractors": [
+          "mich",
+          "dich",
+          "ihn"
+        ],
+        "key": 87
+      },
+      {
+        "prompt": "Die Lehrerin fragt {blank}. (ich)",
+        "answer": "mich",
+        "distractors": [
+          "dich",
+          "ihn",
+          "uns"
+        ],
+        "key": 88
+      },
+      {
+        "prompt": "Der Arzt untersucht {blank}. (er)",
+        "answer": "ihn",
+        "distractors": [
+          "mich",
+          "dich",
+          "uns"
+        ],
+        "key": 89
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "dative",
+    "instructionVi": "Chọn mạo từ xác định ở Dativ.",
+    "instructionEn": "Choose the definite article in the dative.",
+    "explanationVi": "Dativ dùng dem cho giống đực/trung, der cho giống cái và den cho số nhiều.",
+    "explanationEn": "Dative uses dem for masculine/neuter, der for feminine and den for plural.",
+    "questions": [
+      {
+        "prompt": "Ich helfe {blank} Mann.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "des"
+        ],
+        "key": 90
+      },
+      {
+        "prompt": "Er dankt {blank} Frau.",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "des"
+        ],
+        "key": 91
+      },
+      {
+        "prompt": "Das gehört {blank} Kind.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "des"
+        ],
+        "key": 92
+      },
+      {
+        "prompt": "Wir helfen {blank} Kindern.",
+        "answer": "den",
+        "distractors": [
+          "dem",
+          "der",
+          "des"
+        ],
+        "key": 93
+      },
+      {
+        "prompt": "Ich spreche mit {blank} Lehrerin.",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "des"
+        ],
+        "key": 94
+      },
+      {
+        "prompt": "Sie fährt mit {blank} Bus.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "des"
+        ],
+        "key": 95
+      },
+      {
+        "prompt": "Er spielt mit {blank} Hund.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "des"
+        ],
+        "key": 96
+      },
+      {
+        "prompt": "Das Geschenk ist von {blank} Mutter.",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "des"
+        ],
+        "key": 97
+      },
+      {
+        "prompt": "Wir kommen aus {blank} Haus.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "des"
+        ],
+        "key": 98
+      },
+      {
+        "prompt": "Sie spricht mit {blank} Freunden.",
+        "answer": "den",
+        "distractors": [
+          "dem",
+          "der",
+          "des"
+        ],
+        "key": 99
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "dative-pronouns",
+    "instructionVi": "Chọn đại từ Dativ tương ứng.",
+    "instructionEn": "Choose the corresponding dative pronoun.",
+    "explanationVi": "Đại từ Dativ gồm mir, dir, ihm, ihr, uns, euch, ihnen và Ihnen.",
+    "explanationEn": "Dative pronouns include mir, dir, ihm, ihr, uns, euch, ihnen and Ihnen.",
+    "questions": [
+      {
+        "prompt": "Kannst du {blank} helfen? (ich)",
+        "answer": "mir",
+        "distractors": [
+          "dir",
+          "ihm",
+          "ihr"
+        ],
+        "key": 100
+      },
+      {
+        "prompt": "Ich danke {blank}. (du)",
+        "answer": "dir",
+        "distractors": [
+          "mir",
+          "ihm",
+          "ihr"
+        ],
+        "key": 101
+      },
+      {
+        "prompt": "Das Buch gehört {blank}. (er)",
+        "answer": "ihm",
+        "distractors": [
+          "mir",
+          "dir",
+          "ihr"
+        ],
+        "key": 102
+      },
+      {
+        "prompt": "Wir helfen {blank}. (sie, Singular)",
+        "answer": "ihr",
+        "distractors": [
+          "mir",
+          "dir",
+          "ihm"
+        ],
+        "key": 103
+      },
+      {
+        "prompt": "Er antwortet {blank}. (wir)",
+        "answer": "uns",
+        "distractors": [
+          "mir",
+          "dir",
+          "ihm"
+        ],
+        "key": 104
+      },
+      {
+        "prompt": "Ich danke {blank}. (ihr)",
+        "answer": "euch",
+        "distractors": [
+          "mir",
+          "dir",
+          "ihm"
+        ],
+        "key": 105
+      },
+      {
+        "prompt": "Wir helfen {blank}. (sie, Plural)",
+        "answer": "ihnen",
+        "distractors": [
+          "mir",
+          "dir",
+          "ihm"
+        ],
+        "key": 106
+      },
+      {
+        "prompt": "Kann ich {blank} helfen? (Sie, höflich)",
+        "answer": "Ihnen",
+        "distractors": [
+          "mir",
+          "dir",
+          "ihm"
+        ],
+        "key": 107
+      },
+      {
+        "prompt": "Der Arzt hilft {blank}. (ich)",
+        "answer": "mir",
+        "distractors": [
+          "dir",
+          "ihm",
+          "ihr"
+        ],
+        "key": 108
+      },
+      {
+        "prompt": "Die Tasche gehört {blank}. (du)",
+        "answer": "dir",
+        "distractors": [
+          "mir",
+          "ihm",
+          "ihr"
+        ],
+        "key": 109
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "dative-prepositions",
+    "instructionVi": "Chọn đuôi mạo từ sau giới từ Dativ.",
+    "instructionEn": "Choose the article after a dative preposition.",
+    "explanationVi": "Các giới từ aus, bei, mit, nach, seit, von, zu trong bài này yêu cầu Dativ.",
+    "explanationEn": "The prepositions aus, bei, mit, nach, seit, von and zu in these exercises require the dative.",
+    "questions": [
+      {
+        "prompt": "Ich fahre mit {blank} Bus.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "einer"
+        ],
+        "key": 110
+      },
+      {
+        "prompt": "Er kommt aus {blank} Schweiz.",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "einer"
+        ],
+        "key": 111
+      },
+      {
+        "prompt": "Sie wohnt bei {blank} Eltern.",
+        "answer": "den",
+        "distractors": [
+          "dem",
+          "der",
+          "einer"
+        ],
+        "key": 112
+      },
+      {
+        "prompt": "Ich komme von {blank} Arbeit.",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "einer"
+        ],
+        "key": 113
+      },
+      {
+        "prompt": "Wir gehen zu {blank} Arzt.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "einer"
+        ],
+        "key": 114
+      },
+      {
+        "prompt": "Nach {blank} Unterricht gehen wir heim.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "einer"
+        ],
+        "key": 115
+      },
+      {
+        "prompt": "Seit {blank} Woche regnet es.",
+        "answer": "einer",
+        "distractors": [
+          "dem",
+          "der",
+          "den"
+        ],
+        "key": 116
+      },
+      {
+        "prompt": "Das ist ein Brief von {blank} Bruder.",
+        "answer": "meinem",
+        "distractors": [
+          "dem",
+          "der",
+          "den"
+        ],
+        "key": 117
+      },
+      {
+        "prompt": "Er fährt mit {blank} Fahrrad.",
+        "answer": "dem",
+        "distractors": [
+          "der",
+          "den",
+          "einer"
+        ],
+        "key": 118
+      },
+      {
+        "prompt": "Sie arbeitet bei {blank} Firma.",
+        "answer": "einer",
+        "distractors": [
+          "dem",
+          "der",
+          "den"
+        ],
+        "key": 119
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "accusative-prepositions",
+    "instructionVi": "Chọn mạo từ sau giới từ Akkusativ.",
+    "instructionEn": "Choose the article after an accusative preposition.",
+    "explanationVi": "durch, für, gegen, ohne, um trong các câu này yêu cầu Akkusativ.",
+    "explanationEn": "durch, für, gegen, ohne and um take the accusative in these sentences.",
+    "questions": [
+      {
+        "prompt": "Das Geschenk ist für {blank} Vater.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 120
+      },
+      {
+        "prompt": "Wir gehen durch {blank} Park.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 121
+      },
+      {
+        "prompt": "Er geht ohne {blank} Mantel.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 122
+      },
+      {
+        "prompt": "Das Auto fährt gegen {blank} Baum.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 123
+      },
+      {
+        "prompt": "Wir sitzen um {blank} Tisch.",
+        "answer": "den",
+        "distractors": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "key": 124
+      },
+      {
+        "prompt": "Der Brief ist für {blank} Mutter.",
+        "answer": "die",
+        "distractors": [
+          "den",
+          "das",
+          "dem"
+        ],
+        "key": 125
+      },
+      {
+        "prompt": "Sie geht ohne {blank} Tasche.",
+        "answer": "die",
+        "distractors": [
+          "den",
+          "das",
+          "dem"
+        ],
+        "key": 126
+      },
+      {
+        "prompt": "Wir laufen durch {blank} Stadt.",
+        "answer": "die",
+        "distractors": [
+          "den",
+          "das",
+          "dem"
+        ],
+        "key": 127
+      },
+      {
+        "prompt": "Er kauft etwas für {blank} Kind.",
+        "answer": "das",
+        "distractors": [
+          "den",
+          "die",
+          "dem"
+        ],
+        "key": 128
+      },
+      {
+        "prompt": "Wir gehen um {blank} Haus.",
+        "answer": "das",
+        "distractors": [
+          "den",
+          "die",
+          "dem"
+        ],
+        "key": 129
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "local-in-an-auf",
+    "instructionVi": "Chọn mạo từ theo vị trí Wo? hoặc hướng đến Wohin?.",
+    "instructionEn": "Choose the article according to location (Wo?) or destination (Wohin?).",
+    "explanationVi": "Vị trí dùng Dativ, hướng đến dùng Akkusativ với in/an/auf trong các câu này.",
+    "explanationEn": "Location takes dative and destination takes accusative with in/an/auf in these sentences.",
+    "questions": [
+      {
+        "prompt": "Das Buch liegt auf {blank} Tisch. (Wo?)",
+        "answer": "dem",
+        "distractors": [
+          "den",
+          "der",
+          "die"
+        ],
+        "key": 130
+      },
+      {
+        "prompt": "Ich lege das Buch auf {blank} Tisch. (Wohin?)",
+        "answer": "den",
+        "distractors": [
+          "dem",
+          "der",
+          "die"
+        ],
+        "key": 131
+      },
+      {
+        "prompt": "Das Bild hängt an {blank} Wand. (Wo?)",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "die"
+        ],
+        "key": 132
+      },
+      {
+        "prompt": "Ich hänge das Bild an {blank} Wand. (Wohin?)",
+        "answer": "die",
+        "distractors": [
+          "dem",
+          "den",
+          "der"
+        ],
+        "key": 133
+      },
+      {
+        "prompt": "Wir sind in {blank} Schule. (Wo?)",
+        "answer": "der",
+        "distractors": [
+          "dem",
+          "den",
+          "die"
+        ],
+        "key": 134
+      },
+      {
+        "prompt": "Wir gehen in {blank} Schule. (Wohin?)",
+        "answer": "die",
+        "distractors": [
+          "dem",
+          "den",
+          "der"
+        ],
+        "key": 135
+      },
+      {
+        "prompt": "Das Kind sitzt auf {blank} Stuhl. (Wo?)",
+        "answer": "dem",
+        "distractors": [
+          "den",
+          "der",
+          "die"
+        ],
+        "key": 136
+      },
+      {
+        "prompt": "Das Kind setzt sich auf {blank} Stuhl. (Wohin?)",
+        "answer": "den",
+        "distractors": [
+          "dem",
+          "der",
+          "die"
+        ],
+        "key": 137
+      },
+      {
+        "prompt": "Sie ist in {blank} Zimmer. (Wo?)",
+        "answer": "dem",
+        "distractors": [
+          "den",
+          "der",
+          "die"
+        ],
+        "key": 138
+      },
+      {
+        "prompt": "Sie geht in {blank} Zimmer. (Wohin?)",
+        "answer": "das",
+        "distractors": [
+          "dem",
+          "den",
+          "der"
+        ],
+        "key": 139
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "time-prepositions",
+    "instructionVi": "Chọn am, im hoặc um theo thời gian được nêu.",
+    "instructionEn": "Choose am, im or um for the time expression.",
+    "explanationVi": "Dùng am với thứ/ngày, im với tháng và um với giờ.",
+    "explanationEn": "Use am with weekdays/dates, im with months and um with clock times.",
+    "questions": [
+      {
+        "prompt": "Der Kurs beginnt {blank} Montag.",
+        "answer": "am",
+        "distractors": [
+          "im",
+          "um",
+          "auf"
+        ],
+        "key": 140
+      },
+      {
+        "prompt": "Wir fahren {blank} Juli in Urlaub.",
+        "answer": "im",
+        "distractors": [
+          "am",
+          "um",
+          "auf"
+        ],
+        "key": 141
+      },
+      {
+        "prompt": "Der Bus kommt {blank} acht Uhr.",
+        "answer": "um",
+        "distractors": [
+          "am",
+          "im",
+          "auf"
+        ],
+        "key": 142
+      },
+      {
+        "prompt": "Ich habe {blank} Freitag frei.",
+        "answer": "am",
+        "distractors": [
+          "im",
+          "um",
+          "auf"
+        ],
+        "key": 143
+      },
+      {
+        "prompt": "Mein Geburtstag ist {blank} März.",
+        "answer": "im",
+        "distractors": [
+          "am",
+          "um",
+          "auf"
+        ],
+        "key": 144
+      },
+      {
+        "prompt": "Das Treffen ist {blank} zehn Uhr.",
+        "answer": "um",
+        "distractors": [
+          "am",
+          "im",
+          "auf"
+        ],
+        "key": 145
+      },
+      {
+        "prompt": "Wir feiern {blank} ersten Mai.",
+        "answer": "am",
+        "distractors": [
+          "im",
+          "um",
+          "auf"
+        ],
+        "key": 146
+      },
+      {
+        "prompt": "Es schneit oft {blank} Januar.",
+        "answer": "im",
+        "distractors": [
+          "am",
+          "um",
+          "auf"
+        ],
+        "key": 147
+      },
+      {
+        "prompt": "Der Film beginnt {blank} neunzehn Uhr.",
+        "answer": "um",
+        "distractors": [
+          "am",
+          "im",
+          "auf"
+        ],
+        "key": 148
+      },
+      {
+        "prompt": "Wir treffen uns {blank} Sonntag.",
+        "answer": "am",
+        "distractors": [
+          "im",
+          "um",
+          "auf"
+        ],
+        "key": 149
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "clock-time",
+    "instructionVi": "Chọn cách đọc đúng của giờ được ghi.",
+    "instructionEn": "Choose the reading of the given time.",
+    "explanationVi": "Giờ chính thức dùng số giờ + Uhr + số phút; halb chỉ nửa giờ trước giờ kế tiếp.",
+    "explanationEn": "Official times use hour + Uhr + minutes; halb refers to half an hour before the following hour.",
+    "questions": [
+      {
+        "prompt": "07:30 heißt umgangssprachlich {blank}.",
+        "answer": "halb acht",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 150
+      },
+      {
+        "prompt": "02:30 heißt umgangssprachlich {blank}.",
+        "answer": "halb drei",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 151
+      },
+      {
+        "prompt": "09:15 heißt umgangssprachlich {blank}.",
+        "answer": "Viertel nach neun",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 152
+      },
+      {
+        "prompt": "10:45 heißt umgangssprachlich {blank}.",
+        "answer": "Viertel vor elf",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 153
+      },
+      {
+        "prompt": "13:17 heißt offiziell {blank}.",
+        "answer": "dreizehn Uhr siebzehn",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 154
+      },
+      {
+        "prompt": "01:05 heißt offiziell {blank}.",
+        "answer": "ein Uhr fünf",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 155
+      },
+      {
+        "prompt": "14:30 heißt offiziell {blank}.",
+        "answer": "vierzehn Uhr dreißig",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 156
+      },
+      {
+        "prompt": "23:59 heißt offiziell {blank}.",
+        "answer": "dreiundzwanzig Uhr neunundfünfzig",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 157
+      },
+      {
+        "prompt": "08:00 heißt offiziell {blank}.",
+        "answer": "acht Uhr",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 158
+      },
+      {
+        "prompt": "00:03 heißt offiziell {blank}.",
+        "answer": "null Uhr drei",
+        "distractors": [
+          "halb neun",
+          "halb vier",
+          "Viertel vor neun"
+        ],
+        "key": 159
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "numbers",
+    "instructionVi": "Chọn cách viết số được cho.",
+    "instructionEn": "Choose the written form of the given number.",
+    "explanationVi": "Số ghép 21–99 viết đơn vị + und + chục; chú ý sechzehn, siebzehn và dreißig.",
+    "explanationEn": "Compound numbers 21–99 use units + und + tens; note sechzehn, siebzehn and dreißig.",
+    "questions": [
+      {
+        "prompt": "16 = {blank}",
+        "answer": "sechzehn",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 160
+      },
+      {
+        "prompt": "17 = {blank}",
+        "answer": "siebzehn",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 161
+      },
+      {
+        "prompt": "21 = {blank}",
+        "answer": "einundzwanzig",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 162
+      },
+      {
+        "prompt": "24 = {blank}",
+        "answer": "vierundzwanzig",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 163
+      },
+      {
+        "prompt": "30 = {blank}",
+        "answer": "dreißig",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 164
+      },
+      {
+        "prompt": "60 = {blank}",
+        "answer": "sechzig",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 165
+      },
+      {
+        "prompt": "70 = {blank}",
+        "answer": "siebzig",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 166
+      },
+      {
+        "prompt": "99 = {blank}",
+        "answer": "neunundneunzig",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 167
+      },
+      {
+        "prompt": "101 = {blank}",
+        "answer": "einhunderteins",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 168
+      },
+      {
+        "prompt": "1000 = {blank}",
+        "answer": "eintausend",
+        "distractors": [
+          "sechszehn",
+          "siebenzehn",
+          "zwanzigeins"
+        ],
+        "key": 169
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "modal-can",
+    "instructionVi": "Chia können theo chủ ngữ để diễn đạt khả năng.",
+    "instructionEn": "Inflect können for the subject to express ability.",
+    "explanationVi": "Động từ können đứng ở vị trí động từ chia; động từ chính ở thể nguyên mẫu cuối câu.",
+    "explanationEn": "können is the finite verb; the main verb is an infinitive at the end.",
+    "questions": [
+      {
+        "prompt": "Ich {blank} schwimmen. (können)",
+        "answer": "kann",
+        "distractors": [
+          "kannst",
+          "können",
+          "könnt"
+        ],
+        "key": 170
+      },
+      {
+        "prompt": "Du {blank} heute arbeiten. (können)",
+        "answer": "kannst",
+        "distractors": [
+          "kann",
+          "können",
+          "könnt"
+        ],
+        "key": 171
+      },
+      {
+        "prompt": "Er {blank} hier warten. (können)",
+        "answer": "kann",
+        "distractors": [
+          "kannst",
+          "können",
+          "könnt"
+        ],
+        "key": 172
+      },
+      {
+        "prompt": "Wir {blank} früh aufstehen. (können)",
+        "answer": "können",
+        "distractors": [
+          "kann",
+          "kannst",
+          "könnt"
+        ],
+        "key": 173
+      },
+      {
+        "prompt": "Ihr {blank} das Buch lesen. (können)",
+        "answer": "könnt",
+        "distractors": [
+          "kann",
+          "kannst",
+          "können"
+        ],
+        "key": 174
+      },
+      {
+        "prompt": "Sie {blank} nach Hause gehen. (können)",
+        "answer": "können",
+        "distractors": [
+          "kann",
+          "kannst",
+          "könnt"
+        ],
+        "key": 175
+      },
+      {
+        "prompt": "Meine Schwester {blank} Auto fahren. (können)",
+        "answer": "kann",
+        "distractors": [
+          "kannst",
+          "können",
+          "könnt"
+        ],
+        "key": 176
+      },
+      {
+        "prompt": "Die Kinder {blank} hier spielen. (können)",
+        "answer": "können",
+        "distractors": [
+          "kann",
+          "kannst",
+          "könnt"
+        ],
+        "key": 177
+      },
+      {
+        "prompt": "Das Kind {blank} Wasser trinken. (können)",
+        "answer": "kann",
+        "distractors": [
+          "kannst",
+          "können",
+          "könnt"
+        ],
+        "key": 178
+      },
+      {
+        "prompt": "Meine Eltern {blank} morgen kommen. (können)",
+        "answer": "können",
+        "distractors": [
+          "kann",
+          "kannst",
+          "könnt"
+        ],
+        "key": 179
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "modal-must",
+    "instructionVi": "Chia müssen theo chủ ngữ để diễn đạt nghĩa vụ.",
+    "instructionEn": "Inflect müssen for the subject to express obligation.",
+    "explanationVi": "Động từ müssen đứng ở vị trí động từ chia; động từ chính ở thể nguyên mẫu cuối câu.",
+    "explanationEn": "müssen is the finite verb; the main verb is an infinitive at the end.",
+    "questions": [
+      {
+        "prompt": "Ich {blank} schwimmen. (müssen)",
+        "answer": "muss",
+        "distractors": [
+          "musst",
+          "müssen",
+          "müsst"
+        ],
+        "key": 180
+      },
+      {
+        "prompt": "Du {blank} heute arbeiten. (müssen)",
+        "answer": "musst",
+        "distractors": [
+          "muss",
+          "müssen",
+          "müsst"
+        ],
+        "key": 181
+      },
+      {
+        "prompt": "Er {blank} hier warten. (müssen)",
+        "answer": "muss",
+        "distractors": [
+          "musst",
+          "müssen",
+          "müsst"
+        ],
+        "key": 182
+      },
+      {
+        "prompt": "Wir {blank} früh aufstehen. (müssen)",
+        "answer": "müssen",
+        "distractors": [
+          "muss",
+          "musst",
+          "müsst"
+        ],
+        "key": 183
+      },
+      {
+        "prompt": "Ihr {blank} das Buch lesen. (müssen)",
+        "answer": "müsst",
+        "distractors": [
+          "muss",
+          "musst",
+          "müssen"
+        ],
+        "key": 184
+      },
+      {
+        "prompt": "Sie {blank} nach Hause gehen. (müssen)",
+        "answer": "müssen",
+        "distractors": [
+          "muss",
+          "musst",
+          "müsst"
+        ],
+        "key": 185
+      },
+      {
+        "prompt": "Meine Schwester {blank} Auto fahren. (müssen)",
+        "answer": "muss",
+        "distractors": [
+          "musst",
+          "müssen",
+          "müsst"
+        ],
+        "key": 186
+      },
+      {
+        "prompt": "Die Kinder {blank} hier spielen. (müssen)",
+        "answer": "müssen",
+        "distractors": [
+          "muss",
+          "musst",
+          "müsst"
+        ],
+        "key": 187
+      },
+      {
+        "prompt": "Das Kind {blank} Wasser trinken. (müssen)",
+        "answer": "muss",
+        "distractors": [
+          "musst",
+          "müssen",
+          "müsst"
+        ],
+        "key": 188
+      },
+      {
+        "prompt": "Meine Eltern {blank} morgen kommen. (müssen)",
+        "answer": "müssen",
+        "distractors": [
+          "muss",
+          "musst",
+          "müsst"
+        ],
+        "key": 189
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "modal-permission",
+    "instructionVi": "Chia dürfen theo chủ ngữ để diễn đạt sự cho phép.",
+    "instructionEn": "Inflect dürfen for the subject to express permission.",
+    "explanationVi": "Động từ dürfen đứng ở vị trí động từ chia; động từ chính ở thể nguyên mẫu cuối câu.",
+    "explanationEn": "dürfen is the finite verb; the main verb is an infinitive at the end.",
+    "questions": [
+      {
+        "prompt": "Ich {blank} schwimmen. (dürfen)",
+        "answer": "darf",
+        "distractors": [
+          "darfst",
+          "dürfen",
+          "dürft"
+        ],
+        "key": 190
+      },
+      {
+        "prompt": "Du {blank} heute arbeiten. (dürfen)",
+        "answer": "darfst",
+        "distractors": [
+          "darf",
+          "dürfen",
+          "dürft"
+        ],
+        "key": 191
+      },
+      {
+        "prompt": "Er {blank} hier warten. (dürfen)",
+        "answer": "darf",
+        "distractors": [
+          "darfst",
+          "dürfen",
+          "dürft"
+        ],
+        "key": 192
+      },
+      {
+        "prompt": "Wir {blank} früh aufstehen. (dürfen)",
+        "answer": "dürfen",
+        "distractors": [
+          "darf",
+          "darfst",
+          "dürft"
+        ],
+        "key": 193
+      },
+      {
+        "prompt": "Ihr {blank} das Buch lesen. (dürfen)",
+        "answer": "dürft",
+        "distractors": [
+          "darf",
+          "darfst",
+          "dürfen"
+        ],
+        "key": 194
+      },
+      {
+        "prompt": "Sie {blank} nach Hause gehen. (dürfen)",
+        "answer": "dürfen",
+        "distractors": [
+          "darf",
+          "darfst",
+          "dürft"
+        ],
+        "key": 195
+      },
+      {
+        "prompt": "Meine Schwester {blank} Auto fahren. (dürfen)",
+        "answer": "darf",
+        "distractors": [
+          "darfst",
+          "dürfen",
+          "dürft"
+        ],
+        "key": 196
+      },
+      {
+        "prompt": "Die Kinder {blank} hier spielen. (dürfen)",
+        "answer": "dürfen",
+        "distractors": [
+          "darf",
+          "darfst",
+          "dürft"
+        ],
+        "key": 197
+      },
+      {
+        "prompt": "Das Kind {blank} Wasser trinken. (dürfen)",
+        "answer": "darf",
+        "distractors": [
+          "darfst",
+          "dürfen",
+          "dürft"
+        ],
+        "key": 198
+      },
+      {
+        "prompt": "Meine Eltern {blank} morgen kommen. (dürfen)",
+        "answer": "dürfen",
+        "distractors": [
+          "darf",
+          "darfst",
+          "dürft"
+        ],
+        "key": 199
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "modal-want",
+    "instructionVi": "Chọn dạng muốn làm theo động từ trong ngoặc.",
+    "instructionEn": "Choose the form expressing a wish from the verb in parentheses.",
+    "explanationVi": "wollen và möchte chia theo chủ ngữ; động từ chính đứng ở cuối ở thể nguyên mẫu.",
+    "explanationEn": "wollen and möchte agree with the subject; the main verb is a final infinitive.",
+    "questions": [
+      {
+        "prompt": "Ich {blank} ein Wasser trinken. (möchten)",
+        "answer": "möchte",
+        "distractors": [
+          "möchtest",
+          "möchten",
+          "möchtet"
+        ],
+        "key": 200
+      },
+      {
+        "prompt": "Du {blank} einen Tee trinken. (möchten)",
+        "answer": "möchtest",
+        "distractors": [
+          "möchte",
+          "möchten",
+          "möchtet"
+        ],
+        "key": 201
+      },
+      {
+        "prompt": "Er {blank} nach Hause gehen. (möchten)",
+        "answer": "möchte",
+        "distractors": [
+          "möchtest",
+          "möchten",
+          "möchtet"
+        ],
+        "key": 202
+      },
+      {
+        "prompt": "Wir {blank} Deutsch lernen. (möchten)",
+        "answer": "möchten",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchtet"
+        ],
+        "key": 203
+      },
+      {
+        "prompt": "Ihr {blank} ein Zimmer buchen. (möchten)",
+        "answer": "möchtet",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchten"
+        ],
+        "key": 204
+      },
+      {
+        "prompt": "Ich {blank} heute kochen. (wollen)",
+        "answer": "will",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchten"
+        ],
+        "key": 205
+      },
+      {
+        "prompt": "Du {blank} ein Buch kaufen. (wollen)",
+        "answer": "willst",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchten"
+        ],
+        "key": 206
+      },
+      {
+        "prompt": "Sie {blank} morgen reisen. (wollen, Singular)",
+        "answer": "will",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchten"
+        ],
+        "key": 207
+      },
+      {
+        "prompt": "Wir {blank} ins Kino gehen. (wollen)",
+        "answer": "wollen",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchten"
+        ],
+        "key": 208
+      },
+      {
+        "prompt": "Ihr {blank} Fußball spielen. (wollen)",
+        "answer": "wollt",
+        "distractors": [
+          "möchte",
+          "möchtest",
+          "möchten"
+        ],
+        "key": 209
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "separable-verbs",
+    "instructionVi": "Chọn tiền tố cuối câu của động từ tách trong ngoặc.",
+    "instructionEn": "Choose the final prefix of the separable verb in parentheses.",
+    "explanationVi": "Trong câu chính, phần động từ chia đứng sớm và tiền tố tách đứng cuối.",
+    "explanationEn": "In a main clause, the finite verb appears early and the separated prefix appears at the end.",
+    "questions": [
+      {
+        "prompt": "Ich stehe um sieben Uhr {blank}. (aufstehen)",
+        "answer": "auf",
+        "distractors": [
+          "an",
+          "ein",
+          "zu"
+        ],
+        "key": 210
+      },
+      {
+        "prompt": "Sie ruft ihre Mutter {blank}. (anrufen)",
+        "answer": "an",
+        "distractors": [
+          "auf",
+          "ein",
+          "zu"
+        ],
+        "key": 211
+      },
+      {
+        "prompt": "Wir kaufen heute {blank}. (einkaufen)",
+        "answer": "ein",
+        "distractors": [
+          "auf",
+          "an",
+          "zu"
+        ],
+        "key": 212
+      },
+      {
+        "prompt": "Der Zug kommt um acht Uhr {blank}. (ankommen)",
+        "answer": "an",
+        "distractors": [
+          "auf",
+          "ein",
+          "zu"
+        ],
+        "key": 213
+      },
+      {
+        "prompt": "Er macht die Tür {blank}. (zumachen)",
+        "answer": "zu",
+        "distractors": [
+          "auf",
+          "an",
+          "ein"
+        ],
+        "key": 214
+      },
+      {
+        "prompt": "Ich mache das Fenster {blank}. (aufmachen)",
+        "answer": "auf",
+        "distractors": [
+          "an",
+          "ein",
+          "zu"
+        ],
+        "key": 215
+      },
+      {
+        "prompt": "Du bringst das Buch {blank}. (mitbringen)",
+        "answer": "mit",
+        "distractors": [
+          "auf",
+          "an",
+          "ein"
+        ],
+        "key": 216
+      },
+      {
+        "prompt": "Wir fahren morgen {blank}. (abfahren)",
+        "answer": "ab",
+        "distractors": [
+          "auf",
+          "an",
+          "ein"
+        ],
+        "key": 217
+      },
+      {
+        "prompt": "Sie räumt das Zimmer {blank}. (aufräumen)",
+        "answer": "auf",
+        "distractors": [
+          "an",
+          "ein",
+          "zu"
+        ],
+        "key": 218
+      },
+      {
+        "prompt": "Ich sehe am Abend {blank}. (fernsehen)",
+        "answer": "fern",
+        "distractors": [
+          "auf",
+          "an",
+          "ein"
+        ],
+        "key": 219
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "imperative",
+    "instructionVi": "Chọn mệnh lệnh cho ngôi được ghi trong ngoặc.",
+    "instructionEn": "Choose the imperative for the form of address in parentheses.",
+    "explanationVi": "Mệnh lệnh du thường bỏ chủ ngữ; ihr dùng dạng động từ của ihr; Sie giữ Sie sau động từ.",
+    "explanationEn": "The du imperative normally omits the subject; ihr uses the ihr verb form; Sie follows the imperative verb.",
+    "questions": [
+      {
+        "prompt": "{blank} bitte die Tür! (du, öffnen)",
+        "answer": "Öffne",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 220
+      },
+      {
+        "prompt": "{blank} bitte leise! (ihr, sprechen)",
+        "answer": "Sprecht",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 221
+      },
+      {
+        "prompt": "{blank} bitte hier! (Sie, warten)",
+        "answer": "Warten Sie",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 222
+      },
+      {
+        "prompt": "{blank} das Buch! (du, lesen)",
+        "answer": "Lies",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 223
+      },
+      {
+        "prompt": "{blank} bitte mit! (du, kommen)",
+        "answer": "Komm",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 224
+      },
+      {
+        "prompt": "{blank} bitte Platz! (Sie, nehmen)",
+        "answer": "Nehmen Sie",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 225
+      },
+      {
+        "prompt": "{blank} bitte zu! (ihr, hören)",
+        "answer": "Hört",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 226
+      },
+      {
+        "prompt": "{blank} mir bitte! (du, helfen)",
+        "answer": "Hilf",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 227
+      },
+      {
+        "prompt": "{blank} bitte ruhig! (du, sein)",
+        "answer": "Sei",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 228
+      },
+      {
+        "prompt": "{blank} bitte pünktlich! (ihr, sein)",
+        "answer": "Seid",
+        "distractors": [
+          "Öffnest",
+          "Sprechen",
+          "Wartet Sie"
+        ],
+        "key": 229
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "word-order-time",
+    "instructionVi": "Chọn cụm đúng để giữ động từ chia ở vị trí thứ hai.",
+    "instructionEn": "Choose the phrase that keeps the finite verb in second position.",
+    "explanationVi": "Khi trạng ngữ thời gian đứng đầu câu chính, động từ chia đứng ngay sau đó rồi đến chủ ngữ.",
+    "explanationEn": "When a time expression starts a main clause, the finite verb follows it before the subject.",
+    "questions": [
+      {
+        "prompt": "Morgen {blank} nach Berlin.",
+        "answer": "fahre ich",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 230
+      },
+      {
+        "prompt": "Heute {blank} zu Hause.",
+        "answer": "bleiben wir",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 231
+      },
+      {
+        "prompt": "Am Montag {blank} um acht Uhr.",
+        "answer": "beginnt der Kurs",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 232
+      },
+      {
+        "prompt": "Jetzt {blank} einen Kaffee.",
+        "answer": "trinkt er",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 233
+      },
+      {
+        "prompt": "Am Abend {blank} ein Buch.",
+        "answer": "liest sie",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 234
+      },
+      {
+        "prompt": "Im Sommer {blank} ans Meer.",
+        "answer": "fahren wir",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 235
+      },
+      {
+        "prompt": "Um sieben Uhr {blank}.",
+        "answer": "stehe ich auf",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 236
+      },
+      {
+        "prompt": "Nach der Arbeit {blank} ein.",
+        "answer": "kauft er",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 237
+      },
+      {
+        "prompt": "Am Wochenende {blank} unsere Freunde.",
+        "answer": "besuchen wir",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 238
+      },
+      {
+        "prompt": "Nächste Woche {blank} die Prüfung.",
+        "answer": "schreibt sie",
+        "distractors": [
+          "ich fahre",
+          "wir bleiben",
+          "der Kurs beginnt"
+        ],
+        "key": 239
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "coordination",
+    "instructionVi": "Chọn liên từ theo ý nghĩa ghi trong ngoặc.",
+    "instructionEn": "Choose the conjunction matching the meaning in parentheses.",
+    "explanationVi": "und thêm ý, oder nêu lựa chọn, aber nêu tương phản; các câu chính vẫn giữ vị trí động từ.",
+    "explanationEn": "und adds information, oder offers an alternative and aber contrasts; main-clause verb order is retained.",
+    "questions": [
+      {
+        "prompt": "Ich trinke Tee {blank} esse Brot. (thêm / addition)",
+        "answer": "und",
+        "distractors": [
+          "oder",
+          "aber",
+          "weil"
+        ],
+        "key": 240
+      },
+      {
+        "prompt": "Möchtest du Tee {blank} Kaffee? (lựa chọn / choice)",
+        "answer": "oder",
+        "distractors": [
+          "und",
+          "aber",
+          "weil"
+        ],
+        "key": 241
+      },
+      {
+        "prompt": "Das Zimmer ist klein, {blank} gemütlich. (tương phản / contrast)",
+        "answer": "aber",
+        "distractors": [
+          "und",
+          "oder",
+          "weil"
+        ],
+        "key": 242
+      },
+      {
+        "prompt": "Wir lernen Deutsch {blank} üben jeden Tag. (thêm / addition)",
+        "answer": "und",
+        "distractors": [
+          "oder",
+          "aber",
+          "weil"
+        ],
+        "key": 243
+      },
+      {
+        "prompt": "Fahren wir mit dem Bus {blank} mit dem Zug? (lựa chọn / choice)",
+        "answer": "oder",
+        "distractors": [
+          "und",
+          "aber",
+          "weil"
+        ],
+        "key": 244
+      },
+      {
+        "prompt": "Er ist müde, {blank} er arbeitet weiter. (tương phản / contrast)",
+        "answer": "aber",
+        "distractors": [
+          "und",
+          "oder",
+          "weil"
+        ],
+        "key": 245
+      },
+      {
+        "prompt": "Sie kauft Äpfel {blank} Birnen. (thêm / addition)",
+        "answer": "und",
+        "distractors": [
+          "oder",
+          "aber",
+          "weil"
+        ],
+        "key": 246
+      },
+      {
+        "prompt": "Kommst du heute {blank} morgen? (lựa chọn / choice)",
+        "answer": "oder",
+        "distractors": [
+          "und",
+          "aber",
+          "weil"
+        ],
+        "key": 247
+      },
+      {
+        "prompt": "Das Buch ist teuer, {blank} gut. (tương phản / contrast)",
+        "answer": "aber",
+        "distractors": [
+          "und",
+          "oder",
+          "weil"
+        ],
+        "key": 248
+      },
+      {
+        "prompt": "Ich koche {blank} mein Bruder deckt den Tisch. (thêm / addition)",
+        "answer": "und",
+        "distractors": [
+          "oder",
+          "aber",
+          "weil"
+        ],
+        "key": 249
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "because-weil",
+    "instructionVi": "Chọn cụm với động từ chia cuối mệnh đề weil.",
+    "instructionEn": "Choose the phrase with the finite verb last in the weil clause.",
+    "explanationVi": "Trong mệnh đề phụ với weil, động từ chia đứng cuối.",
+    "explanationEn": "The finite verb goes last in a subordinate clause introduced by weil.",
+    "questions": [
+      {
+        "prompt": "Ich bleibe zu Hause, weil {blank}.",
+        "answer": "ich krank bin",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 250
+      },
+      {
+        "prompt": "Sie lernt viel, weil {blank}.",
+        "answer": "sie eine Prüfung hat",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 251
+      },
+      {
+        "prompt": "Wir nehmen den Bus, weil {blank}.",
+        "answer": "es regnet",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 252
+      },
+      {
+        "prompt": "Er geht früh ins Bett, weil {blank}.",
+        "answer": "er müde ist",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 253
+      },
+      {
+        "prompt": "Ich kaufe das Buch, weil {blank}.",
+        "answer": "es interessant ist",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 254
+      },
+      {
+        "prompt": "Wir essen jetzt, weil {blank}.",
+        "answer": "wir Hunger haben",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 255
+      },
+      {
+        "prompt": "Sie nimmt eine Jacke, weil {blank}.",
+        "answer": "es kalt ist",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 256
+      },
+      {
+        "prompt": "Ich komme später, weil {blank}.",
+        "answer": "ich arbeiten muss",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 257
+      },
+      {
+        "prompt": "Er spart Geld, weil {blank}.",
+        "answer": "er ein Auto kaufen möchte",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 258
+      },
+      {
+        "prompt": "Wir gehen zu Fuß, weil {blank}.",
+        "answer": "der Bahnhof nah ist",
+        "distractors": [
+          "bin ich krank",
+          "hat sie eine Prüfung",
+          "ist er müde"
+        ],
+        "key": 259
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "subordinate-dass",
+    "instructionVi": "Chọn cụm với động từ chia cuối mệnh đề dass.",
+    "instructionEn": "Choose the phrase with the finite verb last in the dass clause.",
+    "explanationVi": "dass mở đầu mệnh đề phụ với động từ chia ở cuối.",
+    "explanationEn": "dass introduces a subordinate clause with the finite verb at the end.",
+    "questions": [
+      {
+        "prompt": "Ich weiß, dass {blank}.",
+        "answer": "er heute kommt",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 260
+      },
+      {
+        "prompt": "Sie sagt, dass {blank}.",
+        "answer": "sie müde ist",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 261
+      },
+      {
+        "prompt": "Wir hoffen, dass {blank}.",
+        "answer": "der Zug pünktlich ist",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 262
+      },
+      {
+        "prompt": "Ich denke, dass {blank}.",
+        "answer": "das richtig ist",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 263
+      },
+      {
+        "prompt": "Er glaubt, dass {blank}.",
+        "answer": "wir Zeit haben",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 264
+      },
+      {
+        "prompt": "Ich freue mich, dass {blank}.",
+        "answer": "du hier bist",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 265
+      },
+      {
+        "prompt": "Sie weiß, dass {blank}.",
+        "answer": "ich Deutsch lerne",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 266
+      },
+      {
+        "prompt": "Wir sehen, dass {blank}.",
+        "answer": "es regnet",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 267
+      },
+      {
+        "prompt": "Ich hoffe, dass {blank}.",
+        "answer": "du kommen kannst",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 268
+      },
+      {
+        "prompt": "Er sagt, dass {blank}.",
+        "answer": "er morgen arbeiten muss",
+        "distractors": [
+          "kommt er heute",
+          "ist sie müde",
+          "haben wir Zeit"
+        ],
+        "key": 269
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "perfekt-haben",
+    "instructionVi": "Chọn dạng haben làm trợ động từ Perfekt.",
+    "instructionEn": "Choose the form of haben as the perfect auxiliary.",
+    "explanationVi": "haben chia theo chủ ngữ, Partizip II đứng cuối câu.",
+    "explanationEn": "haben agrees with the subject, and the past participle goes at the end.",
+    "questions": [
+      {
+        "prompt": "Ich {blank} Brot gekauft.",
+        "answer": "habe",
+        "distractors": [
+          "hast",
+          "hat",
+          "haben"
+        ],
+        "key": 270
+      },
+      {
+        "prompt": "Du {blank} viel gelernt.",
+        "answer": "hast",
+        "distractors": [
+          "habe",
+          "hat",
+          "haben"
+        ],
+        "key": 271
+      },
+      {
+        "prompt": "Er {blank} Tee getrunken.",
+        "answer": "hat",
+        "distractors": [
+          "habe",
+          "hast",
+          "haben"
+        ],
+        "key": 272
+      },
+      {
+        "prompt": "Wir {blank} einen Film gesehen.",
+        "answer": "haben",
+        "distractors": [
+          "habe",
+          "hast",
+          "hat"
+        ],
+        "key": 273
+      },
+      {
+        "prompt": "Ihr {blank} Musik gehört.",
+        "answer": "habt",
+        "distractors": [
+          "habe",
+          "hast",
+          "hat"
+        ],
+        "key": 274
+      },
+      {
+        "prompt": "Die Kinder {blank} gespielt.",
+        "answer": "haben",
+        "distractors": [
+          "habe",
+          "hast",
+          "hat"
+        ],
+        "key": 275
+      },
+      {
+        "prompt": "Meine Mutter {blank} gekocht.",
+        "answer": "hat",
+        "distractors": [
+          "habe",
+          "hast",
+          "haben"
+        ],
+        "key": 276
+      },
+      {
+        "prompt": "Ich {blank} einen Brief geschrieben.",
+        "answer": "habe",
+        "distractors": [
+          "hast",
+          "hat",
+          "haben"
+        ],
+        "key": 277
+      },
+      {
+        "prompt": "Du {blank} das Fenster geöffnet.",
+        "answer": "hast",
+        "distractors": [
+          "habe",
+          "hat",
+          "haben"
+        ],
+        "key": 278
+      },
+      {
+        "prompt": "Die Studenten {blank} gearbeitet.",
+        "answer": "haben",
+        "distractors": [
+          "habe",
+          "hast",
+          "hat"
+        ],
+        "key": 279
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "perfekt-sein",
+    "instructionVi": "Chọn dạng sein làm trợ động từ Perfekt.",
+    "instructionEn": "Choose the form of sein as the perfect auxiliary.",
+    "explanationVi": "Các động từ di chuyển hoặc đổi trạng thái trong bài dùng sein ở Perfekt.",
+    "explanationEn": "The movement and change-of-state verbs in this exercise take sein in the perfect.",
+    "questions": [
+      {
+        "prompt": "Ich {blank} nach Hause gegangen.",
+        "answer": "bin",
+        "distractors": [
+          "bist",
+          "ist",
+          "sind"
+        ],
+        "key": 280
+      },
+      {
+        "prompt": "Du {blank} nach Berlin gefahren.",
+        "answer": "bist",
+        "distractors": [
+          "bin",
+          "ist",
+          "sind"
+        ],
+        "key": 281
+      },
+      {
+        "prompt": "Er {blank} spät gekommen.",
+        "answer": "ist",
+        "distractors": [
+          "bin",
+          "bist",
+          "sind"
+        ],
+        "key": 282
+      },
+      {
+        "prompt": "Wir {blank} früh aufgestanden.",
+        "answer": "sind",
+        "distractors": [
+          "bin",
+          "bist",
+          "ist"
+        ],
+        "key": 283
+      },
+      {
+        "prompt": "Ihr {blank} zu Hause geblieben.",
+        "answer": "seid",
+        "distractors": [
+          "bin",
+          "bist",
+          "ist"
+        ],
+        "key": 284
+      },
+      {
+        "prompt": "Die Kinder {blank} eingeschlafen.",
+        "answer": "sind",
+        "distractors": [
+          "bin",
+          "bist",
+          "ist"
+        ],
+        "key": 285
+      },
+      {
+        "prompt": "Meine Schwester {blank} nach Japan geflogen.",
+        "answer": "ist",
+        "distractors": [
+          "bin",
+          "bist",
+          "sind"
+        ],
+        "key": 286
+      },
+      {
+        "prompt": "Ich {blank} zur Schule gelaufen.",
+        "answer": "bin",
+        "distractors": [
+          "bist",
+          "ist",
+          "sind"
+        ],
+        "key": 287
+      },
+      {
+        "prompt": "Du {blank} um acht Uhr angekommen.",
+        "answer": "bist",
+        "distractors": [
+          "bin",
+          "ist",
+          "sind"
+        ],
+        "key": 288
+      },
+      {
+        "prompt": "Meine Eltern {blank} nach Hause zurückgekehrt.",
+        "answer": "sind",
+        "distractors": [
+          "bin",
+          "bist",
+          "ist"
+        ],
+        "key": 289
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "past-participles",
+    "instructionVi": "Chọn Partizip II của động từ trong ngoặc.",
+    "instructionEn": "Choose the past participle of the verb in parentheses.",
+    "explanationVi": "Partizip II có các dạng đều và bất quy tắc; động từ tách đặt ge giữa tiền tố và thân khi phù hợp.",
+    "explanationEn": "Past participles have regular and irregular forms; separable verbs place ge between prefix and stem where applicable.",
+    "questions": [
+      {
+        "prompt": "Ich habe Brot {blank}. (kaufen)",
+        "answer": "gekauft",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 290
+      },
+      {
+        "prompt": "Sie hat Deutsch {blank}. (lernen)",
+        "answer": "gelernt",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 291
+      },
+      {
+        "prompt": "Er hat Tee {blank}. (trinken)",
+        "answer": "getrunken",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 292
+      },
+      {
+        "prompt": "Wir haben ein Buch {blank}. (lesen)",
+        "answer": "gelesen",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 293
+      },
+      {
+        "prompt": "Ihr habt einen Film {blank}. (sehen)",
+        "answer": "gesehen",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 294
+      },
+      {
+        "prompt": "Ich habe einen Brief {blank}. (schreiben)",
+        "answer": "geschrieben",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 295
+      },
+      {
+        "prompt": "Er ist nach Hause {blank}. (gehen)",
+        "answer": "gegangen",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 296
+      },
+      {
+        "prompt": "Wir sind früh {blank}. (aufstehen)",
+        "answer": "aufgestanden",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 297
+      },
+      {
+        "prompt": "Sie hat das Zimmer {blank}. (aufräumen)",
+        "answer": "aufgeräumt",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 298
+      },
+      {
+        "prompt": "Du hast die Tür {blank}. (öffnen)",
+        "answer": "geöffnet",
+        "distractors": [
+          "gekaufen",
+          "gelernen",
+          "getrinkt"
+        ],
+        "key": 299
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "past-sein-haben",
+    "instructionVi": "Chọn Präteritum của sein hoặc haben theo chủ ngữ.",
+    "instructionEn": "Choose the preterite of sein or haben for the subject.",
+    "explanationVi": "Präteritum của sein gồm war/warst/waren/wart; haben gồm hatte/hattest/hatten/hattet.",
+    "explanationEn": "sein has war/warst/waren/wart; haben has hatte/hattest/hatten/hattet in the preterite.",
+    "questions": [
+      {
+        "prompt": "Gestern {blank} ich krank. (sein)",
+        "answer": "war",
+        "distractors": [
+          "warst",
+          "waren",
+          "wart"
+        ],
+        "key": 300
+      },
+      {
+        "prompt": "Du {blank} gestern müde. (sein)",
+        "answer": "warst",
+        "distractors": [
+          "war",
+          "waren",
+          "wart"
+        ],
+        "key": 301
+      },
+      {
+        "prompt": "Wir {blank} letzte Woche in Berlin. (sein)",
+        "answer": "waren",
+        "distractors": [
+          "war",
+          "warst",
+          "wart"
+        ],
+        "key": 302
+      },
+      {
+        "prompt": "Ihr {blank} zu Hause. (sein)",
+        "answer": "wart",
+        "distractors": [
+          "war",
+          "warst",
+          "waren"
+        ],
+        "key": 303
+      },
+      {
+        "prompt": "Sie {blank} im Urlaub. (sein, Plural)",
+        "answer": "waren",
+        "distractors": [
+          "war",
+          "warst",
+          "wart"
+        ],
+        "key": 304
+      },
+      {
+        "prompt": "Ich {blank} gestern keine Zeit. (haben)",
+        "answer": "hatte",
+        "distractors": [
+          "war",
+          "warst",
+          "waren"
+        ],
+        "key": 305
+      },
+      {
+        "prompt": "Du {blank} ein Fahrrad. (haben)",
+        "answer": "hattest",
+        "distractors": [
+          "war",
+          "warst",
+          "waren"
+        ],
+        "key": 306
+      },
+      {
+        "prompt": "Er {blank} Hunger. (haben)",
+        "answer": "hatte",
+        "distractors": [
+          "war",
+          "warst",
+          "waren"
+        ],
+        "key": 307
+      },
+      {
+        "prompt": "Wir {blank} Besuch. (haben)",
+        "answer": "hatten",
+        "distractors": [
+          "war",
+          "warst",
+          "waren"
+        ],
+        "key": 308
+      },
+      {
+        "prompt": "Ihr {blank} viel Arbeit. (haben)",
+        "answer": "hattet",
+        "distractors": [
+          "war",
+          "warst",
+          "waren"
+        ],
+        "key": 309
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "future-present",
+    "instructionVi": "Chia động từ ở Präsens để diễn đạt kế hoạch tương lai.",
+    "instructionEn": "Inflect the verb in the present to express a future plan.",
+    "explanationVi": "Präsens kết hợp trạng ngữ tương lai có thể diễn đạt việc sắp tới.",
+    "explanationEn": "Present tense combined with a future time expression can refer to a future event.",
+    "questions": [
+      {
+        "prompt": "Morgen {blank} ich nach Berlin. (fahren)",
+        "answer": "fahre",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 310
+      },
+      {
+        "prompt": "Nächste Woche {blank} du einen Kurs. (beginnen)",
+        "answer": "beginnst",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 311
+      },
+      {
+        "prompt": "Am Freitag {blank} er nach Hause. (kommen)",
+        "answer": "kommt",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 312
+      },
+      {
+        "prompt": "Im Sommer {blank} wir ans Meer. (reisen)",
+        "answer": "reisen",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 313
+      },
+      {
+        "prompt": "Morgen {blank} ihr eure Freunde. (besuchen)",
+        "answer": "besucht",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 314
+      },
+      {
+        "prompt": "Nächstes Jahr {blank} sie Deutsch. (lernen, Plural)",
+        "answer": "lernen",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 315
+      },
+      {
+        "prompt": "Am Montag {blank} ich die Prüfung. (schreiben)",
+        "answer": "schreibe",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 316
+      },
+      {
+        "prompt": "Morgen {blank} du früh auf. (stehen)",
+        "answer": "stehst",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 317
+      },
+      {
+        "prompt": "Nächste Woche {blank} der Film. (beginnen)",
+        "answer": "beginnt",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 318
+      },
+      {
+        "prompt": "Am Wochenende {blank} wir Fußball. (spielen)",
+        "answer": "spielen",
+        "distractors": [
+          "fährst",
+          "beginne",
+          "kommen"
+        ],
+        "key": 319
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "comparative",
+    "instructionVi": "Chọn dạng so sánh hơn của tính từ trong ngoặc.",
+    "instructionEn": "Choose the comparative of the adjective in parentheses.",
+    "explanationVi": "So sánh hơn thường thêm -er, đôi khi có umlaut hoặc dạng bất quy tắc; dùng als cho mốc so sánh.",
+    "explanationEn": "Comparatives usually add -er, sometimes with an umlaut or irregular form; als introduces the comparison.",
+    "questions": [
+      {
+        "prompt": "Dieser Zug ist {blank} als der Bus. (schnell)",
+        "answer": "schneller",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 320
+      },
+      {
+        "prompt": "Meine Wohnung ist {blank} als deine. (klein)",
+        "answer": "kleiner",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 321
+      },
+      {
+        "prompt": "Heute ist es {blank} als gestern. (kalt)",
+        "answer": "kälter",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 322
+      },
+      {
+        "prompt": "Das Buch ist {blank} als der Film. (gut)",
+        "answer": "besser",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 323
+      },
+      {
+        "prompt": "Dieses Auto ist {blank} als das alte. (teuer)",
+        "answer": "teurer",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 324
+      },
+      {
+        "prompt": "Mein Bruder ist {blank} als ich. (groß)",
+        "answer": "größer",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 325
+      },
+      {
+        "prompt": "Der Weg ist {blank} als gestern. (lang)",
+        "answer": "länger",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 326
+      },
+      {
+        "prompt": "Ich trinke {blank} Tee als Kaffee. (gern)",
+        "answer": "lieber",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 327
+      },
+      {
+        "prompt": "Sie hat {blank} Zeit als ich. (viel)",
+        "answer": "mehr",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 328
+      },
+      {
+        "prompt": "Dieses Haus ist {blank} als das andere. (alt)",
+        "answer": "älter",
+        "distractors": [
+          "schnellste",
+          "kleinste",
+          "kälteste"
+        ],
+        "key": 329
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "superlative",
+    "instructionVi": "Chọn so sánh nhất sau am.",
+    "instructionEn": "Choose the superlative after am.",
+    "explanationVi": "So sánh nhất vị ngữ dùng am + tính từ có đuôi -sten/-esten; có các dạng bất quy tắc.",
+    "explanationEn": "Predicative superlatives use am plus -sten/-esten, with irregular forms for some adjectives.",
+    "questions": [
+      {
+        "prompt": "Dieser Zug ist am {blank}. (schnell)",
+        "answer": "schnellsten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 330
+      },
+      {
+        "prompt": "Das Zimmer ist am {blank}. (klein)",
+        "answer": "kleinsten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 331
+      },
+      {
+        "prompt": "Im Januar ist es am {blank}. (kalt)",
+        "answer": "kältesten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 332
+      },
+      {
+        "prompt": "Dieser Film ist am {blank}. (gut)",
+        "answer": "besten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 333
+      },
+      {
+        "prompt": "Das Auto ist am {blank}. (teuer)",
+        "answer": "teuersten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 334
+      },
+      {
+        "prompt": "Mein Bruder ist am {blank}. (groß)",
+        "answer": "größten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 335
+      },
+      {
+        "prompt": "Dieser Weg ist am {blank}. (lang)",
+        "answer": "längsten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 336
+      },
+      {
+        "prompt": "Ich trinke am {blank} Tee. (gern)",
+        "answer": "liebsten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 337
+      },
+      {
+        "prompt": "Sie arbeitet am {blank}. (viel)",
+        "answer": "meisten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 338
+      },
+      {
+        "prompt": "Das Haus ist am {blank}. (alt)",
+        "answer": "ältesten",
+        "distractors": [
+          "schneller",
+          "kleiner",
+          "kälter"
+        ],
+        "key": 339
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "adjectives-before-nouns",
+    "instructionVi": "Chọn đuôi tính từ sau mạo từ đã cho.",
+    "instructionEn": "Choose the adjective ending after the given article.",
+    "explanationVi": "Tính từ đứng trước danh từ có đuôi theo mạo từ, giống, số và cách.",
+    "explanationEn": "Adjectives before nouns take endings based on determiner, gender, number and case.",
+    "questions": [
+      {
+        "prompt": "Das ist ein {blank} Zimmer. (klein)",
+        "answer": "kleines",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 340
+      },
+      {
+        "prompt": "Die {blank} Tasche ist neu. (rot)",
+        "answer": "rote",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 341
+      },
+      {
+        "prompt": "Ich sehe den {blank} Mann. (alt)",
+        "answer": "alten",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 342
+      },
+      {
+        "prompt": "Das {blank} Buch liegt hier. (neu)",
+        "answer": "neue",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 343
+      },
+      {
+        "prompt": "Sie kauft eine {blank} Jacke. (warm)",
+        "answer": "warme",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 344
+      },
+      {
+        "prompt": "Er trinkt einen {blank} Kaffee. (heiß)",
+        "answer": "heißen",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 345
+      },
+      {
+        "prompt": "Wir wohnen in einem {blank} Haus. (groß)",
+        "answer": "großen",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 346
+      },
+      {
+        "prompt": "Das ist ein {blank} Tisch. (alt)",
+        "answer": "alter",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 347
+      },
+      {
+        "prompt": "Ich helfe der {blank} Frau. (jung)",
+        "answer": "jungen",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 348
+      },
+      {
+        "prompt": "Die {blank} Kinder spielen. (klein)",
+        "answer": "kleinen",
+        "distractors": [
+          "klein",
+          "rot",
+          "alte"
+        ],
+        "key": 349
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "demonstratives",
+    "instructionVi": "Chọn dạng dieser theo giống, số và cách.",
+    "instructionEn": "Choose the form of dieser for gender, number and case.",
+    "explanationVi": "dieser có đuôi tương tự nhóm mạo từ xác định.",
+    "explanationEn": "dieser takes endings similar to the definite article group.",
+    "questions": [
+      {
+        "prompt": "{blank} Tisch ist neu. (Nominativ)",
+        "answer": "Dieser",
+        "distractors": [
+          "Diese",
+          "Dieses",
+          "diesen"
+        ],
+        "key": 350
+      },
+      {
+        "prompt": "{blank} Tasche ist schön. (Nominativ)",
+        "answer": "Diese",
+        "distractors": [
+          "Dieser",
+          "Dieses",
+          "diesen"
+        ],
+        "key": 351
+      },
+      {
+        "prompt": "{blank} Buch ist interessant. (Nominativ)",
+        "answer": "Dieses",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "diesen"
+        ],
+        "key": 352
+      },
+      {
+        "prompt": "Ich sehe {blank} Mann. (Akkusativ)",
+        "answer": "diesen",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "Dieses"
+        ],
+        "key": 353
+      },
+      {
+        "prompt": "Sie kauft {blank} Lampe. (Akkusativ)",
+        "answer": "diese",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "Dieses"
+        ],
+        "key": 354
+      },
+      {
+        "prompt": "Er liest {blank} Buch. (Akkusativ)",
+        "answer": "dieses",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "Dieses"
+        ],
+        "key": 355
+      },
+      {
+        "prompt": "Ich fahre mit {blank} Bus. (Dativ)",
+        "answer": "diesem",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "Dieses"
+        ],
+        "key": 356
+      },
+      {
+        "prompt": "Wir helfen {blank} Frau. (Dativ)",
+        "answer": "dieser",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "Dieses"
+        ],
+        "key": 357
+      },
+      {
+        "prompt": "{blank} Kinder spielen. (Nominativ)",
+        "answer": "Diese",
+        "distractors": [
+          "Dieser",
+          "Dieses",
+          "diesen"
+        ],
+        "key": 358
+      },
+      {
+        "prompt": "Ich spreche mit {blank} Freunden. (Dativ)",
+        "answer": "diesen",
+        "distractors": [
+          "Dieser",
+          "Diese",
+          "Dieses"
+        ],
+        "key": 359
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "quantity-words",
+    "instructionVi": "Chọn viel/viele hoặc wenig/wenige theo danh từ.",
+    "instructionEn": "Choose viel/viele or wenig/wenige for the noun.",
+    "explanationVi": "Dùng viel/wenig với danh từ không đếm được và viele/wenige với số nhiều đếm được trong các ngữ cảnh này.",
+    "explanationEn": "Use viel/wenig with uncountable nouns and viele/wenige with countable plurals in these contexts.",
+    "questions": [
+      {
+        "prompt": "Ich trinke {blank} Wasser. (viel)",
+        "answer": "viel",
+        "distractors": [
+          "viele",
+          "wenig",
+          "wenige"
+        ],
+        "key": 360
+      },
+      {
+        "prompt": "Hier sind {blank} Kinder. (viel)",
+        "answer": "viele",
+        "distractors": [
+          "viel",
+          "wenig",
+          "wenige"
+        ],
+        "key": 361
+      },
+      {
+        "prompt": "Wir haben {blank} Zeit. (wenig)",
+        "answer": "wenig",
+        "distractors": [
+          "viel",
+          "viele",
+          "wenige"
+        ],
+        "key": 362
+      },
+      {
+        "prompt": "Sie hat {blank} Bücher. (viel)",
+        "answer": "viele",
+        "distractors": [
+          "viel",
+          "wenig",
+          "wenige"
+        ],
+        "key": 363
+      },
+      {
+        "prompt": "Er braucht {blank} Geld. (viel)",
+        "answer": "viel",
+        "distractors": [
+          "viele",
+          "wenig",
+          "wenige"
+        ],
+        "key": 364
+      },
+      {
+        "prompt": "Hier wohnen {blank} Menschen. (wenig)",
+        "answer": "wenige",
+        "distractors": [
+          "viel",
+          "viele",
+          "wenig"
+        ],
+        "key": 365
+      },
+      {
+        "prompt": "Ich esse {blank} Brot. (wenig)",
+        "answer": "wenig",
+        "distractors": [
+          "viel",
+          "viele",
+          "wenige"
+        ],
+        "key": 366
+      },
+      {
+        "prompt": "Im Park stehen {blank} Bäume. (viel)",
+        "answer": "viele",
+        "distractors": [
+          "viel",
+          "wenig",
+          "wenige"
+        ],
+        "key": 367
+      },
+      {
+        "prompt": "Wir trinken {blank} Kaffee. (wenig)",
+        "answer": "wenig",
+        "distractors": [
+          "viel",
+          "viele",
+          "wenige"
+        ],
+        "key": 368
+      },
+      {
+        "prompt": "Sie hat {blank} Freunde. (wenig)",
+        "answer": "wenige",
+        "distractors": [
+          "viel",
+          "viele",
+          "wenig"
+        ],
+        "key": 369
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "likes-gern",
+    "instructionVi": "Chọn gern, lieber hoặc am liebsten theo ý nghĩa ghi trong ngoặc.",
+    "instructionEn": "Choose gern, lieber or am liebsten for the stated meaning.",
+    "explanationVi": "gern diễn đạt thích làm, lieber thích hơn, am liebsten thích nhất.",
+    "explanationEn": "gern expresses liking an action, lieber a preference and am liebsten the strongest preference.",
+    "questions": [
+      {
+        "prompt": "Ich lese {blank}. (thích / like)",
+        "answer": "gern",
+        "distractors": [
+          "lieber",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 370
+      },
+      {
+        "prompt": "Ich trinke {blank} Tee als Kaffee. (thích hơn / prefer)",
+        "answer": "lieber",
+        "distractors": [
+          "gern",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 371
+      },
+      {
+        "prompt": "Am Wochenende schwimme ich {blank}. (thích nhất / most)",
+        "answer": "am liebsten",
+        "distractors": [
+          "gern",
+          "lieber",
+          "gerne mehr"
+        ],
+        "key": 372
+      },
+      {
+        "prompt": "Sie kocht {blank}. (thích / like)",
+        "answer": "gern",
+        "distractors": [
+          "lieber",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 373
+      },
+      {
+        "prompt": "Wir fahren {blank} mit dem Zug als mit dem Bus. (thích hơn / prefer)",
+        "answer": "lieber",
+        "distractors": [
+          "gern",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 374
+      },
+      {
+        "prompt": "Er spielt {blank} Fußball. (thích nhất / most)",
+        "answer": "am liebsten",
+        "distractors": [
+          "gern",
+          "lieber",
+          "gerne mehr"
+        ],
+        "key": 375
+      },
+      {
+        "prompt": "Ihr hört {blank} Musik. (thích / like)",
+        "answer": "gern",
+        "distractors": [
+          "lieber",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 376
+      },
+      {
+        "prompt": "Ich bleibe {blank} zu Hause als im Hotel. (thích hơn / prefer)",
+        "answer": "lieber",
+        "distractors": [
+          "gern",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 377
+      },
+      {
+        "prompt": "Sie tanzt {blank}. (thích nhất / most)",
+        "answer": "am liebsten",
+        "distractors": [
+          "gern",
+          "lieber",
+          "gerne mehr"
+        ],
+        "key": 378
+      },
+      {
+        "prompt": "Die Kinder malen {blank}. (thích / like)",
+        "answer": "gern",
+        "distractors": [
+          "lieber",
+          "am liebsten",
+          "gerne mehr"
+        ],
+        "key": 379
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "polite-requests",
+    "instructionVi": "Chọn dạng können ở Konjunktiv II để yêu cầu lịch sự.",
+    "instructionEn": "Choose the Konjunktiv II form of können for a polite request.",
+    "explanationVi": "könnte/könntest/könnten/könntet có thể dùng trong câu yêu cầu lịch sự.",
+    "explanationEn": "könnte/könntest/könnten/könntet can be used in polite requests.",
+    "questions": [
+      {
+        "prompt": "{blank} Sie mir bitte helfen?",
+        "answer": "Könnten",
+        "distractors": [
+          "Könnte",
+          "Könntest",
+          "Könntet"
+        ],
+        "key": 380
+      },
+      {
+        "prompt": "{blank} du bitte die Tür öffnen?",
+        "answer": "Könntest",
+        "distractors": [
+          "Könnte",
+          "Könnten",
+          "Könntet"
+        ],
+        "key": 381
+      },
+      {
+        "prompt": "{blank} ihr bitte leiser sprechen?",
+        "answer": "Könntet",
+        "distractors": [
+          "Könnte",
+          "Könntest",
+          "Könnten"
+        ],
+        "key": 382
+      },
+      {
+        "prompt": "{blank} ich bitte ein Wasser haben?",
+        "answer": "Könnte",
+        "distractors": [
+          "Könntest",
+          "Könnten",
+          "Könntet"
+        ],
+        "key": 383
+      },
+      {
+        "prompt": "{blank} wir bitte hier sitzen?",
+        "answer": "Könnten",
+        "distractors": [
+          "Könnte",
+          "Könntest",
+          "Könntet"
+        ],
+        "key": 384
+      },
+      {
+        "prompt": "{blank} Sie das bitte wiederholen?",
+        "answer": "Könnten",
+        "distractors": [
+          "Könnte",
+          "Könntest",
+          "Könntet"
+        ],
+        "key": 385
+      },
+      {
+        "prompt": "{blank} du mir bitte das Buch geben?",
+        "answer": "Könntest",
+        "distractors": [
+          "Könnte",
+          "Könnten",
+          "Könntet"
+        ],
+        "key": 386
+      },
+      {
+        "prompt": "{blank} ihr bitte kurz warten?",
+        "answer": "Könntet",
+        "distractors": [
+          "Könnte",
+          "Könntest",
+          "Könnten"
+        ],
+        "key": 387
+      },
+      {
+        "prompt": "{blank} ich bitte die Rechnung bekommen?",
+        "answer": "Könnte",
+        "distractors": [
+          "Könntest",
+          "Könnten",
+          "Könntet"
+        ],
+        "key": 388
+      },
+      {
+        "prompt": "{blank} Sie bitte langsam sprechen?",
+        "answer": "Könnten",
+        "distractors": [
+          "Könnte",
+          "Könntest",
+          "Könntet"
+        ],
+        "key": 389
+      }
+    ]
+  },
+  {
+    "language": "de",
+    "code": "existence-es-gibt",
+    "instructionVi": "Chọn mạo từ Akkusativ sau es gibt.",
+    "instructionEn": "Choose the accusative article after es gibt.",
+    "explanationVi": "es gibt giới thiệu sự tồn tại và đi với Akkusativ.",
+    "explanationEn": "es gibt introduces existence and takes an accusative object.",
+    "questions": [
+      {
+        "prompt": "Hier gibt es {blank} Park.",
+        "answer": "einen",
+        "distractors": [
+          "eine",
+          "ein",
+          "einem"
+        ],
+        "key": 390
+      },
+      {
+        "prompt": "In der Stadt gibt es {blank} Schule.",
+        "answer": "eine",
+        "distractors": [
+          "einen",
+          "ein",
+          "einem"
+        ],
+        "key": 391
+      },
+      {
+        "prompt": "Im Zimmer gibt es {blank} Bett.",
+        "answer": "ein",
+        "distractors": [
+          "einen",
+          "eine",
+          "einem"
+        ],
+        "key": 392
+      },
+      {
+        "prompt": "Hier gibt es {blank} Bahnhof.",
+        "answer": "einen",
+        "distractors": [
+          "eine",
+          "ein",
+          "einem"
+        ],
+        "key": 393
+      },
+      {
+        "prompt": "In der Küche gibt es {blank} Tisch.",
+        "answer": "einen",
+        "distractors": [
+          "eine",
+          "ein",
+          "einem"
+        ],
+        "key": 394
+      },
+      {
+        "prompt": "In der Straße gibt es {blank} Apotheke.",
+        "answer": "eine",
+        "distractors": [
+          "einen",
+          "ein",
+          "einem"
+        ],
+        "key": 395
+      },
+      {
+        "prompt": "Im Dorf gibt es {blank} Museum.",
+        "answer": "ein",
+        "distractors": [
+          "einen",
+          "eine",
+          "einem"
+        ],
+        "key": 396
+      },
+      {
+        "prompt": "Hier gibt es {blank} Supermarkt.",
+        "answer": "einen",
+        "distractors": [
+          "eine",
+          "ein",
+          "einem"
+        ],
+        "key": 397
+      },
+      {
+        "prompt": "In der Nähe gibt es {blank} Bank.",
+        "answer": "eine",
+        "distractors": [
+          "einen",
+          "ein",
+          "einem"
+        ],
+        "key": 398
+      },
+      {
+        "prompt": "Im Haus gibt es {blank} Restaurant.",
+        "answer": "ein",
+        "distractors": [
+          "einen",
+          "eine",
+          "einem"
+        ],
+        "key": 399
+      }
+    ]
+  }
+]

@@ -58,7 +58,7 @@ internal static class DatabaseChecks
                 x.AudioUrl == "https://example.invalid/custom-kana.mp3"), "Expansion preserves learning progress and customized audio.");
         Check.That(!db.Database.HasPendingModelChanges(), "Model matches snapshot and deterministic seed.");
         Check.That(await db.Users.CountAsync() == 1 && await db.LearningProfiles.CountAsync() == 1 &&
-            await db.HandwritingTemplates.CountAsync() == 268 && await db.VocabularyEntries.CountAsync() == 400,
+            await db.HandwritingTemplates.CountAsync() == 268 && await db.VocabularyEntries.CountAsync() == 1300,
             "Upgrade preserves private data and other catalog modules.");
         var points = await db.GrammarPoints.AsNoTracking().Where(x => x.LanguageId == language.Id).OrderBy(x => x.Id).ToArrayAsync();
         var translations = await db.GrammarPointTranslations.AsNoTracking().Where(x => db.GrammarPoints.Any(p => p.Id == x.GrammarPointId && p.LanguageId == language.Id)).ToArrayAsync();

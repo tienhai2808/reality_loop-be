@@ -20,6 +20,7 @@ src/
     Users/                          User, OAuthAccount, Session, RefreshToken và invariant
     AI/                             AiConnection, provider/status/failure enum và invariant
     LearningProfiles/               Profile theo ngôn ngữ và lựa chọn profile hiện tại
+    LearningTopics/                 Chủ đề cơ bản, liên kết bảng tra từ vựng và quy tắc
     LearningProgress/               Tiến độ học từng chữ và điểm ngữ pháp theo profile
     WritingSystemPractice/          Lượt luyện bảng chữ, đề snapshot và câu trả lời duy nhất
     Handwriting/                    Mẫu nét theo revision, lượt nộp và feedback immutable
@@ -80,6 +81,10 @@ src/
       Commands/                     Ghi nhận học/hoàn thành/học lại có version
       Queries/                      Tổng quan, page và chi tiết tiến độ bảng chữ/ngữ pháp
       Models/                       Read model gồm NotStarted và DTO
+    LearningTopics/
+      Queries/                      Danh sách, nội dung chủ đề và bảng tra có cursor
+      Commands/                     Phát bài tự luyện và chấm đáp án theo revision
+      Models/                       Topic, item, question và feedback DTO
     WritingSystemPractice/
       Commands/                     Tạo lượt, nộp đáp án và bỏ lượt có version
       Queries/                      Lịch sử cursor và chi tiết để tiếp tục/xem kết quả
@@ -164,6 +169,7 @@ src/
     appsettings.json
 docs/                               Tài liệu tích hợp và vận hành
 tests/
+  LearningTopics.Tests/             Domain/EF/PostgreSQL/HTTP, số đếm Nhật/Đức, seed và grading
   GrammarProgress.Tests/            Domain/EF/PostgreSQL/HTTP, trạng thái, query budget và concurrency
   GrammarPractice.Tests/            Domain/EF/PostgreSQL/HTTP, bản chụp đề, query budget và concurrency
   Grammar.Tests/                    Domain/EF/PostgreSQL/HTTP, locale, cursor và query budget
@@ -257,6 +263,9 @@ RedirectUri và Google Console cho khớp.
 API không tự chạy migration khi startup. `InitialCreate` tạo schema auth và các index/constraint
 session/refresh token. `AddAiConnections` tạo bảng kết nối AI; `AddAiConnectionCreationReceipts`
 tạo bảng receipt idempotency. Chạy `database update` vào đúng DB đích khi triển khai.
+
+Với Numbers, Thời gian và lịch, xem [lệnh cập nhật DB, chạy BE và kiểm tra dữ liệu](docs/time-and-calendar-content.md#chạy-be-trên-máy-development).
+Seed được thêm cùng migration; không có lệnh seed riêng cho các chủ đề này.
 
 ## Luồng Facebook login
 
@@ -466,10 +475,14 @@ riêng (0–1023). User-secrets chỉ là nguồn cấu hình cho development.
 
 ## Tài liệu chi tiết
 
+- [Bộ seed đầy đủ và lệnh triển khai BE](docs/seed-completion.md): độ phủ Nhật/Đức, 1000 câu ngữ pháp, bảy chủ đề mỗi ngôn ngữ và audio.
+
+- [Chủ đề cơ bản và API học số](docs/learning-topics-api.md) gồm model, bảng tra Nhật/Đức, quy tắc, bài luyện và tích hợp FE.
+- [Nội dung thời gian, lịch và ghép FE](docs/time-and-calendar-content.md)
 - [API tiến độ ngữ pháp và tích hợp FE](docs/grammar-progress-api.md) gồm 4 endpoint, action/version, filter/cursor và cách ghép catalog/luyện tập.
 - [Model và DB tiến độ ngữ pháp](docs/grammar-progress-model.md) gồm field, trạng thái học, version, constraints và migration.
 - [API luyện ngữ pháp và tích hợp FE](docs/grammar-practice-api.md) gồm 6 endpoint, payload, feedback, version, query budget và luồng màn hình.
-- [Model, DB và seed luyện ngữ pháp](docs/grammar-practice-model.md) gồm bốn bảng, bản chụp đề, version, transaction và 200 câu Nhật/Đức.
+- [Model, DB và seed luyện ngữ pháp](docs/grammar-practice-model.md) gồm bốn bảng, bản chụp đề, version, transaction và 1000 câu Nhật/Đức.
 - [Dữ liệu học tiếng Đức và seed đa ngôn ngữ](docs/german-seed-content.md) gồm phạm vi nội dung, migration, audio và cách tích hợp FE.
 - [Dữ liệu học tiếng Nhật](docs/japanese-seed-content.md) gồm độ phủ seed hiện tại, migration, audio và phân trang FE.
 - [API ngữ pháp và tích hợp FE](docs/grammar-api.md) gồm endpoint, payload, locale fallback và ví dụ TypeScript.
@@ -486,7 +499,7 @@ riêng (0–1023). User-secrets chỉ là nguồn cấu hình cho development.
 - [API tiến độ học bảng chữ cho FE](docs/learning-progress-api.md): 4 endpoint, action/version, query budget, conflict và cách ghép chart.
 - [Tiến độ học bảng chữ: model và DB](docs/learning-progress-model.md): trạng thái Learning/Completed, invariant, concurrency, constraint và migration.
 
-- [Khởi tạo audio kana trên R2](docs/foundation-audio-seeding.md): nguồn public domain, 101 file cho 202 reading Nhật/Đức, lệnh init migration/upload/seed và nối FE.
+- [Khởi tạo audio kana trên R2](docs/foundation-audio-seeding.md): 1491 file gồm bản ghi người thật và giọng tổng hợp, phủ bảng chữ, ví dụ phát âm và từ/cụm từ, lệnh init migration/upload/seed và nối FE.
 - [Cloudflare R2 storage setup](docs/r2-storage-setup.md): tạo bucket, credentials, cấu hình bắt buộc, domain audio, CORS và triển khai.
 - [Pronunciation API cho FE](docs/pronunciation-api.md): 3 API đọc, fallback bản dịch, pagination và luồng nối LearningProfile.
 - [Pronunciation: model, DB và seed](docs/pronunciation-model.md): 3 bảng quy tắc phát âm và seed nhập môn tiếng Nhật.

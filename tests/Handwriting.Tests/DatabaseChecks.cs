@@ -53,7 +53,7 @@ internal static class DatabaseChecks
             "Coverage upgrade leaves every legacy template field/point unchanged.");
         Check.That(!db.Database.HasPendingModelChanges(), "Runtime model matches snapshot and deterministic JSON seed.");
         Check.That(await db.Users.CountAsync() == 1 && await db.LearningProfiles.CountAsync() == 1, "Upgrade preserves private data.");
-        Check.That(await db.VocabularyEntries.CountAsync() == 400 && await db.WritingSystemItems.CountAsync() == 268, "Upgrade preserves existing catalog.");
+        Check.That(await db.VocabularyEntries.CountAsync() == 1300 && await db.WritingSystemItems.CountAsync() == 268, "Upgrade preserves existing catalog.");
 
         var templates = await db.HandwritingTemplates.Where(x => x.Id < 1563703640076578816L).OrderBy(x => x.Id).ToArrayAsync();
         Check.That(templates.Length == 208 && string.Concat(templates.Take(4).Select(x => x.Symbol)) == "あおぬめ", "Full kana coverage with stable legacy identities.");
