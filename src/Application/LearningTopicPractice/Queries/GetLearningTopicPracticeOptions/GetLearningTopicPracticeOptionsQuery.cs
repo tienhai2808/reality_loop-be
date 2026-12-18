@@ -1,0 +1,3 @@
+namespace Application.LearningTopicPractice.Queries.GetLearningTopicPracticeOptions;
+
+public sealed record GetLearningTopicPracticeOptionsQuery(long ProfileId);

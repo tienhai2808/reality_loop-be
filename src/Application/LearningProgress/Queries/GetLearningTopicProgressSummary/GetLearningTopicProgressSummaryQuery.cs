@@ -1,0 +1,3 @@
+namespace Application.LearningProgress.Queries.GetLearningTopicProgressSummary;
+
+public sealed record GetLearningTopicProgressSummaryQuery(long ProfileId);

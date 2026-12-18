@@ -36,6 +36,12 @@ public static class DependencyInjection
         services.AddScoped<IPronunciationReadRepository, PronunciationReadRepository>();
         services.AddScoped<IGrammarReadRepository, GrammarReadRepository>();
         services.AddScoped<ILearningTopicRepository, LearningTopicRepository>();
+        services.AddScoped<IReadingReadRepository, ReadingReadRepository>();
+        services.AddScoped<ITodayReadRepository, TodayReadRepository>();
+        services.AddScoped<IListeningPracticeRepository, ListeningPracticeRepository>();
+        services.AddScoped<IListeningTopicProgressRepository, ListeningTopicProgressRepository>();
+        services.AddScoped<ILearningTopicPracticeRepository, LearningTopicPracticeRepository>();
+        services.AddScoped<ILearningTopicProgressRepository, LearningTopicProgressRepository>();
         services.AddScoped<IGrammarPracticeRepository, GrammarPracticeRepository>();
         services.AddScoped<IVocabularyReadRepository, VocabularyReadRepository>();
         services.AddScoped<ILanguageReadRepository, LanguageReadRepository>();

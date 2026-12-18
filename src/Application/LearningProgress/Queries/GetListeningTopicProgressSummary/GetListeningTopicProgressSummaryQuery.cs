@@ -1,0 +1,3 @@
+namespace Application.LearningProgress.Queries.GetListeningTopicProgressSummary;
+
+public sealed record GetListeningTopicProgressSummaryQuery(long ProfileId);

@@ -33,6 +33,13 @@ docs/*
 !docs/grammar-progress-model.md
 !docs/grammar-progress-api.md
 !docs/learning-topics-api.md
+!docs/learning-topic-practice-model.md
+!docs/listening-practice-model.md
+!docs/listening-practice-api.md
+!docs/today-api.md
+!docs/reading-model.md
+!docs/reading-api.md
+!docs/learning-topic-practice-api.md
 !docs/time-and-calendar-content.md
 !docs/seed-completion.md
 .idea/

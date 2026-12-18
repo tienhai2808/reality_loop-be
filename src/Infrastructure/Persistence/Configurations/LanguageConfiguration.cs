@@ -20,6 +20,7 @@ internal sealed class LanguageConfiguration : IEntityTypeConfiguration<Language>
         });
 
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.Code }).HasName("ak_languages_id_code");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.Code).HasColumnName("code").HasMaxLength(35).IsRequired();
         builder.Property(x => x.NativeName).HasColumnName("native_name").HasMaxLength(150).IsRequired();

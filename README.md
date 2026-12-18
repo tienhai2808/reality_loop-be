@@ -475,6 +475,19 @@ riêng (0–1023). User-secrets chỉ là nguồn cấu hình cho development.
 
 ## Tài liệu chi tiết
 
+- [API đọc hiểu và tích hợp FE](docs/reading-api.md) gồm danh sách, đoạn văn, câu hỏi theo revision, chấm đáp án và ví dụ TypeScript.
+- [Model, DB và seed đọc hiểu](docs/reading-model.md) gồm bốn bảng nội dung, bản dịch, source revision, 20 đoạn Nhật/Đức, 100 câu hỏi và lệnh migration.
+
+- [API Today và tích hợp FE](docs/today-api.md): ôn từ đến hạn, tiếp tục bài đang làm, tiến độ các kỹ năng, snapshot/query budget và lệnh chạy backend.
+
+- [API luyện nghe và tích hợp FE](docs/listening-practice-api.md): 9 endpoint, audio readiness, phát/resume/chấm bài, tiến độ, retry và lệnh chạy backend.
+
+- [Model và DB luyện nghe theo chủ đề](docs/listening-practice-model.md): snapshot audio/đáp án, tiến độ nghe riêng, scope FK, concurrency, migration và lệnh chạy backend.
+
+- [API luyện chủ đề và tiến độ cho FE](docs/learning-topic-practice-api.md): phát/khôi phục lượt, trả lời, bỏ dở, lịch sử, thống kê, retry và lệnh chạy backend.
+
+- [Model/DB luyện chủ đề và tiến độ](docs/learning-topic-practice-model.md): snapshot lượt luyện, receipt chống cộng trùng, FK ownership và migration.
+
 - [Bộ seed đầy đủ và lệnh triển khai BE](docs/seed-completion.md): độ phủ Nhật/Đức, 1000 câu ngữ pháp, bảy chủ đề mỗi ngôn ngữ và audio.
 
 - [Chủ đề cơ bản và API học số](docs/learning-topics-api.md) gồm model, bảng tra Nhật/Đức, quy tắc, bài luyện và tích hợp FE.

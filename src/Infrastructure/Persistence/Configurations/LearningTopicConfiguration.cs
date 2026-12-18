@@ -26,6 +26,7 @@ internal sealed class LearningTopicConfiguration : IEntityTypeConfiguration<Lear
                 "sort_order >= 0");
         });
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.LanguageId }).HasName("ak_learning_topics_id_language_id");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.LanguageId).HasColumnName("language_id").IsRequired();
         builder.Property(x => x.Code).HasColumnName("code").HasMaxLength(64).IsRequired();

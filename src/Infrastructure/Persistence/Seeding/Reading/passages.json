@@ -1,0 +1,3922 @@
+[
+  {
+    "key": 1,
+    "languageCode": "ja",
+    "code": "introductions-student",
+    "title": "ミカの自己紹介",
+    "body": "私はミカです。23歳で、ベトナムから来ました。今はベルリンに住んでいます。大学で勉強しています。姉と二人で住んでいます。週末は料理をするのが好きです。",
+    "translations": {
+      "vi": {
+        "title": "Mika giới thiệu bản thân",
+        "body": "Tôi tên là Mika và 23 tuổi. Tôi đến từ Việt Nam. Hiện tôi sống ở Berlin. Tôi học tại một trường đại học. Tôi sống cùng chị gái. Cuối tuần tôi thích nấu ăn.",
+        "notes": "姉 là chị gái của người nói. Trong tiếng Đức, studieren dùng cho việc học ở đại học."
+      },
+      "en": {
+        "title": "Mika introduces herself",
+        "body": "My name is Mika and I am 23 years old. I come from Vietnam. I now live in Berlin. I study at a university. I live with my older sister. I enjoy cooking on weekends.",
+        "notes": "姉 means the speaker’s older sister. German studieren refers to studying at university."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "ミカさんは何歳ですか。",
+        "options": [
+          "23歳",
+          "20歳",
+          "25歳",
+          "30歳"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "23歳で、ベトナムから来ました。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika bao nhiêu tuổi?",
+            "options": [
+              "23 tuổi",
+              "20 tuổi",
+              "25 tuổi",
+              "30 tuổi"
+            ],
+            "explanation": "Mika nói mình 23 tuổi. “23歳で、ベトナムから来ました。”"
+          },
+          "en": {
+            "prompt": "How old is Mika?",
+            "options": [
+              "23 years old",
+              "20 years old",
+              "25 years old",
+              "30 years old"
+            ],
+            "explanation": "Mika states that she is 23 years old. “23歳で、ベトナムから来ました。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "ミカさんはどこの国から来ましたか。",
+        "options": [
+          "フランス",
+          "ベトナム",
+          "日本",
+          "ドイツ"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "ベトナムから来ました。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika đến từ nước nào?",
+            "options": [
+              "Pháp",
+              "Việt Nam",
+              "Nhật Bản",
+              "Đức"
+            ],
+            "explanation": "Quê hương của Mika là Việt Nam. “ベトナムから来ました。”"
+          },
+          "en": {
+            "prompt": "Which country does Mika come from?",
+            "options": [
+              "France",
+              "Vietnam",
+              "Japan",
+              "Germany"
+            ],
+            "explanation": "Mika comes from Vietnam. “ベトナムから来ました。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "ミカさんは今どこに住んでいますか。",
+        "options": [
+          "ハノイ",
+          "パリ",
+          "ベルリン",
+          "東京"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "今はベルリンに住んでいます。",
+        "translations": {
+          "vi": {
+            "prompt": "Hiện Mika sống ở đâu?",
+            "options": [
+              "Hà Nội",
+              "Paris",
+              "Berlin",
+              "Tokyo"
+            ],
+            "explanation": "Nơi ở hiện tại của Mika là Berlin. “今はベルリンに住んでいます。”"
+          },
+          "en": {
+            "prompt": "Where does Mika live now?",
+            "options": [
+              "Hanoi",
+              "Paris",
+              "Berlin",
+              "Tokyo"
+            ],
+            "explanation": "Mika currently lives in Berlin. “今はベルリンに住んでいます。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "ミカさんは誰と住んでいますか。",
+        "options": [
+          "弟",
+          "父",
+          "友達",
+          "姉"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "姉と二人で住んでいます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika sống cùng ai?",
+            "options": [
+              "Em trai",
+              "Bố",
+              "Một người bạn",
+              "Chị gái"
+            ],
+            "explanation": "Mika sống cùng chị gái. “姉と二人で住んでいます。”"
+          },
+          "en": {
+            "prompt": "Who does Mika live with?",
+            "options": [
+              "Her younger brother",
+              "Her father",
+              "A friend",
+              "Her older sister"
+            ],
+            "explanation": "Mika shares her home with her older sister. “姉と二人で住んでいます。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "ミカさんは週末に何をするのが好きですか。",
+        "options": [
+          "料理をすること",
+          "泳ぐこと",
+          "映画を見ること",
+          "走ること"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "週末は料理をするのが好きです。",
+        "translations": {
+          "vi": {
+            "prompt": "Cuối tuần Mika thích làm gì?",
+            "options": [
+              "Nấu ăn",
+              "Bơi",
+              "Xem phim",
+              "Chạy bộ"
+            ],
+            "explanation": "Hoạt động được nhắc đến là nấu ăn. “週末は料理をするのが好きです。”"
+          },
+          "en": {
+            "prompt": "What does Mika enjoy doing on weekends?",
+            "options": [
+              "Cooking",
+              "Swimming",
+              "Watching films",
+              "Running"
+            ],
+            "explanation": "Cooking is the activity mentioned in the passage. “週末は料理をするのが好きです。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 2,
+    "languageCode": "ja",
+    "code": "introductions-family",
+    "title": "トムの家族",
+    "body": "トムの家族は四人です。父は料理人で、母は先生です。弟は12歳です。トムと弟は同じ学校に通っています。家では白い猫を一匹飼っています。土曜日は家族で公園へ行きます。",
+    "translations": {
+      "vi": {
+        "title": "Gia đình của Tom",
+        "body": "Gia đình Tom có bốn người. Bố là đầu bếp và mẹ là giáo viên. Em trai của Tom 12 tuổi. Tom và em học cùng trường. Gia đình nuôi một con mèo trắng. Vào thứ Bảy, cả nhà cùng đi công viên.",
+        "notes": "四人 là bốn người. 同じ và dieselbe đều mang nghĩa cùng một."
+      },
+      "en": {
+        "title": "Tom’s family",
+        "body": "Tom’s family has four people. His father is a cook and his mother is a teacher. His younger brother is twelve. Tom and his brother attend the same school. The family has a white cat. On Saturdays they go to the park together.",
+        "notes": "四人 means four people. 同じ and dieselbe both express the idea of the same one."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "トムの家族は何人ですか。",
+        "options": [
+          "六人",
+          "四人",
+          "三人",
+          "五人"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "トムの家族は四人です。",
+        "translations": {
+          "vi": {
+            "prompt": "Gia đình Tom có mấy người?",
+            "options": [
+              "Sáu người",
+              "Bốn người",
+              "Ba người",
+              "Năm người"
+            ],
+            "explanation": "Gia đình có bốn người. “トムの家族は四人です。”"
+          },
+          "en": {
+            "prompt": "How many people are in Tom’s family?",
+            "options": [
+              "Six",
+              "Four",
+              "Three",
+              "Five"
+            ],
+            "explanation": "There are four people in the family. “トムの家族は四人です。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "トムのお母さんの仕事は何ですか。",
+        "options": [
+          "医者",
+          "店員",
+          "先生",
+          "料理人"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "母は先生です。",
+        "translations": {
+          "vi": {
+            "prompt": "Mẹ của Tom làm nghề gì?",
+            "options": [
+              "Bác sĩ",
+              "Nhân viên bán hàng",
+              "Giáo viên",
+              "Đầu bếp"
+            ],
+            "explanation": "Mẹ của Tom là giáo viên, còn bố là đầu bếp. “母は先生です。”"
+          },
+          "en": {
+            "prompt": "What is Tom’s mother’s job?",
+            "options": [
+              "Doctor",
+              "Shop assistant",
+              "Teacher",
+              "Cook"
+            ],
+            "explanation": "Tom’s mother is a teacher and his father is a cook. “母は先生です。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "トムの弟は何歳ですか。",
+        "options": [
+          "10歳",
+          "14歳",
+          "16歳",
+          "12歳"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "弟は12歳です。",
+        "translations": {
+          "vi": {
+            "prompt": "Em trai Tom bao nhiêu tuổi?",
+            "options": [
+              "10 tuổi",
+              "14 tuổi",
+              "16 tuổi",
+              "12 tuổi"
+            ],
+            "explanation": "Tuổi của em trai là 12. “弟は12歳です。”"
+          },
+          "en": {
+            "prompt": "How old is Tom’s younger brother?",
+            "options": [
+              "Ten",
+              "Fourteen",
+              "Sixteen",
+              "Twelve"
+            ],
+            "explanation": "The younger brother is twelve. “弟は12歳です。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "家族はどんな動物を飼っていますか。",
+        "options": [
+          "白い猫",
+          "黒い犬",
+          "白い鳥",
+          "茶色い馬"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "白い猫を一匹飼っています。",
+        "translations": {
+          "vi": {
+            "prompt": "Gia đình nuôi con vật nào?",
+            "options": [
+              "Một con mèo trắng",
+              "Một con chó đen",
+              "Một con chim trắng",
+              "Một con ngựa nâu"
+            ],
+            "explanation": "Bài đọc mô tả một con mèo trắng. “白い猫を一匹飼っています。”"
+          },
+          "en": {
+            "prompt": "Which pet does the family have?",
+            "options": [
+              "A white cat",
+              "A black dog",
+              "A white bird",
+              "A brown horse"
+            ],
+            "explanation": "The passage describes a white cat. “白い猫を一匹飼っています。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "家族は土曜日にどこへ行きますか。",
+        "options": [
+          "駅",
+          "公園",
+          "映画館",
+          "図書館"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "土曜日は家族で公園へ行きます。",
+        "translations": {
+          "vi": {
+            "prompt": "Thứ Bảy gia đình đi đâu?",
+            "options": [
+              "Nhà ga",
+              "Công viên",
+              "Rạp phim",
+              "Thư viện"
+            ],
+            "explanation": "Hoạt động thứ Bảy là cùng đi công viên. “土曜日は家族で公園へ行きます。”"
+          },
+          "en": {
+            "prompt": "Where does the family go on Saturdays?",
+            "options": [
+              "To the station",
+              "To the park",
+              "To the cinema",
+              "To the library"
+            ],
+            "explanation": "They visit the park together on Saturdays. “土曜日は家族で公園へ行きます。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 3,
+    "languageCode": "ja",
+    "code": "routine-weekday",
+    "title": "ミカの平日",
+    "body": "ミカは毎朝六時に起きます。七時にパンと卵を食べます。八時に自転車で大学へ行きます。授業は九時に始まります。夜七時に家で晩ご飯を食べます。十時に寝ます。",
+    "translations": {
+      "vi": {
+        "title": "Ngày thường của Mika",
+        "body": "Mỗi sáng Mika thức dậy lúc 6 giờ. Lúc 7 giờ cô ăn bánh mì và trứng. Lúc 8 giờ cô đạp xe tới đại học. Giờ học bắt đầu lúc 9 giờ. Cô ăn tối ở nhà lúc 19 giờ. Cô đi ngủ lúc 22 giờ.",
+        "notes": "夜七時 tương ứng 19 giờ. aufstehen là động từ tách trong tiếng Đức."
+      },
+      "en": {
+        "title": "Mika’s weekday",
+        "body": "Mika gets up at six every morning. At seven she eats bread and eggs. At eight she cycles to university. Classes begin at nine. She eats dinner at home at nineteen hundred. She goes to bed at twenty-two hundred.",
+        "notes": "夜七時 means 7 p.m. German aufstehen is a separable verb."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "ミカさんは何時に起きますか。",
+        "options": [
+          "八時",
+          "九時",
+          "六時",
+          "七時"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "毎朝六時に起きます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika thức dậy lúc mấy giờ?",
+            "options": [
+              "8 giờ",
+              "9 giờ",
+              "6 giờ",
+              "7 giờ"
+            ],
+            "explanation": "Giờ thức dậy là 6 giờ, trước bữa sáng lúc 7 giờ. “毎朝六時に起きます。”"
+          },
+          "en": {
+            "prompt": "When does Mika get up?",
+            "options": [
+              "At eight",
+              "At nine",
+              "At six",
+              "At seven"
+            ],
+            "explanation": "She gets up at six, before breakfast at seven. “毎朝六時に起きます。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "ミカさんは朝ご飯に何を食べますか。",
+        "options": [
+          "ご飯と魚",
+          "果物だけ",
+          "スープ",
+          "パンと卵"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "七時にパンと卵を食べます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika ăn gì vào bữa sáng?",
+            "options": [
+              "Cơm và cá",
+              "Chỉ trái cây",
+              "Súp",
+              "Bánh mì và trứng"
+            ],
+            "explanation": "Bữa sáng gồm bánh mì và trứng. “七時にパンと卵を食べます。”"
+          },
+          "en": {
+            "prompt": "What does Mika eat for breakfast?",
+            "options": [
+              "Rice and fish",
+              "Only fruit",
+              "Soup",
+              "Bread and eggs"
+            ],
+            "explanation": "Breakfast consists of bread and eggs. “七時にパンと卵を食べます。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "ミカさんは何で大学へ行きますか。",
+        "options": [
+          "自転車",
+          "バス",
+          "電車",
+          "車"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "自転車で大学へ行きます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika đến đại học bằng gì?",
+            "options": [
+              "Xe đạp",
+              "Xe buýt",
+              "Tàu",
+              "Ô tô"
+            ],
+            "explanation": "Cô đi học bằng xe đạp. “自転車で大学へ行きます。”"
+          },
+          "en": {
+            "prompt": "How does Mika travel to university?",
+            "options": [
+              "By bicycle",
+              "By bus",
+              "By train",
+              "By car"
+            ],
+            "explanation": "She cycles to university. “自転車で大学へ行きます。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "授業は何時に始まりますか。",
+        "options": [
+          "八時",
+          "九時",
+          "六時",
+          "七時"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "授業は九時に始まります。",
+        "translations": {
+          "vi": {
+            "prompt": "Giờ học bắt đầu lúc mấy giờ?",
+            "options": [
+              "8 giờ",
+              "9 giờ",
+              "6 giờ",
+              "7 giờ"
+            ],
+            "explanation": "Giờ học bắt đầu lúc 9 giờ, sau khi cô rời nhà lúc 8 giờ. “授業は九時に始まります。”"
+          },
+          "en": {
+            "prompt": "When do classes begin?",
+            "options": [
+              "At eight",
+              "At nine",
+              "At six",
+              "At seven"
+            ],
+            "explanation": "Classes begin at nine, after she leaves at eight. “授業は九時に始まります。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "ミカさんはどこで晩ご飯を食べますか。",
+        "options": [
+          "レストラン",
+          "公園",
+          "家",
+          "大学"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "家で晩ご飯を食べます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika ăn tối ở đâu?",
+            "options": [
+              "Trong nhà hàng",
+              "Trong công viên",
+              "Ở nhà",
+              "Tại đại học"
+            ],
+            "explanation": "Bữa tối diễn ra ở nhà. “家で晩ご飯を食べます。”"
+          },
+          "en": {
+            "prompt": "Where does Mika eat dinner?",
+            "options": [
+              "At a restaurant",
+              "In the park",
+              "At home",
+              "At university"
+            ],
+            "explanation": "She eats dinner at home. “家で晩ご飯を食べます。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 4,
+    "languageCode": "ja",
+    "code": "routine-sunday",
+    "title": "日曜日の予定",
+    "body": "日曜日、ミカは十時に図書館へ行きます。小説を一冊借ります。十二時に友達のアンナに会います。二人は公園でお弁当を食べます。午後は一緒に散歩します。ミカは五時にバスで家へ帰ります。",
+    "translations": {
+      "vi": {
+        "title": "Kế hoạch ngày Chủ nhật",
+        "body": "Chủ nhật, Mika đến thư viện lúc 10 giờ. Cô mượn một cuốn tiểu thuyết. Lúc 12 giờ cô gặp bạn Anna. Hai người ăn phần cơm mang theo trong công viên. Buổi chiều họ cùng đi dạo. Lúc 17 giờ Mika về nhà bằng xe buýt.",
+        "notes": "借ります và ausleihen trong đoạn này là mượn sách. お弁当 là phần ăn chuẩn bị sẵn."
+      },
+      "en": {
+        "title": "Plans for Sunday",
+        "body": "On Sunday Mika goes to the library at ten. She borrows a novel. At twelve she meets her friend Anna. They eat their packed lunches in the park. In the afternoon they go for a walk together. At seventeen hundred Mika takes the bus home.",
+        "notes": "借ります and ausleihen refer to borrowing a book here. お弁当 is a prepared packed meal."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "ミカさんは何曜日に図書館へ行きますか。",
+        "options": [
+          "月曜日",
+          "金曜日",
+          "土曜日",
+          "日曜日"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "日曜日、ミカは十時に図書館へ行きます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika đến thư viện vào thứ mấy?",
+            "options": [
+              "Thứ Hai",
+              "Thứ Sáu",
+              "Thứ Bảy",
+              "Chủ nhật"
+            ],
+            "explanation": "Ngày được nhắc đến là Chủ nhật. “日曜日、ミカは十時に図書館へ行きます。”"
+          },
+          "en": {
+            "prompt": "On which day does Mika visit the library?",
+            "options": [
+              "Monday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "explanation": "The passage takes place on Sunday. “日曜日、ミカは十時に図書館へ行きます。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "ミカさんは何を借りますか。",
+        "options": [
+          "小説",
+          "辞書",
+          "雑誌",
+          "地図"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "小説を一冊借ります。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika mượn thứ gì?",
+            "options": [
+              "Một cuốn tiểu thuyết",
+              "Một cuốn từ điển",
+              "Một tạp chí",
+              "Một bản đồ"
+            ],
+            "explanation": "Cô mượn một cuốn tiểu thuyết. “小説を一冊借ります。”"
+          },
+          "en": {
+            "prompt": "What does Mika borrow?",
+            "options": [
+              "A novel",
+              "A dictionary",
+              "A magazine",
+              "A map"
+            ],
+            "explanation": "She borrows one novel. “小説を一冊借ります。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "ミカさんは十二時に誰に会いますか。",
+        "options": [
+          "トム",
+          "アンナ",
+          "姉",
+          "先生"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "十二時に友達のアンナに会います。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika gặp ai lúc 12 giờ?",
+            "options": [
+              "Tom",
+              "Anna",
+              "Chị gái",
+              "Cô giáo"
+            ],
+            "explanation": "Người bạn được nhắc tên là Anna. “十二時に友達のアンナに会います。”"
+          },
+          "en": {
+            "prompt": "Who does Mika meet at twelve?",
+            "options": [
+              "Tom",
+              "Anna",
+              "Her sister",
+              "Her teacher"
+            ],
+            "explanation": "The friend she meets is Anna. “十二時に友達のアンナに会います。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "二人はどこで昼ご飯を食べますか。",
+        "options": [
+          "駅",
+          "レストラン",
+          "公園",
+          "図書館の中"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "二人は公園でお弁当を食べます。",
+        "translations": {
+          "vi": {
+            "prompt": "Hai người ăn trưa ở đâu?",
+            "options": [
+              "Ở nhà ga",
+              "Trong nhà hàng",
+              "Trong công viên",
+              "Trong thư viện"
+            ],
+            "explanation": "Họ ăn phần ăn mang theo trong công viên. “二人は公園でお弁当を食べます。”"
+          },
+          "en": {
+            "prompt": "Where do the two friends eat lunch?",
+            "options": [
+              "At the station",
+              "In a restaurant",
+              "In the park",
+              "Inside the library"
+            ],
+            "explanation": "They eat their packed lunches in the park. “二人は公園でお弁当を食べます。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "ミカさんは何で家へ帰りますか。",
+        "options": [
+          "自転車",
+          "電車",
+          "タクシー",
+          "バス"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "バスで家へ帰ります。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika về nhà bằng gì?",
+            "options": [
+              "Xe đạp",
+              "Tàu",
+              "Taxi",
+              "Xe buýt"
+            ],
+            "explanation": "Phương tiện về nhà là xe buýt. “バスで家へ帰ります。”"
+          },
+          "en": {
+            "prompt": "How does Mika travel home?",
+            "options": [
+              "By bicycle",
+              "By train",
+              "By taxi",
+              "By bus"
+            ],
+            "explanation": "She takes the bus home. “バスで家へ帰ります。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 5,
+    "languageCode": "ja",
+    "code": "shopping-fruit",
+    "title": "果物の買い物",
+    "body": "ミカは土曜日に果物屋へ行きます。りんごは一個二ユーロです。ミカはりんごを三個買います。バナナは一本一ユーロで、二本買います。全部で八ユーロです。十ユーロを現金で払い、おつりを二ユーロもらいます。",
+    "translations": {
+      "vi": {
+        "title": "Mua trái cây",
+        "body": "Thứ Bảy Mika đến cửa hàng trái cây. Một quả táo giá 2 euro. Cô mua ba quả táo. Một quả chuối giá 1 euro và cô mua hai quả. Tổng giá là 8 euro. Cô trả tiền mặt 10 euro và nhận lại 2 euro.",
+        "notes": "個 dùng đếm đồ vật nhỏ, 本 dùng đếm vật dài như chuối. Giá tiền là số liệu của tình huống giả định."
+      },
+      "en": {
+        "title": "Shopping for fruit",
+        "body": "On Saturday Mika visits a fruit shop. One apple costs two euros. She buys three apples. One banana costs one euro and she buys two. The total is eight euros. She pays ten euros in cash and receives two euros in change.",
+        "notes": "個 counts small objects and 本 counts long objects such as bananas. The prices belong to this fictional situation."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "りんご一個はいくらですか。",
+        "options": [
+          "二ユーロ",
+          "一ユーロ",
+          "三ユーロ",
+          "八ユーロ"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "りんごは一個二ユーロです。",
+        "translations": {
+          "vi": {
+            "prompt": "Một quả táo giá bao nhiêu?",
+            "options": [
+              "2 euro",
+              "1 euro",
+              "3 euro",
+              "8 euro"
+            ],
+            "explanation": "Giá một quả táo là 2 euro. “りんごは一個二ユーロです。”"
+          },
+          "en": {
+            "prompt": "How much does one apple cost?",
+            "options": [
+              "Two euros",
+              "One euro",
+              "Three euros",
+              "Eight euros"
+            ],
+            "explanation": "Each apple costs two euros. “りんごは一個二ユーロです。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "ミカさんはりんごを何個買いますか。",
+        "options": [
+          "五個",
+          "三個",
+          "二個",
+          "四個"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "りんごを三個買います。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika mua mấy quả táo?",
+            "options": [
+              "Năm quả",
+              "Ba quả",
+              "Hai quả",
+              "Bốn quả"
+            ],
+            "explanation": "Cô mua ba quả táo, còn chuối là hai quả. “りんごを三個買います。”"
+          },
+          "en": {
+            "prompt": "How many apples does Mika buy?",
+            "options": [
+              "Five",
+              "Three",
+              "Two",
+              "Four"
+            ],
+            "explanation": "She buys three apples and two bananas. “りんごを三個買います。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "ミカさんはバナナを何本買いますか。",
+        "options": [
+          "三本",
+          "四本",
+          "二本",
+          "一本"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "二本買います。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika mua mấy quả chuối?",
+            "options": [
+              "Ba quả",
+              "Bốn quả",
+              "Hai quả",
+              "Một quả"
+            ],
+            "explanation": "Số chuối được mua là hai quả. “二本買います。”"
+          },
+          "en": {
+            "prompt": "How many bananas does Mika buy?",
+            "options": [
+              "Three",
+              "Four",
+              "Two",
+              "One"
+            ],
+            "explanation": "She buys two bananas. “二本買います。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "買い物は全部でいくらですか。",
+        "options": [
+          "六ユーロ",
+          "十ユーロ",
+          "十二ユーロ",
+          "八ユーロ"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "全部で八ユーロです。",
+        "translations": {
+          "vi": {
+            "prompt": "Tổng số tiền mua hàng là bao nhiêu?",
+            "options": [
+              "6 euro",
+              "10 euro",
+              "12 euro",
+              "8 euro"
+            ],
+            "explanation": "Bài đọc nêu tổng giá là 8 euro. “全部で八ユーロです。”"
+          },
+          "en": {
+            "prompt": "How much does all the fruit cost?",
+            "options": [
+              "Six euros",
+              "Ten euros",
+              "Twelve euros",
+              "Eight euros"
+            ],
+            "explanation": "The passage gives the total as eight euros. “全部で八ユーロです。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "ミカさんはおつりをいくらもらいますか。",
+        "options": [
+          "二ユーロ",
+          "一ユーロ",
+          "三ユーロ",
+          "四ユーロ"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "おつりを二ユーロもらいます。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika nhận lại bao nhiêu tiền thừa?",
+            "options": [
+              "2 euro",
+              "1 euro",
+              "3 euro",
+              "4 euro"
+            ],
+            "explanation": "Cô trả 10 euro cho hóa đơn 8 euro và nhận lại 2 euro. “おつりを二ユーロもらいます。”"
+          },
+          "en": {
+            "prompt": "How much change does Mika receive?",
+            "options": [
+              "Two euros",
+              "One euro",
+              "Three euros",
+              "Four euros"
+            ],
+            "explanation": "She pays ten for an eight-euro bill and receives two back. “おつりを二ユーロもらいます。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 6,
+    "languageCode": "ja",
+    "code": "shopping-cafe",
+    "title": "カフェでの注文",
+    "body": "ミカとトムはカフェに入ります。ミカは三ユーロのコーヒーを注文します。トムは二ユーロの紅茶を注文します。二人は四ユーロのケーキを一つ分けて食べます。全部で九ユーロです。ミカがカードで払います。",
+    "translations": {
+      "vi": {
+        "title": "Gọi món ở quán cà phê",
+        "body": "Mika và Tom vào một quán cà phê. Mika gọi cà phê giá 3 euro. Tom gọi trà giá 2 euro. Họ chia nhau một miếng bánh giá 4 euro. Tổng hóa đơn là 9 euro. Mika thanh toán bằng thẻ.",
+        "notes": "注文します và bestellen nghĩa là gọi món. teilen sich diễn tả cùng chia sẻ một món."
+      },
+      "en": {
+        "title": "Ordering at a café",
+        "body": "Mika and Tom go to a café. Mika orders a coffee for three euros. Tom orders a tea for two euros. They share one piece of cake costing four euros. The total bill is nine euros. Mika pays by card.",
+        "notes": "注文します and bestellen mean to order. teilen sich describes sharing one item."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "ミカさんは何を飲みますか。",
+        "options": [
+          "ジュース",
+          "コーヒー",
+          "紅茶",
+          "水"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "ミカは三ユーロのコーヒーを注文します。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika gọi đồ uống nào?",
+            "options": [
+              "Nước ép",
+              "Cà phê",
+              "Trà",
+              "Nước lọc"
+            ],
+            "explanation": "Mika gọi cà phê. “ミカは三ユーロのコーヒーを注文します。”"
+          },
+          "en": {
+            "prompt": "Which drink does Mika order?",
+            "options": [
+              "Juice",
+              "Coffee",
+              "Tea",
+              "Water"
+            ],
+            "explanation": "Mika orders coffee. “ミカは三ユーロのコーヒーを注文します。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "トムさんの紅茶はいくらですか。",
+        "options": [
+          "四ユーロ",
+          "九ユーロ",
+          "二ユーロ",
+          "三ユーロ"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "トムは二ユーロの紅茶を注文します。",
+        "translations": {
+          "vi": {
+            "prompt": "Trà của Tom có giá bao nhiêu?",
+            "options": [
+              "4 euro",
+              "9 euro",
+              "2 euro",
+              "3 euro"
+            ],
+            "explanation": "Giá trà là 2 euro. “トムは二ユーロの紅茶を注文します。”"
+          },
+          "en": {
+            "prompt": "How much does Tom’s tea cost?",
+            "options": [
+              "Four euros",
+              "Nine euros",
+              "Two euros",
+              "Three euros"
+            ],
+            "explanation": "The tea costs two euros. “トムは二ユーロの紅茶を注文します。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "二人はケーキをいくつ注文しますか。",
+        "options": [
+          "二つ",
+          "三つ",
+          "四つ",
+          "一つ"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "ケーキを一つ分けて食べます。",
+        "translations": {
+          "vi": {
+            "prompt": "Hai người gọi mấy miếng bánh?",
+            "options": [
+              "Hai miếng",
+              "Ba miếng",
+              "Bốn miếng",
+              "Một miếng"
+            ],
+            "explanation": "Họ chia nhau một miếng bánh. “ケーキを一つ分けて食べます。”"
+          },
+          "en": {
+            "prompt": "How many pieces of cake do they order?",
+            "options": [
+              "Two pieces",
+              "Three pieces",
+              "Four pieces",
+              "One piece"
+            ],
+            "explanation": "They share a single piece of cake. “ケーキを一つ分けて食べます。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "全部でいくら払いますか。",
+        "options": [
+          "九ユーロ",
+          "五ユーロ",
+          "七ユーロ",
+          "十二ユーロ"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "全部で九ユーロです。",
+        "translations": {
+          "vi": {
+            "prompt": "Tổng hóa đơn là bao nhiêu?",
+            "options": [
+              "9 euro",
+              "5 euro",
+              "7 euro",
+              "12 euro"
+            ],
+            "explanation": "Cà phê, trà và bánh có tổng giá 9 euro. “全部で九ユーロです。”"
+          },
+          "en": {
+            "prompt": "How much is the total bill?",
+            "options": [
+              "Nine euros",
+              "Five euros",
+              "Seven euros",
+              "Twelve euros"
+            ],
+            "explanation": "The coffee, tea and cake cost nine euros in total. “全部で九ユーロです。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "ミカさんはどうやって払いますか。",
+        "options": [
+          "まだ払わない",
+          "カードで",
+          "現金で",
+          "商品券で"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "ミカがカードで払います。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika thanh toán bằng cách nào?",
+            "options": [
+              "Cô chưa thanh toán",
+              "Bằng thẻ",
+              "Bằng tiền mặt",
+              "Bằng phiếu mua hàng"
+            ],
+            "explanation": "Mika thanh toán bằng thẻ. “ミカがカードで払います。”"
+          },
+          "en": {
+            "prompt": "How does Mika pay?",
+            "options": [
+              "She has not paid yet",
+              "By card",
+              "In cash",
+              "With a voucher"
+            ],
+            "explanation": "Mika pays by card. “ミカがカードで払います。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 7,
+    "languageCode": "ja",
+    "code": "travel-bus-to-school",
+    "title": "リンの通学",
+    "body": "リンは毎朝八時十分のバスに乗ります。家から大学まで二十分かかります。八時半に大学に着きます。最初の授業は九時に始まります。午後三時に授業が終わります。リンは四時のバスで帰ります。",
+    "translations": {
+      "vi": {
+        "title": "Đường đi học của Linh",
+        "body": "Mỗi sáng Linh bắt xe buýt lúc 8 giờ 10. Quãng đường từ nhà đến đại học mất 20 phút. Cô đến nơi lúc 8 giờ 30. Tiết học đầu tiên bắt đầu lúc 9 giờ. Buổi học kết thúc lúc 15 giờ. Linh về nhà bằng chuyến xe buýt lúc 16 giờ.",
+        "notes": "かかります và dauern dùng để nói thời gian cần cho một hoạt động. 着きます nghĩa là đến nơi."
+      },
+      "en": {
+        "title": "Linh’s journey to school",
+        "body": "Every morning Linh takes the bus at eight ten. The journey from home to university takes twenty minutes. She arrives at eight thirty. Her first class starts at nine. Classes end at fifteen hundred. Linh takes the bus home at sixteen hundred.",
+        "notes": "かかります and dauern describe how long an activity takes. 着きます means to arrive."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "リンさんは朝何時のバスに乗りますか。",
+        "options": [
+          "九時",
+          "七時五十分",
+          "八時十分",
+          "八時半"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "八時十分のバスに乗ります。",
+        "translations": {
+          "vi": {
+            "prompt": "Buổi sáng Linh bắt xe buýt lúc mấy giờ?",
+            "options": [
+              "9 giờ",
+              "7 giờ 50",
+              "8 giờ 10",
+              "8 giờ 30"
+            ],
+            "explanation": "Chuyến đi buổi sáng xuất phát lúc 8 giờ 10. “八時十分のバスに乗ります。”"
+          },
+          "en": {
+            "prompt": "What time does Linh take the morning bus?",
+            "options": [
+              "Nine o’clock",
+              "Seven fifty",
+              "Eight ten",
+              "Eight thirty"
+            ],
+            "explanation": "Her morning bus leaves at eight ten. “八時十分のバスに乗ります。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "大学までどのくらいかかりますか。",
+        "options": [
+          "十分",
+          "三十分",
+          "一時間",
+          "二十分"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "大学まで二十分かかります。",
+        "translations": {
+          "vi": {
+            "prompt": "Đi đến đại học mất bao lâu?",
+            "options": [
+              "10 phút",
+              "30 phút",
+              "Một giờ",
+              "20 phút"
+            ],
+            "explanation": "Thời gian di chuyển là 20 phút. “大学まで二十分かかります。”"
+          },
+          "en": {
+            "prompt": "How long does the journey to university take?",
+            "options": [
+              "Ten minutes",
+              "Thirty minutes",
+              "One hour",
+              "Twenty minutes"
+            ],
+            "explanation": "The journey takes twenty minutes. “大学まで二十分かかります。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "リンさんは何時に大学に着きますか。",
+        "options": [
+          "八時半",
+          "八時十分",
+          "九時",
+          "九時半"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "八時半に大学に着きます。",
+        "translations": {
+          "vi": {
+            "prompt": "Linh đến đại học lúc mấy giờ?",
+            "options": [
+              "8 giờ 30",
+              "8 giờ 10",
+              "9 giờ",
+              "9 giờ 30"
+            ],
+            "explanation": "Giờ đến là 8 giờ 30, trước giờ học 30 phút. “八時半に大学に着きます。”"
+          },
+          "en": {
+            "prompt": "When does Linh arrive at university?",
+            "options": [
+              "Eight thirty",
+              "Eight ten",
+              "Nine o’clock",
+              "Nine thirty"
+            ],
+            "explanation": "She arrives at eight thirty, thirty minutes before class. “八時半に大学に着きます。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "授業は午後何時に終わりますか。",
+        "options": [
+          "五時",
+          "三時",
+          "二時",
+          "四時"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "午後三時に授業が終わります。",
+        "translations": {
+          "vi": {
+            "prompt": "Buổi học kết thúc lúc mấy giờ chiều?",
+            "options": [
+              "17 giờ",
+              "15 giờ",
+              "14 giờ",
+              "16 giờ"
+            ],
+            "explanation": "Buổi học kết thúc lúc 15 giờ. “午後三時に授業が終わります。”"
+          },
+          "en": {
+            "prompt": "When do Linh’s classes end?",
+            "options": [
+              "At seventeen hundred",
+              "At fifteen hundred",
+              "At fourteen hundred",
+              "At sixteen hundred"
+            ],
+            "explanation": "Her classes end at fifteen hundred. “午後三時に授業が終わります。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "リンさんは何時のバスで帰りますか。",
+        "options": [
+          "五時",
+          "六時",
+          "四時",
+          "三時"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "四時のバスで帰ります。",
+        "translations": {
+          "vi": {
+            "prompt": "Linh về bằng chuyến xe buýt lúc mấy giờ?",
+            "options": [
+              "Chuyến 17 giờ",
+              "Chuyến 18 giờ",
+              "Chuyến 16 giờ",
+              "Chuyến 15 giờ"
+            ],
+            "explanation": "Chuyến xe về là lúc 16 giờ. “四時のバスで帰ります。”"
+          },
+          "en": {
+            "prompt": "Which bus does Linh take home?",
+            "options": [
+              "The seventeen hundred bus",
+              "The eighteen hundred bus",
+              "The sixteen hundred bus",
+              "The fifteen hundred bus"
+            ],
+            "explanation": "Her bus home is at sixteen hundred. “四時のバスで帰ります。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 8,
+    "languageCode": "ja",
+    "code": "travel-train-day-trip",
+    "title": "土曜日の電車旅行",
+    "body": "土曜日、ミカとアンナは電車で旅行します。電車は九時十五分に出発します。十一時に町に着きます。往復切符は一人二十ユーロです。二人は二時に博物館を見学します。博物館は五時に閉まります。",
+    "translations": {
+      "vi": {
+        "title": "Chuyến đi tàu ngày thứ Bảy",
+        "body": "Thứ Bảy Mika và Anna đi chơi bằng tàu. Tàu khởi hành lúc 9 giờ 15. Họ đến thị trấn lúc 11 giờ. Vé khứ hồi giá 20 euro một người. Lúc 14 giờ họ tham quan bảo tàng. Bảo tàng đóng cửa lúc 17 giờ.",
+        "notes": "往復切符 và Hin- und Rückfahrkarte đều là vé khứ hồi. 出発します nghĩa là khởi hành."
+      },
+      "en": {
+        "title": "A Saturday train trip",
+        "body": "On Saturday Mika and Anna take a train trip. The train leaves at nine fifteen. They arrive in town at eleven. A return ticket costs twenty euros per person. At fourteen hundred they visit the museum. The museum closes at seventeen hundred.",
+        "notes": "往復切符 and Hin- und Rückfahrkarte both mean a return ticket. 出発します means to depart."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "ミカさんとアンナさんは何で旅行しますか。",
+        "options": [
+          "バス",
+          "車",
+          "飛行機",
+          "電車"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "電車で旅行します。",
+        "translations": {
+          "vi": {
+            "prompt": "Mika và Anna đi bằng phương tiện nào?",
+            "options": [
+              "Xe buýt",
+              "Ô tô",
+              "Máy bay",
+              "Tàu"
+            ],
+            "explanation": "Phương tiện là tàu. “電車で旅行します。”"
+          },
+          "en": {
+            "prompt": "How do Mika and Anna travel?",
+            "options": [
+              "By bus",
+              "By car",
+              "By plane",
+              "By train"
+            ],
+            "explanation": "They travel by train. “電車で旅行します。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "電車は何時に出発しますか。",
+        "options": [
+          "九時十五分",
+          "九時半",
+          "十時",
+          "十一時"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "電車は九時十五分に出発します。",
+        "translations": {
+          "vi": {
+            "prompt": "Tàu khởi hành lúc mấy giờ?",
+            "options": [
+              "9 giờ 15",
+              "9 giờ 30",
+              "10 giờ",
+              "11 giờ"
+            ],
+            "explanation": "Giờ khởi hành là 9 giờ 15. “電車は九時十五分に出発します。”"
+          },
+          "en": {
+            "prompt": "When does the train depart?",
+            "options": [
+              "Nine fifteen",
+              "Nine thirty",
+              "Ten o’clock",
+              "Eleven o’clock"
+            ],
+            "explanation": "Departure is at nine fifteen. “電車は九時十五分に出発します。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "一人分の往復切符はいくらですか。",
+        "options": [
+          "四十ユーロ",
+          "二十ユーロ",
+          "十ユーロ",
+          "三十ユーロ"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "往復切符は一人二十ユーロです。",
+        "translations": {
+          "vi": {
+            "prompt": "Vé khứ hồi cho một người giá bao nhiêu?",
+            "options": [
+              "40 euro",
+              "20 euro",
+              "10 euro",
+              "30 euro"
+            ],
+            "explanation": "Giá vé được tính theo từng người là 20 euro. “往復切符は一人二十ユーロです。”"
+          },
+          "en": {
+            "prompt": "How much is a return ticket for one person?",
+            "options": [
+              "Forty euros",
+              "Twenty euros",
+              "Ten euros",
+              "Thirty euros"
+            ],
+            "explanation": "The quoted return fare is twenty euros per person. “往復切符は一人二十ユーロです。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "二人は何時に博物館を見学しますか。",
+        "options": [
+          "午後三時",
+          "午後五時",
+          "午後二時",
+          "午前十一時"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "二人は二時に博物館を見学します。",
+        "translations": {
+          "vi": {
+            "prompt": "Hai người tham quan bảo tàng lúc mấy giờ?",
+            "options": [
+              "15 giờ",
+              "17 giờ",
+              "14 giờ",
+              "11 giờ"
+            ],
+            "explanation": "Họ tham quan bảo tàng lúc 14 giờ. “二人は二時に博物館を見学します。”"
+          },
+          "en": {
+            "prompt": "When do they visit the museum?",
+            "options": [
+              "At fifteen hundred",
+              "At seventeen hundred",
+              "At fourteen hundred",
+              "At eleven"
+            ],
+            "explanation": "Their museum visit starts at fourteen hundred. “二人は二時に博物館を見学します。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "博物館は何時に閉まりますか。",
+        "options": [
+          "午後二時",
+          "午後四時",
+          "午後六時",
+          "午後五時"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "博物館は五時に閉まります。",
+        "translations": {
+          "vi": {
+            "prompt": "Bảo tàng đóng cửa lúc mấy giờ?",
+            "options": [
+              "14 giờ",
+              "16 giờ",
+              "18 giờ",
+              "17 giờ"
+            ],
+            "explanation": "Giờ đóng cửa là 17 giờ. “博物館は五時に閉まります。”"
+          },
+          "en": {
+            "prompt": "When does the museum close?",
+            "options": [
+              "At fourteen hundred",
+              "At sixteen hundred",
+              "At eighteen hundred",
+              "At seventeen hundred"
+            ],
+            "explanation": "The museum closes at seventeen hundred. “博物館は五時に閉まります。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 9,
+    "languageCode": "ja",
+    "code": "work-flower-shop",
+    "title": "アヤの花屋の仕事",
+    "body": "アヤは花屋で働いています。月曜日から金曜日まで仕事をします。朝九時に仕事を始め、午後五時に終わります。十二時から一時間、昼休みがあります。アヤは毎日花に水をやります。お客さんからの電話にも出ます。",
+    "translations": {
+      "vi": {
+        "title": "Công việc ở tiệm hoa của Aya",
+        "body": "Aya làm việc ở một tiệm hoa. Cô làm từ thứ Hai đến thứ Sáu. Công việc bắt đầu lúc 9 giờ và kết thúc lúc 17 giờ. Cô nghỉ trưa một giờ từ 12 giờ. Mỗi ngày Aya tưới hoa. Cô cũng trả lời điện thoại của khách.",
+        "notes": "から…まで và von…bis diễn tả khoảng thời gian. 昼休み và Mittagspause là giờ nghỉ trưa."
+      },
+      "en": {
+        "title": "Aya’s work at a flower shop",
+        "body": "Aya works in a flower shop from Monday to Friday. Her work starts at nine and ends at seventeen hundred. She has a one-hour lunch break starting at twelve. Aya waters the flowers every day. She also answers customers’ phone calls.",
+        "notes": "から…まで and von…bis describe a time range. 昼休み and Mittagspause mean a lunch break."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "アヤさんはどこで働いていますか。",
+        "options": [
+          "花屋",
+          "銀行",
+          "病院",
+          "学校"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "アヤは花屋で働いています。",
+        "translations": {
+          "vi": {
+            "prompt": "Aya làm việc ở đâu?",
+            "options": [
+              "Tiệm hoa",
+              "Ngân hàng",
+              "Bệnh viện",
+              "Trường học"
+            ],
+            "explanation": "Nơi làm việc của Aya là tiệm hoa. “アヤは花屋で働いています。”"
+          },
+          "en": {
+            "prompt": "Where does Aya work?",
+            "options": [
+              "At a flower shop",
+              "At a bank",
+              "At a hospital",
+              "At a school"
+            ],
+            "explanation": "Aya works in a flower shop. “アヤは花屋で働いています。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "アヤさんは何曜日から何曜日まで働きますか。",
+        "options": [
+          "毎日",
+          "月曜日から金曜日まで",
+          "火曜日から土曜日まで",
+          "土曜日と日曜日"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "月曜日から金曜日まで仕事をします。",
+        "translations": {
+          "vi": {
+            "prompt": "Aya làm việc vào những ngày nào?",
+            "options": [
+              "Hàng ngày",
+              "Từ thứ Hai đến thứ Sáu",
+              "Từ thứ Ba đến thứ Bảy",
+              "Thứ Bảy và Chủ nhật"
+            ],
+            "explanation": "Lịch làm việc trải từ thứ Hai đến thứ Sáu. “月曜日から金曜日まで仕事をします。”"
+          },
+          "en": {
+            "prompt": "On which days does Aya work?",
+            "options": [
+              "Every day",
+              "Monday to Friday",
+              "Tuesday to Saturday",
+              "Saturday and Sunday"
+            ],
+            "explanation": "Her work week runs from Monday to Friday. “月曜日から金曜日まで仕事をします。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "アヤさんは何時に仕事を始めますか。",
+        "options": [
+          "朝十時",
+          "正午",
+          "朝九時",
+          "朝八時"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "朝九時に仕事を始め",
+        "translations": {
+          "vi": {
+            "prompt": "Aya bắt đầu làm lúc mấy giờ?",
+            "options": [
+              "10 giờ sáng",
+              "12 giờ trưa",
+              "9 giờ sáng",
+              "8 giờ sáng"
+            ],
+            "explanation": "Aya bắt đầu làm lúc 9 giờ. “朝九時に仕事を始め”"
+          },
+          "en": {
+            "prompt": "When does Aya start work?",
+            "options": [
+              "At ten",
+              "At noon",
+              "At nine",
+              "At eight"
+            ],
+            "explanation": "Aya starts work at nine. “朝九時に仕事を始め”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "昼休みは何時間ですか。",
+        "options": [
+          "三十分",
+          "二時間",
+          "十五分",
+          "一時間"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "十二時から一時間、昼休みがあります。",
+        "translations": {
+          "vi": {
+            "prompt": "Giờ nghỉ trưa kéo dài bao lâu?",
+            "options": [
+              "30 phút",
+              "Hai giờ",
+              "15 phút",
+              "Một giờ"
+            ],
+            "explanation": "Giờ nghỉ trưa kéo dài một giờ và bắt đầu lúc 12 giờ. “十二時から一時間、昼休みがあります。”"
+          },
+          "en": {
+            "prompt": "How long is the lunch break?",
+            "options": [
+              "Thirty minutes",
+              "Two hours",
+              "Fifteen minutes",
+              "One hour"
+            ],
+            "explanation": "Her lunch break lasts one hour and starts at twelve. “十二時から一時間、昼休みがあります。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "アヤさんは毎日何に水をやりますか。",
+        "options": [
+          "花",
+          "野菜",
+          "木",
+          "芝生"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "アヤは毎日花に水をやります。",
+        "translations": {
+          "vi": {
+            "prompt": "Aya tưới gì mỗi ngày?",
+            "options": [
+              "Hoa",
+              "Rau",
+              "Cây thân gỗ",
+              "Bãi cỏ"
+            ],
+            "explanation": "Công việc hàng ngày được nêu là tưới hoa. “アヤは毎日花に水をやります。”"
+          },
+          "en": {
+            "prompt": "What does Aya water every day?",
+            "options": [
+              "The flowers",
+              "The vegetables",
+              "The trees",
+              "The lawn"
+            ],
+            "explanation": "Watering the flowers is one of her daily tasks. “アヤは毎日花に水をやります。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 10,
+    "languageCode": "ja",
+    "code": "work-cafe-shift",
+    "title": "ケンのアルバイト",
+    "body": "ケンは午前中、学校で勉強しています。火曜日と木曜日はカフェでアルバイトをします。仕事は午後四時から八時までです。最初にテーブルを掃除します。その後、お客さんの注文を聞きます。分からないことは店長のサラに聞きます。",
+    "translations": {
+      "vi": {
+        "title": "Công việc làm thêm của Ken",
+        "body": "Buổi sáng Ken học ở trường. Thứ Ba và thứ Năm anh làm thêm tại quán cà phê. Ca làm kéo dài từ 16 đến 20 giờ. Đầu tiên anh lau bàn. Sau đó anh nhận yêu cầu gọi món của khách. Khi có điều chưa rõ, anh hỏi quản lý Sara.",
+        "notes": "最初に và zuerst đánh dấu việc làm trước tiên. アルバイト và Nebenjob là việc làm thêm."
+      },
+      "en": {
+        "title": "Ken’s part-time job",
+        "body": "Ken studies at school in the morning. On Tuesdays and Thursdays he has a part-time job at a café. His shift runs from sixteen hundred to twenty hundred. First he cleans the tables. Then he takes customers’ orders. When he has a question, his manager Sara helps him.",
+        "notes": "最初に and zuerst introduce the first task. アルバイト and Nebenjob refer to a part-time or secondary job."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "ケンさんは午前中に何をしていますか。",
+        "options": [
+          "家で寝る",
+          "学校で勉強する",
+          "カフェで働く",
+          "買い物をする"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "ケンは午前中、学校で勉強しています。",
+        "translations": {
+          "vi": {
+            "prompt": "Ken làm gì vào buổi sáng?",
+            "options": [
+              "Ngủ ở nhà",
+              "Học ở trường",
+              "Làm tại quán cà phê",
+              "Đi mua sắm"
+            ],
+            "explanation": "Buổi sáng Ken dành thời gian học ở trường. “ケンは午前中、学校で勉強しています。”"
+          },
+          "en": {
+            "prompt": "What does Ken do in the morning?",
+            "options": [
+              "He sleeps at home",
+              "He studies at school",
+              "He works at the café",
+              "He goes shopping"
+            ],
+            "explanation": "Ken attends school in the morning. “ケンは午前中、学校で勉強しています。”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "ケンさんは何曜日にカフェで働きますか。",
+        "options": [
+          "金曜日と土曜日",
+          "土曜日と日曜日",
+          "火曜日と木曜日",
+          "月曜日と水曜日"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "火曜日と木曜日はカフェでアルバイトをします。",
+        "translations": {
+          "vi": {
+            "prompt": "Ken làm tại quán vào những ngày nào?",
+            "options": [
+              "Thứ Sáu và thứ Bảy",
+              "Thứ Bảy và Chủ nhật",
+              "Thứ Ba và thứ Năm",
+              "Thứ Hai và thứ Tư"
+            ],
+            "explanation": "Hai ngày làm việc là thứ Ba và thứ Năm. “火曜日と木曜日はカフェでアルバイトをします。”"
+          },
+          "en": {
+            "prompt": "On which days does Ken work at the café?",
+            "options": [
+              "Fridays and Saturdays",
+              "Saturdays and Sundays",
+              "Tuesdays and Thursdays",
+              "Mondays and Wednesdays"
+            ],
+            "explanation": "His work days are Tuesday and Thursday. “火曜日と木曜日はカフェでアルバイトをします。”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "ケンさんの仕事は何時に終わりますか。",
+        "options": [
+          "午後四時",
+          "午後六時",
+          "夜十時",
+          "夜八時"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "仕事は午後四時から八時までです。",
+        "translations": {
+          "vi": {
+            "prompt": "Ca làm của Ken kết thúc lúc mấy giờ?",
+            "options": [
+              "16 giờ",
+              "18 giờ",
+              "22 giờ",
+              "20 giờ"
+            ],
+            "explanation": "Ca bắt đầu lúc 16 giờ và kết thúc lúc 20 giờ. “仕事は午後四時から八時までです。”"
+          },
+          "en": {
+            "prompt": "When does Ken’s shift end?",
+            "options": [
+              "At sixteen hundred",
+              "At eighteen hundred",
+              "At twenty-two hundred",
+              "At twenty hundred"
+            ],
+            "explanation": "His shift begins at sixteen hundred and ends at twenty hundred. “仕事は午後四時から八時までです。”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "ケンさんは仕事で最初に何をしますか。",
+        "options": [
+          "テーブルを掃除する",
+          "注文を聞く",
+          "料理を作る",
+          "店を閉める"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "最初にテーブルを掃除します。",
+        "translations": {
+          "vi": {
+            "prompt": "Ken làm việc gì đầu tiên trong ca?",
+            "options": [
+              "Lau bàn",
+              "Nhận gọi món",
+              "Nấu ăn",
+              "Đóng cửa quán"
+            ],
+            "explanation": "Việc đầu tiên được nêu là lau bàn, rồi mới nhận gọi món. “最初にテーブルを掃除します。”"
+          },
+          "en": {
+            "prompt": "What does Ken do first at work?",
+            "options": [
+              "He cleans the tables",
+              "He takes orders",
+              "He cooks",
+              "He closes the café"
+            ],
+            "explanation": "He first cleans the tables and then takes orders. “最初にテーブルを掃除します。”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "ケンさんは分からないことを誰に聞きますか。",
+        "options": [
+          "お客さん",
+          "店長のサラ",
+          "友達のトム",
+          "先生"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "分からないことは店長のサラに聞きます。",
+        "translations": {
+          "vi": {
+            "prompt": "Ken hỏi ai khi có điều chưa rõ?",
+            "options": [
+              "Khách hàng",
+              "Quản lý Sara",
+              "Bạn Tom",
+              "Cô giáo"
+            ],
+            "explanation": "Quản lý Sara là người giúp Ken. “分からないことは店長のサラに聞きます。”"
+          },
+          "en": {
+            "prompt": "Who helps Ken when he has questions?",
+            "options": [
+              "The customers",
+              "His manager Sara",
+              "His friend Tom",
+              "His teacher"
+            ],
+            "explanation": "His manager Sara helps him with questions. “分からないことは店長のサラに聞きます。”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 1,
+    "languageCode": "de",
+    "code": "introductions-student",
+    "title": "Mika stellt sich vor",
+    "body": "Ich heiße Mika und bin 23 Jahre alt. Ich komme aus Vietnam. Jetzt wohne ich in Berlin. Ich studiere an einer Universität. Ich wohne mit meiner älteren Schwester zusammen. Am Wochenende koche ich gern.",
+    "translations": {
+      "vi": {
+        "title": "Mika giới thiệu bản thân",
+        "body": "Tôi tên là Mika và 23 tuổi. Tôi đến từ Việt Nam. Hiện tôi sống ở Berlin. Tôi học tại một trường đại học. Tôi sống cùng chị gái. Cuối tuần tôi thích nấu ăn.",
+        "notes": "姉 là chị gái của người nói. Trong tiếng Đức, studieren dùng cho việc học ở đại học."
+      },
+      "en": {
+        "title": "Mika introduces herself",
+        "body": "My name is Mika and I am 23 years old. I come from Vietnam. I now live in Berlin. I study at a university. I live with my older sister. I enjoy cooking on weekends.",
+        "notes": "姉 means the speaker’s older sister. German studieren refers to studying at university."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Wie alt ist Mika?",
+        "options": [
+          "23 Jahre",
+          "20 Jahre",
+          "25 Jahre",
+          "30 Jahre"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "bin 23 Jahre alt.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika bao nhiêu tuổi?",
+            "options": [
+              "23 tuổi",
+              "20 tuổi",
+              "25 tuổi",
+              "30 tuổi"
+            ],
+            "explanation": "Mika nói mình 23 tuổi. “bin 23 Jahre alt.”"
+          },
+          "en": {
+            "prompt": "How old is Mika?",
+            "options": [
+              "23 years old",
+              "20 years old",
+              "25 years old",
+              "30 years old"
+            ],
+            "explanation": "Mika states that she is 23 years old. “bin 23 Jahre alt.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Aus welchem Land kommt Mika?",
+        "options": [
+          "Frankreich",
+          "Vietnam",
+          "Japan",
+          "Deutschland"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Ich komme aus Vietnam.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika đến từ nước nào?",
+            "options": [
+              "Pháp",
+              "Việt Nam",
+              "Nhật Bản",
+              "Đức"
+            ],
+            "explanation": "Quê hương của Mika là Việt Nam. “Ich komme aus Vietnam.”"
+          },
+          "en": {
+            "prompt": "Which country does Mika come from?",
+            "options": [
+              "France",
+              "Vietnam",
+              "Japan",
+              "Germany"
+            ],
+            "explanation": "Mika comes from Vietnam. “Ich komme aus Vietnam.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wo wohnt Mika jetzt?",
+        "options": [
+          "Hanoi",
+          "Paris",
+          "Berlin",
+          "Tokio"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "Jetzt wohne ich in Berlin.",
+        "translations": {
+          "vi": {
+            "prompt": "Hiện Mika sống ở đâu?",
+            "options": [
+              "Hà Nội",
+              "Paris",
+              "Berlin",
+              "Tokyo"
+            ],
+            "explanation": "Nơi ở hiện tại của Mika là Berlin. “Jetzt wohne ich in Berlin.”"
+          },
+          "en": {
+            "prompt": "Where does Mika live now?",
+            "options": [
+              "Hanoi",
+              "Paris",
+              "Berlin",
+              "Tokyo"
+            ],
+            "explanation": "Mika currently lives in Berlin. “Jetzt wohne ich in Berlin.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Mit wem wohnt Mika zusammen?",
+        "options": [
+          "Mit ihrem jüngeren Bruder",
+          "Mit ihrem Vater",
+          "Mit einer Freundin",
+          "Mit ihrer älteren Schwester"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Ich wohne mit meiner älteren Schwester zusammen.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika sống cùng ai?",
+            "options": [
+              "Em trai",
+              "Bố",
+              "Một người bạn",
+              "Chị gái"
+            ],
+            "explanation": "Mika sống cùng chị gái. “Ich wohne mit meiner älteren Schwester zusammen.”"
+          },
+          "en": {
+            "prompt": "Who does Mika live with?",
+            "options": [
+              "Her younger brother",
+              "Her father",
+              "A friend",
+              "Her older sister"
+            ],
+            "explanation": "Mika shares her home with her older sister. “Ich wohne mit meiner älteren Schwester zusammen.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Was macht Mika am Wochenende gern?",
+        "options": [
+          "Kochen",
+          "Schwimmen",
+          "Filme sehen",
+          "Laufen"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Am Wochenende koche ich gern.",
+        "translations": {
+          "vi": {
+            "prompt": "Cuối tuần Mika thích làm gì?",
+            "options": [
+              "Nấu ăn",
+              "Bơi",
+              "Xem phim",
+              "Chạy bộ"
+            ],
+            "explanation": "Hoạt động được nhắc đến là nấu ăn. “Am Wochenende koche ich gern.”"
+          },
+          "en": {
+            "prompt": "What does Mika enjoy doing on weekends?",
+            "options": [
+              "Cooking",
+              "Swimming",
+              "Watching films",
+              "Running"
+            ],
+            "explanation": "Cooking is the activity mentioned in the passage. “Am Wochenende koche ich gern.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 2,
+    "languageCode": "de",
+    "code": "introductions-family",
+    "title": "Toms Familie",
+    "body": "Toms Familie hat vier Personen. Sein Vater ist Koch und seine Mutter ist Lehrerin. Sein jüngerer Bruder ist zwölf Jahre alt. Tom und sein Bruder besuchen dieselbe Schule. Die Familie hat eine weiße Katze. Samstags gehen alle zusammen in den Park.",
+    "translations": {
+      "vi": {
+        "title": "Gia đình của Tom",
+        "body": "Gia đình Tom có bốn người. Bố là đầu bếp và mẹ là giáo viên. Em trai của Tom 12 tuổi. Tom và em học cùng trường. Gia đình nuôi một con mèo trắng. Vào thứ Bảy, cả nhà cùng đi công viên.",
+        "notes": "四人 là bốn người. 同じ và dieselbe đều mang nghĩa cùng một."
+      },
+      "en": {
+        "title": "Tom’s family",
+        "body": "Tom’s family has four people. His father is a cook and his mother is a teacher. His younger brother is twelve. Tom and his brother attend the same school. The family has a white cat. On Saturdays they go to the park together.",
+        "notes": "四人 means four people. 同じ and dieselbe both express the idea of the same one."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Wie viele Personen hat Toms Familie?",
+        "options": [
+          "Sechs",
+          "Vier",
+          "Drei",
+          "Fünf"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Toms Familie hat vier Personen.",
+        "translations": {
+          "vi": {
+            "prompt": "Gia đình Tom có mấy người?",
+            "options": [
+              "Sáu người",
+              "Bốn người",
+              "Ba người",
+              "Năm người"
+            ],
+            "explanation": "Gia đình có bốn người. “Toms Familie hat vier Personen.”"
+          },
+          "en": {
+            "prompt": "How many people are in Tom’s family?",
+            "options": [
+              "Six",
+              "Four",
+              "Three",
+              "Five"
+            ],
+            "explanation": "There are four people in the family. “Toms Familie hat vier Personen.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Was ist Toms Mutter von Beruf?",
+        "options": [
+          "Ärztin",
+          "Verkäuferin",
+          "Lehrerin",
+          "Köchin"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "seine Mutter ist Lehrerin.",
+        "translations": {
+          "vi": {
+            "prompt": "Mẹ của Tom làm nghề gì?",
+            "options": [
+              "Bác sĩ",
+              "Nhân viên bán hàng",
+              "Giáo viên",
+              "Đầu bếp"
+            ],
+            "explanation": "Mẹ của Tom là giáo viên, còn bố là đầu bếp. “seine Mutter ist Lehrerin.”"
+          },
+          "en": {
+            "prompt": "What is Tom’s mother’s job?",
+            "options": [
+              "Doctor",
+              "Shop assistant",
+              "Teacher",
+              "Cook"
+            ],
+            "explanation": "Tom’s mother is a teacher and his father is a cook. “seine Mutter ist Lehrerin.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wie alt ist Toms jüngerer Bruder?",
+        "options": [
+          "Zehn Jahre",
+          "Vierzehn Jahre",
+          "Sechzehn Jahre",
+          "Zwölf Jahre"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Sein jüngerer Bruder ist zwölf Jahre alt.",
+        "translations": {
+          "vi": {
+            "prompt": "Em trai Tom bao nhiêu tuổi?",
+            "options": [
+              "10 tuổi",
+              "14 tuổi",
+              "16 tuổi",
+              "12 tuổi"
+            ],
+            "explanation": "Tuổi của em trai là 12. “Sein jüngerer Bruder ist zwölf Jahre alt.”"
+          },
+          "en": {
+            "prompt": "How old is Tom’s younger brother?",
+            "options": [
+              "Ten",
+              "Fourteen",
+              "Sixteen",
+              "Twelve"
+            ],
+            "explanation": "The younger brother is twelve. “Sein jüngerer Bruder ist zwölf Jahre alt.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Welches Haustier hat die Familie?",
+        "options": [
+          "Eine weiße Katze",
+          "Einen schwarzen Hund",
+          "Einen weißen Vogel",
+          "Ein braunes Pferd"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Die Familie hat eine weiße Katze.",
+        "translations": {
+          "vi": {
+            "prompt": "Gia đình nuôi con vật nào?",
+            "options": [
+              "Một con mèo trắng",
+              "Một con chó đen",
+              "Một con chim trắng",
+              "Một con ngựa nâu"
+            ],
+            "explanation": "Bài đọc mô tả một con mèo trắng. “Die Familie hat eine weiße Katze.”"
+          },
+          "en": {
+            "prompt": "Which pet does the family have?",
+            "options": [
+              "A white cat",
+              "A black dog",
+              "A white bird",
+              "A brown horse"
+            ],
+            "explanation": "The passage describes a white cat. “Die Familie hat eine weiße Katze.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wohin geht die Familie samstags?",
+        "options": [
+          "Zum Bahnhof",
+          "In den Park",
+          "Ins Kino",
+          "In die Bibliothek"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Samstags gehen alle zusammen in den Park.",
+        "translations": {
+          "vi": {
+            "prompt": "Thứ Bảy gia đình đi đâu?",
+            "options": [
+              "Nhà ga",
+              "Công viên",
+              "Rạp phim",
+              "Thư viện"
+            ],
+            "explanation": "Hoạt động thứ Bảy là cùng đi công viên. “Samstags gehen alle zusammen in den Park.”"
+          },
+          "en": {
+            "prompt": "Where does the family go on Saturdays?",
+            "options": [
+              "To the station",
+              "To the park",
+              "To the cinema",
+              "To the library"
+            ],
+            "explanation": "They visit the park together on Saturdays. “Samstags gehen alle zusammen in den Park.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 3,
+    "languageCode": "de",
+    "code": "routine-weekday",
+    "title": "Mikas Alltag",
+    "body": "Mika steht jeden Morgen um sechs Uhr auf. Um sieben Uhr isst sie Brot und Eier. Um acht Uhr fährt sie mit dem Fahrrad zur Universität. Der Unterricht beginnt um neun Uhr. Um neunzehn Uhr isst sie zu Hause zu Abend. Um zweiundzwanzig Uhr geht sie schlafen.",
+    "translations": {
+      "vi": {
+        "title": "Ngày thường của Mika",
+        "body": "Mỗi sáng Mika thức dậy lúc 6 giờ. Lúc 7 giờ cô ăn bánh mì và trứng. Lúc 8 giờ cô đạp xe tới đại học. Giờ học bắt đầu lúc 9 giờ. Cô ăn tối ở nhà lúc 19 giờ. Cô đi ngủ lúc 22 giờ.",
+        "notes": "夜七時 tương ứng 19 giờ. aufstehen là động từ tách trong tiếng Đức."
+      },
+      "en": {
+        "title": "Mika’s weekday",
+        "body": "Mika gets up at six every morning. At seven she eats bread and eggs. At eight she cycles to university. Classes begin at nine. She eats dinner at home at nineteen hundred. She goes to bed at twenty-two hundred.",
+        "notes": "夜七時 means 7 p.m. German aufstehen is a separable verb."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Wann steht Mika auf?",
+        "options": [
+          "Um acht Uhr",
+          "Um neun Uhr",
+          "Um sechs Uhr",
+          "Um sieben Uhr"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "um sechs Uhr auf.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika thức dậy lúc mấy giờ?",
+            "options": [
+              "8 giờ",
+              "9 giờ",
+              "6 giờ",
+              "7 giờ"
+            ],
+            "explanation": "Giờ thức dậy là 6 giờ, trước bữa sáng lúc 7 giờ. “um sechs Uhr auf.”"
+          },
+          "en": {
+            "prompt": "When does Mika get up?",
+            "options": [
+              "At eight",
+              "At nine",
+              "At six",
+              "At seven"
+            ],
+            "explanation": "She gets up at six, before breakfast at seven. “um sechs Uhr auf.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Was isst Mika zum Frühstück?",
+        "options": [
+          "Reis und Fisch",
+          "Nur Obst",
+          "Suppe",
+          "Brot und Eier"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Um sieben Uhr isst sie Brot und Eier.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika ăn gì vào bữa sáng?",
+            "options": [
+              "Cơm và cá",
+              "Chỉ trái cây",
+              "Súp",
+              "Bánh mì và trứng"
+            ],
+            "explanation": "Bữa sáng gồm bánh mì và trứng. “Um sieben Uhr isst sie Brot und Eier.”"
+          },
+          "en": {
+            "prompt": "What does Mika eat for breakfast?",
+            "options": [
+              "Rice and fish",
+              "Only fruit",
+              "Soup",
+              "Bread and eggs"
+            ],
+            "explanation": "Breakfast consists of bread and eggs. “Um sieben Uhr isst sie Brot und Eier.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wie fährt Mika zur Universität?",
+        "options": [
+          "Mit dem Fahrrad",
+          "Mit dem Bus",
+          "Mit dem Zug",
+          "Mit dem Auto"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "mit dem Fahrrad zur Universität.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika đến đại học bằng gì?",
+            "options": [
+              "Xe đạp",
+              "Xe buýt",
+              "Tàu",
+              "Ô tô"
+            ],
+            "explanation": "Cô đi học bằng xe đạp. “mit dem Fahrrad zur Universität.”"
+          },
+          "en": {
+            "prompt": "How does Mika travel to university?",
+            "options": [
+              "By bicycle",
+              "By bus",
+              "By train",
+              "By car"
+            ],
+            "explanation": "She cycles to university. “mit dem Fahrrad zur Universität.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wann beginnt der Unterricht?",
+        "options": [
+          "Um acht Uhr",
+          "Um neun Uhr",
+          "Um sechs Uhr",
+          "Um sieben Uhr"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Der Unterricht beginnt um neun Uhr.",
+        "translations": {
+          "vi": {
+            "prompt": "Giờ học bắt đầu lúc mấy giờ?",
+            "options": [
+              "8 giờ",
+              "9 giờ",
+              "6 giờ",
+              "7 giờ"
+            ],
+            "explanation": "Giờ học bắt đầu lúc 9 giờ, sau khi cô rời nhà lúc 8 giờ. “Der Unterricht beginnt um neun Uhr.”"
+          },
+          "en": {
+            "prompt": "When do classes begin?",
+            "options": [
+              "At eight",
+              "At nine",
+              "At six",
+              "At seven"
+            ],
+            "explanation": "Classes begin at nine, after she leaves at eight. “Der Unterricht beginnt um neun Uhr.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wo isst Mika zu Abend?",
+        "options": [
+          "Im Restaurant",
+          "Im Park",
+          "Zu Hause",
+          "An der Universität"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "isst sie zu Hause zu Abend.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika ăn tối ở đâu?",
+            "options": [
+              "Trong nhà hàng",
+              "Trong công viên",
+              "Ở nhà",
+              "Tại đại học"
+            ],
+            "explanation": "Bữa tối diễn ra ở nhà. “isst sie zu Hause zu Abend.”"
+          },
+          "en": {
+            "prompt": "Where does Mika eat dinner?",
+            "options": [
+              "At a restaurant",
+              "In the park",
+              "At home",
+              "At university"
+            ],
+            "explanation": "She eats dinner at home. “isst sie zu Hause zu Abend.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 4,
+    "languageCode": "de",
+    "code": "routine-sunday",
+    "title": "Ein Sonntag mit einer Freundin",
+    "body": "Am Sonntag geht Mika um zehn Uhr in die Bibliothek. Sie leiht einen Roman aus. Um zwölf Uhr trifft sie ihre Freundin Anna. Die beiden essen ihr mitgebrachtes Mittagessen im Park. Am Nachmittag gehen sie zusammen spazieren. Um siebzehn Uhr fährt Mika mit dem Bus nach Hause.",
+    "translations": {
+      "vi": {
+        "title": "Kế hoạch ngày Chủ nhật",
+        "body": "Chủ nhật, Mika đến thư viện lúc 10 giờ. Cô mượn một cuốn tiểu thuyết. Lúc 12 giờ cô gặp bạn Anna. Hai người ăn phần cơm mang theo trong công viên. Buổi chiều họ cùng đi dạo. Lúc 17 giờ Mika về nhà bằng xe buýt.",
+        "notes": "借ります và ausleihen trong đoạn này là mượn sách. お弁当 là phần ăn chuẩn bị sẵn."
+      },
+      "en": {
+        "title": "Plans for Sunday",
+        "body": "On Sunday Mika goes to the library at ten. She borrows a novel. At twelve she meets her friend Anna. They eat their packed lunches in the park. In the afternoon they go for a walk together. At seventeen hundred Mika takes the bus home.",
+        "notes": "借ります and ausleihen refer to borrowing a book here. お弁当 is a prepared packed meal."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "An welchem Tag geht Mika in die Bibliothek?",
+        "options": [
+          "Am Montag",
+          "Am Freitag",
+          "Am Samstag",
+          "Am Sonntag"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Am Sonntag geht Mika um zehn Uhr in die Bibliothek.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika đến thư viện vào thứ mấy?",
+            "options": [
+              "Thứ Hai",
+              "Thứ Sáu",
+              "Thứ Bảy",
+              "Chủ nhật"
+            ],
+            "explanation": "Ngày được nhắc đến là Chủ nhật. “Am Sonntag geht Mika um zehn Uhr in die Bibliothek.”"
+          },
+          "en": {
+            "prompt": "On which day does Mika visit the library?",
+            "options": [
+              "Monday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "explanation": "The passage takes place on Sunday. “Am Sonntag geht Mika um zehn Uhr in die Bibliothek.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Was leiht Mika aus?",
+        "options": [
+          "Einen Roman",
+          "Ein Wörterbuch",
+          "Eine Zeitschrift",
+          "Eine Karte"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Sie leiht einen Roman aus.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika mượn thứ gì?",
+            "options": [
+              "Một cuốn tiểu thuyết",
+              "Một cuốn từ điển",
+              "Một tạp chí",
+              "Một bản đồ"
+            ],
+            "explanation": "Cô mượn một cuốn tiểu thuyết. “Sie leiht einen Roman aus.”"
+          },
+          "en": {
+            "prompt": "What does Mika borrow?",
+            "options": [
+              "A novel",
+              "A dictionary",
+              "A magazine",
+              "A map"
+            ],
+            "explanation": "She borrows one novel. “Sie leiht einen Roman aus.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wen trifft Mika um zwölf Uhr?",
+        "options": [
+          "Tom",
+          "Anna",
+          "Ihre Schwester",
+          "Ihre Lehrerin"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Um zwölf Uhr trifft sie ihre Freundin Anna.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika gặp ai lúc 12 giờ?",
+            "options": [
+              "Tom",
+              "Anna",
+              "Chị gái",
+              "Cô giáo"
+            ],
+            "explanation": "Người bạn được nhắc tên là Anna. “Um zwölf Uhr trifft sie ihre Freundin Anna.”"
+          },
+          "en": {
+            "prompt": "Who does Mika meet at twelve?",
+            "options": [
+              "Tom",
+              "Anna",
+              "Her sister",
+              "Her teacher"
+            ],
+            "explanation": "The friend she meets is Anna. “Um zwölf Uhr trifft sie ihre Freundin Anna.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wo essen die beiden zu Mittag?",
+        "options": [
+          "Am Bahnhof",
+          "Im Restaurant",
+          "Im Park",
+          "In der Bibliothek"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "Die beiden essen ihr mitgebrachtes Mittagessen im Park.",
+        "translations": {
+          "vi": {
+            "prompt": "Hai người ăn trưa ở đâu?",
+            "options": [
+              "Ở nhà ga",
+              "Trong nhà hàng",
+              "Trong công viên",
+              "Trong thư viện"
+            ],
+            "explanation": "Họ ăn phần ăn mang theo trong công viên. “Die beiden essen ihr mitgebrachtes Mittagessen im Park.”"
+          },
+          "en": {
+            "prompt": "Where do the two friends eat lunch?",
+            "options": [
+              "At the station",
+              "In a restaurant",
+              "In the park",
+              "Inside the library"
+            ],
+            "explanation": "They eat their packed lunches in the park. “Die beiden essen ihr mitgebrachtes Mittagessen im Park.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wie fährt Mika nach Hause?",
+        "options": [
+          "Mit dem Fahrrad",
+          "Mit dem Zug",
+          "Mit dem Taxi",
+          "Mit dem Bus"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "fährt Mika mit dem Bus nach Hause.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika về nhà bằng gì?",
+            "options": [
+              "Xe đạp",
+              "Tàu",
+              "Taxi",
+              "Xe buýt"
+            ],
+            "explanation": "Phương tiện về nhà là xe buýt. “fährt Mika mit dem Bus nach Hause.”"
+          },
+          "en": {
+            "prompt": "How does Mika travel home?",
+            "options": [
+              "By bicycle",
+              "By train",
+              "By taxi",
+              "By bus"
+            ],
+            "explanation": "She takes the bus home. “fährt Mika mit dem Bus nach Hause.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 5,
+    "languageCode": "de",
+    "code": "shopping-fruit",
+    "title": "Im Obstladen",
+    "body": "Am Samstag geht Mika in den Obstladen. Ein Apfel kostet zwei Euro. Mika kauft drei Äpfel. Eine Banane kostet einen Euro und sie kauft zwei Bananen. Alles zusammen kostet acht Euro. Sie bezahlt bar mit zehn Euro und bekommt zwei Euro zurück.",
+    "translations": {
+      "vi": {
+        "title": "Mua trái cây",
+        "body": "Thứ Bảy Mika đến cửa hàng trái cây. Một quả táo giá 2 euro. Cô mua ba quả táo. Một quả chuối giá 1 euro và cô mua hai quả. Tổng giá là 8 euro. Cô trả tiền mặt 10 euro và nhận lại 2 euro.",
+        "notes": "個 dùng đếm đồ vật nhỏ, 本 dùng đếm vật dài như chuối. Giá tiền là số liệu của tình huống giả định."
+      },
+      "en": {
+        "title": "Shopping for fruit",
+        "body": "On Saturday Mika visits a fruit shop. One apple costs two euros. She buys three apples. One banana costs one euro and she buys two. The total is eight euros. She pays ten euros in cash and receives two euros in change.",
+        "notes": "個 counts small objects and 本 counts long objects such as bananas. The prices belong to this fictional situation."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Wie viel kostet ein Apfel?",
+        "options": [
+          "Zwei Euro",
+          "Ein Euro",
+          "Drei Euro",
+          "Acht Euro"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Ein Apfel kostet zwei Euro.",
+        "translations": {
+          "vi": {
+            "prompt": "Một quả táo giá bao nhiêu?",
+            "options": [
+              "2 euro",
+              "1 euro",
+              "3 euro",
+              "8 euro"
+            ],
+            "explanation": "Giá một quả táo là 2 euro. “Ein Apfel kostet zwei Euro.”"
+          },
+          "en": {
+            "prompt": "How much does one apple cost?",
+            "options": [
+              "Two euros",
+              "One euro",
+              "Three euros",
+              "Eight euros"
+            ],
+            "explanation": "Each apple costs two euros. “Ein Apfel kostet zwei Euro.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Wie viele Äpfel kauft Mika?",
+        "options": [
+          "Fünf",
+          "Drei",
+          "Zwei",
+          "Vier"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Mika kauft drei Äpfel.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika mua mấy quả táo?",
+            "options": [
+              "Năm quả",
+              "Ba quả",
+              "Hai quả",
+              "Bốn quả"
+            ],
+            "explanation": "Cô mua ba quả táo, còn chuối là hai quả. “Mika kauft drei Äpfel.”"
+          },
+          "en": {
+            "prompt": "How many apples does Mika buy?",
+            "options": [
+              "Five",
+              "Three",
+              "Two",
+              "Four"
+            ],
+            "explanation": "She buys three apples and two bananas. “Mika kauft drei Äpfel.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wie viele Bananen kauft Mika?",
+        "options": [
+          "Drei",
+          "Vier",
+          "Zwei",
+          "Eine"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "sie kauft zwei Bananen.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika mua mấy quả chuối?",
+            "options": [
+              "Ba quả",
+              "Bốn quả",
+              "Hai quả",
+              "Một quả"
+            ],
+            "explanation": "Số chuối được mua là hai quả. “sie kauft zwei Bananen.”"
+          },
+          "en": {
+            "prompt": "How many bananas does Mika buy?",
+            "options": [
+              "Three",
+              "Four",
+              "Two",
+              "One"
+            ],
+            "explanation": "She buys two bananas. “sie kauft zwei Bananen.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wie viel kostet alles zusammen?",
+        "options": [
+          "Sechs Euro",
+          "Zehn Euro",
+          "Zwölf Euro",
+          "Acht Euro"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Alles zusammen kostet acht Euro.",
+        "translations": {
+          "vi": {
+            "prompt": "Tổng số tiền mua hàng là bao nhiêu?",
+            "options": [
+              "6 euro",
+              "10 euro",
+              "12 euro",
+              "8 euro"
+            ],
+            "explanation": "Bài đọc nêu tổng giá là 8 euro. “Alles zusammen kostet acht Euro.”"
+          },
+          "en": {
+            "prompt": "How much does all the fruit cost?",
+            "options": [
+              "Six euros",
+              "Ten euros",
+              "Twelve euros",
+              "Eight euros"
+            ],
+            "explanation": "The passage gives the total as eight euros. “Alles zusammen kostet acht Euro.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wie viel Geld bekommt Mika zurück?",
+        "options": [
+          "Zwei Euro",
+          "Ein Euro",
+          "Drei Euro",
+          "Vier Euro"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "bekommt zwei Euro zurück.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika nhận lại bao nhiêu tiền thừa?",
+            "options": [
+              "2 euro",
+              "1 euro",
+              "3 euro",
+              "4 euro"
+            ],
+            "explanation": "Cô trả 10 euro cho hóa đơn 8 euro và nhận lại 2 euro. “bekommt zwei Euro zurück.”"
+          },
+          "en": {
+            "prompt": "How much change does Mika receive?",
+            "options": [
+              "Two euros",
+              "One euro",
+              "Three euros",
+              "Four euros"
+            ],
+            "explanation": "She pays ten for an eight-euro bill and receives two back. “bekommt zwei Euro zurück.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 6,
+    "languageCode": "de",
+    "code": "shopping-cafe",
+    "title": "Eine Bestellung im Café",
+    "body": "Mika und Tom gehen in ein Café. Mika bestellt einen Kaffee für drei Euro. Tom bestellt einen Tee für zwei Euro. Sie teilen sich ein Stück Kuchen für vier Euro. Zusammen kostet die Bestellung neun Euro. Mika bezahlt mit Karte.",
+    "translations": {
+      "vi": {
+        "title": "Gọi món ở quán cà phê",
+        "body": "Mika và Tom vào một quán cà phê. Mika gọi cà phê giá 3 euro. Tom gọi trà giá 2 euro. Họ chia nhau một miếng bánh giá 4 euro. Tổng hóa đơn là 9 euro. Mika thanh toán bằng thẻ.",
+        "notes": "注文します và bestellen nghĩa là gọi món. teilen sich diễn tả cùng chia sẻ một món."
+      },
+      "en": {
+        "title": "Ordering at a café",
+        "body": "Mika and Tom go to a café. Mika orders a coffee for three euros. Tom orders a tea for two euros. They share one piece of cake costing four euros. The total bill is nine euros. Mika pays by card.",
+        "notes": "注文します and bestellen mean to order. teilen sich describes sharing one item."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Welches Getränk bestellt Mika?",
+        "options": [
+          "Saft",
+          "Kaffee",
+          "Tee",
+          "Wasser"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Mika bestellt einen Kaffee für drei Euro.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika gọi đồ uống nào?",
+            "options": [
+              "Nước ép",
+              "Cà phê",
+              "Trà",
+              "Nước lọc"
+            ],
+            "explanation": "Mika gọi cà phê. “Mika bestellt einen Kaffee für drei Euro.”"
+          },
+          "en": {
+            "prompt": "Which drink does Mika order?",
+            "options": [
+              "Juice",
+              "Coffee",
+              "Tea",
+              "Water"
+            ],
+            "explanation": "Mika orders coffee. “Mika bestellt einen Kaffee für drei Euro.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Wie viel kostet Toms Tee?",
+        "options": [
+          "Vier Euro",
+          "Neun Euro",
+          "Zwei Euro",
+          "Drei Euro"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "Tom bestellt einen Tee für zwei Euro.",
+        "translations": {
+          "vi": {
+            "prompt": "Trà của Tom có giá bao nhiêu?",
+            "options": [
+              "4 euro",
+              "9 euro",
+              "2 euro",
+              "3 euro"
+            ],
+            "explanation": "Giá trà là 2 euro. “Tom bestellt einen Tee für zwei Euro.”"
+          },
+          "en": {
+            "prompt": "How much does Tom’s tea cost?",
+            "options": [
+              "Four euros",
+              "Nine euros",
+              "Two euros",
+              "Three euros"
+            ],
+            "explanation": "The tea costs two euros. “Tom bestellt einen Tee für zwei Euro.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wie viele Stücke Kuchen bestellen die beiden?",
+        "options": [
+          "Zwei Stücke",
+          "Drei Stücke",
+          "Vier Stücke",
+          "Ein Stück"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Sie teilen sich ein Stück Kuchen",
+        "translations": {
+          "vi": {
+            "prompt": "Hai người gọi mấy miếng bánh?",
+            "options": [
+              "Hai miếng",
+              "Ba miếng",
+              "Bốn miếng",
+              "Một miếng"
+            ],
+            "explanation": "Họ chia nhau một miếng bánh. “Sie teilen sich ein Stück Kuchen”"
+          },
+          "en": {
+            "prompt": "How many pieces of cake do they order?",
+            "options": [
+              "Two pieces",
+              "Three pieces",
+              "Four pieces",
+              "One piece"
+            ],
+            "explanation": "They share a single piece of cake. “Sie teilen sich ein Stück Kuchen”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wie viel kostet die gesamte Bestellung?",
+        "options": [
+          "Neun Euro",
+          "Fünf Euro",
+          "Sieben Euro",
+          "Zwölf Euro"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Zusammen kostet die Bestellung neun Euro.",
+        "translations": {
+          "vi": {
+            "prompt": "Tổng hóa đơn là bao nhiêu?",
+            "options": [
+              "9 euro",
+              "5 euro",
+              "7 euro",
+              "12 euro"
+            ],
+            "explanation": "Cà phê, trà và bánh có tổng giá 9 euro. “Zusammen kostet die Bestellung neun Euro.”"
+          },
+          "en": {
+            "prompt": "How much is the total bill?",
+            "options": [
+              "Nine euros",
+              "Five euros",
+              "Seven euros",
+              "Twelve euros"
+            ],
+            "explanation": "The coffee, tea and cake cost nine euros in total. “Zusammen kostet die Bestellung neun Euro.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wie bezahlt Mika?",
+        "options": [
+          "Sie bezahlt noch nicht",
+          "Mit Karte",
+          "Bar",
+          "Mit einem Gutschein"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Mika bezahlt mit Karte.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika thanh toán bằng cách nào?",
+            "options": [
+              "Cô chưa thanh toán",
+              "Bằng thẻ",
+              "Bằng tiền mặt",
+              "Bằng phiếu mua hàng"
+            ],
+            "explanation": "Mika thanh toán bằng thẻ. “Mika bezahlt mit Karte.”"
+          },
+          "en": {
+            "prompt": "How does Mika pay?",
+            "options": [
+              "She has not paid yet",
+              "By card",
+              "In cash",
+              "With a voucher"
+            ],
+            "explanation": "Mika pays by card. “Mika bezahlt mit Karte.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 7,
+    "languageCode": "de",
+    "code": "travel-bus-to-school",
+    "title": "Linhs Weg zur Schule",
+    "body": "Linh nimmt jeden Morgen den Bus um acht Uhr zehn. Die Fahrt von zu Hause zur Universität dauert zwanzig Minuten. Sie kommt um acht Uhr dreißig an. Die erste Unterrichtsstunde beginnt um neun Uhr. Um fünfzehn Uhr endet der Unterricht. Linh fährt mit dem Bus um sechzehn Uhr nach Hause.",
+    "translations": {
+      "vi": {
+        "title": "Đường đi học của Linh",
+        "body": "Mỗi sáng Linh bắt xe buýt lúc 8 giờ 10. Quãng đường từ nhà đến đại học mất 20 phút. Cô đến nơi lúc 8 giờ 30. Tiết học đầu tiên bắt đầu lúc 9 giờ. Buổi học kết thúc lúc 15 giờ. Linh về nhà bằng chuyến xe buýt lúc 16 giờ.",
+        "notes": "かかります và dauern dùng để nói thời gian cần cho một hoạt động. 着きます nghĩa là đến nơi."
+      },
+      "en": {
+        "title": "Linh’s journey to school",
+        "body": "Every morning Linh takes the bus at eight ten. The journey from home to university takes twenty minutes. She arrives at eight thirty. Her first class starts at nine. Classes end at fifteen hundred. Linh takes the bus home at sixteen hundred.",
+        "notes": "かかります and dauern describe how long an activity takes. 着きます means to arrive."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Um wie viel Uhr nimmt Linh morgens den Bus?",
+        "options": [
+          "Um neun Uhr",
+          "Um sieben Uhr fünfzig",
+          "Um acht Uhr zehn",
+          "Um acht Uhr dreißig"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "den Bus um acht Uhr zehn.",
+        "translations": {
+          "vi": {
+            "prompt": "Buổi sáng Linh bắt xe buýt lúc mấy giờ?",
+            "options": [
+              "9 giờ",
+              "7 giờ 50",
+              "8 giờ 10",
+              "8 giờ 30"
+            ],
+            "explanation": "Chuyến đi buổi sáng xuất phát lúc 8 giờ 10. “den Bus um acht Uhr zehn.”"
+          },
+          "en": {
+            "prompt": "What time does Linh take the morning bus?",
+            "options": [
+              "Nine o’clock",
+              "Seven fifty",
+              "Eight ten",
+              "Eight thirty"
+            ],
+            "explanation": "Her morning bus leaves at eight ten. “den Bus um acht Uhr zehn.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Wie lange dauert die Fahrt zur Universität?",
+        "options": [
+          "Zehn Minuten",
+          "Dreißig Minuten",
+          "Eine Stunde",
+          "Zwanzig Minuten"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "dauert zwanzig Minuten.",
+        "translations": {
+          "vi": {
+            "prompt": "Đi đến đại học mất bao lâu?",
+            "options": [
+              "10 phút",
+              "30 phút",
+              "Một giờ",
+              "20 phút"
+            ],
+            "explanation": "Thời gian di chuyển là 20 phút. “dauert zwanzig Minuten.”"
+          },
+          "en": {
+            "prompt": "How long does the journey to university take?",
+            "options": [
+              "Ten minutes",
+              "Thirty minutes",
+              "One hour",
+              "Twenty minutes"
+            ],
+            "explanation": "The journey takes twenty minutes. “dauert zwanzig Minuten.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wann kommt Linh an der Universität an?",
+        "options": [
+          "Um acht Uhr dreißig",
+          "Um acht Uhr zehn",
+          "Um neun Uhr",
+          "Um neun Uhr dreißig"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Sie kommt um acht Uhr dreißig an.",
+        "translations": {
+          "vi": {
+            "prompt": "Linh đến đại học lúc mấy giờ?",
+            "options": [
+              "8 giờ 30",
+              "8 giờ 10",
+              "9 giờ",
+              "9 giờ 30"
+            ],
+            "explanation": "Giờ đến là 8 giờ 30, trước giờ học 30 phút. “Sie kommt um acht Uhr dreißig an.”"
+          },
+          "en": {
+            "prompt": "When does Linh arrive at university?",
+            "options": [
+              "Eight thirty",
+              "Eight ten",
+              "Nine o’clock",
+              "Nine thirty"
+            ],
+            "explanation": "She arrives at eight thirty, thirty minutes before class. “Sie kommt um acht Uhr dreißig an.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wann endet Linhs Unterricht?",
+        "options": [
+          "Um siebzehn Uhr",
+          "Um fünfzehn Uhr",
+          "Um vierzehn Uhr",
+          "Um sechzehn Uhr"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Um fünfzehn Uhr endet der Unterricht.",
+        "translations": {
+          "vi": {
+            "prompt": "Buổi học kết thúc lúc mấy giờ chiều?",
+            "options": [
+              "17 giờ",
+              "15 giờ",
+              "14 giờ",
+              "16 giờ"
+            ],
+            "explanation": "Buổi học kết thúc lúc 15 giờ. “Um fünfzehn Uhr endet der Unterricht.”"
+          },
+          "en": {
+            "prompt": "When do Linh’s classes end?",
+            "options": [
+              "At seventeen hundred",
+              "At fifteen hundred",
+              "At fourteen hundred",
+              "At sixteen hundred"
+            ],
+            "explanation": "Her classes end at fifteen hundred. “Um fünfzehn Uhr endet der Unterricht.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Welchen Bus nimmt Linh nach Hause?",
+        "options": [
+          "Den Bus um siebzehn Uhr",
+          "Den Bus um achtzehn Uhr",
+          "Den Bus um sechzehn Uhr",
+          "Den Bus um fünfzehn Uhr"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "mit dem Bus um sechzehn Uhr nach Hause.",
+        "translations": {
+          "vi": {
+            "prompt": "Linh về bằng chuyến xe buýt lúc mấy giờ?",
+            "options": [
+              "Chuyến 17 giờ",
+              "Chuyến 18 giờ",
+              "Chuyến 16 giờ",
+              "Chuyến 15 giờ"
+            ],
+            "explanation": "Chuyến xe về là lúc 16 giờ. “mit dem Bus um sechzehn Uhr nach Hause.”"
+          },
+          "en": {
+            "prompt": "Which bus does Linh take home?",
+            "options": [
+              "The seventeen hundred bus",
+              "The eighteen hundred bus",
+              "The sixteen hundred bus",
+              "The fifteen hundred bus"
+            ],
+            "explanation": "Her bus home is at sixteen hundred. “mit dem Bus um sechzehn Uhr nach Hause.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 8,
+    "languageCode": "de",
+    "code": "travel-train-day-trip",
+    "title": "Ein Ausflug mit dem Zug",
+    "body": "Am Samstag machen Mika und Anna einen Ausflug mit dem Zug. Der Zug fährt um neun Uhr fünfzehn ab. Sie kommen um elf Uhr in der Stadt an. Eine Hin- und Rückfahrkarte kostet zwanzig Euro pro Person. Um vierzehn Uhr besuchen sie das Museum. Das Museum schließt um siebzehn Uhr.",
+    "translations": {
+      "vi": {
+        "title": "Chuyến đi tàu ngày thứ Bảy",
+        "body": "Thứ Bảy Mika và Anna đi chơi bằng tàu. Tàu khởi hành lúc 9 giờ 15. Họ đến thị trấn lúc 11 giờ. Vé khứ hồi giá 20 euro một người. Lúc 14 giờ họ tham quan bảo tàng. Bảo tàng đóng cửa lúc 17 giờ.",
+        "notes": "往復切符 và Hin- und Rückfahrkarte đều là vé khứ hồi. 出発します nghĩa là khởi hành."
+      },
+      "en": {
+        "title": "A Saturday train trip",
+        "body": "On Saturday Mika and Anna take a train trip. The train leaves at nine fifteen. They arrive in town at eleven. A return ticket costs twenty euros per person. At fourteen hundred they visit the museum. The museum closes at seventeen hundred.",
+        "notes": "往復切符 and Hin- und Rückfahrkarte both mean a return ticket. 出発します means to depart."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Mit welchem Verkehrsmittel reisen Mika und Anna?",
+        "options": [
+          "Mit dem Bus",
+          "Mit dem Auto",
+          "Mit dem Flugzeug",
+          "Mit dem Zug"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "einen Ausflug mit dem Zug.",
+        "translations": {
+          "vi": {
+            "prompt": "Mika và Anna đi bằng phương tiện nào?",
+            "options": [
+              "Xe buýt",
+              "Ô tô",
+              "Máy bay",
+              "Tàu"
+            ],
+            "explanation": "Phương tiện là tàu. “einen Ausflug mit dem Zug.”"
+          },
+          "en": {
+            "prompt": "How do Mika and Anna travel?",
+            "options": [
+              "By bus",
+              "By car",
+              "By plane",
+              "By train"
+            ],
+            "explanation": "They travel by train. “einen Ausflug mit dem Zug.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "Wann fährt der Zug ab?",
+        "options": [
+          "Um neun Uhr fünfzehn",
+          "Um neun Uhr dreißig",
+          "Um zehn Uhr",
+          "Um elf Uhr"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Der Zug fährt um neun Uhr fünfzehn ab.",
+        "translations": {
+          "vi": {
+            "prompt": "Tàu khởi hành lúc mấy giờ?",
+            "options": [
+              "9 giờ 15",
+              "9 giờ 30",
+              "10 giờ",
+              "11 giờ"
+            ],
+            "explanation": "Giờ khởi hành là 9 giờ 15. “Der Zug fährt um neun Uhr fünfzehn ab.”"
+          },
+          "en": {
+            "prompt": "When does the train depart?",
+            "options": [
+              "Nine fifteen",
+              "Nine thirty",
+              "Ten o’clock",
+              "Eleven o’clock"
+            ],
+            "explanation": "Departure is at nine fifteen. “Der Zug fährt um neun Uhr fünfzehn ab.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wie viel kostet eine Hin- und Rückfahrkarte pro Person?",
+        "options": [
+          "Vierzig Euro",
+          "Zwanzig Euro",
+          "Zehn Euro",
+          "Dreißig Euro"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "zwanzig Euro pro Person.",
+        "translations": {
+          "vi": {
+            "prompt": "Vé khứ hồi cho một người giá bao nhiêu?",
+            "options": [
+              "40 euro",
+              "20 euro",
+              "10 euro",
+              "30 euro"
+            ],
+            "explanation": "Giá vé được tính theo từng người là 20 euro. “zwanzig Euro pro Person.”"
+          },
+          "en": {
+            "prompt": "How much is a return ticket for one person?",
+            "options": [
+              "Forty euros",
+              "Twenty euros",
+              "Ten euros",
+              "Thirty euros"
+            ],
+            "explanation": "The quoted return fare is twenty euros per person. “zwanzig Euro pro Person.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wann besuchen die beiden das Museum?",
+        "options": [
+          "Um fünfzehn Uhr",
+          "Um siebzehn Uhr",
+          "Um vierzehn Uhr",
+          "Um elf Uhr"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "Um vierzehn Uhr besuchen sie das Museum.",
+        "translations": {
+          "vi": {
+            "prompt": "Hai người tham quan bảo tàng lúc mấy giờ?",
+            "options": [
+              "15 giờ",
+              "17 giờ",
+              "14 giờ",
+              "11 giờ"
+            ],
+            "explanation": "Họ tham quan bảo tàng lúc 14 giờ. “Um vierzehn Uhr besuchen sie das Museum.”"
+          },
+          "en": {
+            "prompt": "When do they visit the museum?",
+            "options": [
+              "At fifteen hundred",
+              "At seventeen hundred",
+              "At fourteen hundred",
+              "At eleven"
+            ],
+            "explanation": "Their museum visit starts at fourteen hundred. “Um vierzehn Uhr besuchen sie das Museum.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wann schließt das Museum?",
+        "options": [
+          "Um vierzehn Uhr",
+          "Um sechzehn Uhr",
+          "Um achtzehn Uhr",
+          "Um siebzehn Uhr"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Das Museum schließt um siebzehn Uhr.",
+        "translations": {
+          "vi": {
+            "prompt": "Bảo tàng đóng cửa lúc mấy giờ?",
+            "options": [
+              "14 giờ",
+              "16 giờ",
+              "18 giờ",
+              "17 giờ"
+            ],
+            "explanation": "Giờ đóng cửa là 17 giờ. “Das Museum schließt um siebzehn Uhr.”"
+          },
+          "en": {
+            "prompt": "When does the museum close?",
+            "options": [
+              "At fourteen hundred",
+              "At sixteen hundred",
+              "At eighteen hundred",
+              "At seventeen hundred"
+            ],
+            "explanation": "The museum closes at seventeen hundred. “Das Museum schließt um siebzehn Uhr.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 9,
+    "languageCode": "de",
+    "code": "work-flower-shop",
+    "title": "Ayas Arbeit im Blumenladen",
+    "body": "Aya arbeitet in einem Blumenladen. Sie arbeitet von Montag bis Freitag. Ihre Arbeit beginnt um neun Uhr und endet um siebzehn Uhr. Ab zwölf Uhr hat sie eine Stunde Mittagspause. Aya gießt jeden Tag die Blumen. Sie beantwortet auch Anrufe von Kunden.",
+    "translations": {
+      "vi": {
+        "title": "Công việc ở tiệm hoa của Aya",
+        "body": "Aya làm việc ở một tiệm hoa. Cô làm từ thứ Hai đến thứ Sáu. Công việc bắt đầu lúc 9 giờ và kết thúc lúc 17 giờ. Cô nghỉ trưa một giờ từ 12 giờ. Mỗi ngày Aya tưới hoa. Cô cũng trả lời điện thoại của khách.",
+        "notes": "から…まで và von…bis diễn tả khoảng thời gian. 昼休み và Mittagspause là giờ nghỉ trưa."
+      },
+      "en": {
+        "title": "Aya’s work at a flower shop",
+        "body": "Aya works in a flower shop from Monday to Friday. Her work starts at nine and ends at seventeen hundred. She has a one-hour lunch break starting at twelve. Aya waters the flowers every day. She also answers customers’ phone calls.",
+        "notes": "から…まで and von…bis describe a time range. 昼休み and Mittagspause mean a lunch break."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Wo arbeitet Aya?",
+        "options": [
+          "In einem Blumenladen",
+          "In einer Bank",
+          "In einem Krankenhaus",
+          "In einer Schule"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Aya arbeitet in einem Blumenladen.",
+        "translations": {
+          "vi": {
+            "prompt": "Aya làm việc ở đâu?",
+            "options": [
+              "Tiệm hoa",
+              "Ngân hàng",
+              "Bệnh viện",
+              "Trường học"
+            ],
+            "explanation": "Nơi làm việc của Aya là tiệm hoa. “Aya arbeitet in einem Blumenladen.”"
+          },
+          "en": {
+            "prompt": "Where does Aya work?",
+            "options": [
+              "At a flower shop",
+              "At a bank",
+              "At a hospital",
+              "At a school"
+            ],
+            "explanation": "Aya works in a flower shop. “Aya arbeitet in einem Blumenladen.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "An welchen Tagen arbeitet Aya?",
+        "options": [
+          "Jeden Tag",
+          "Von Montag bis Freitag",
+          "Von Dienstag bis Samstag",
+          "Samstags und sonntags"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Sie arbeitet von Montag bis Freitag.",
+        "translations": {
+          "vi": {
+            "prompt": "Aya làm việc vào những ngày nào?",
+            "options": [
+              "Hàng ngày",
+              "Từ thứ Hai đến thứ Sáu",
+              "Từ thứ Ba đến thứ Bảy",
+              "Thứ Bảy và Chủ nhật"
+            ],
+            "explanation": "Lịch làm việc trải từ thứ Hai đến thứ Sáu. “Sie arbeitet von Montag bis Freitag.”"
+          },
+          "en": {
+            "prompt": "On which days does Aya work?",
+            "options": [
+              "Every day",
+              "Monday to Friday",
+              "Tuesday to Saturday",
+              "Saturday and Sunday"
+            ],
+            "explanation": "Her work week runs from Monday to Friday. “Sie arbeitet von Montag bis Freitag.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wann beginnt Ayas Arbeit?",
+        "options": [
+          "Um zehn Uhr",
+          "Um zwölf Uhr",
+          "Um neun Uhr",
+          "Um acht Uhr"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "Ihre Arbeit beginnt um neun Uhr",
+        "translations": {
+          "vi": {
+            "prompt": "Aya bắt đầu làm lúc mấy giờ?",
+            "options": [
+              "10 giờ sáng",
+              "12 giờ trưa",
+              "9 giờ sáng",
+              "8 giờ sáng"
+            ],
+            "explanation": "Aya bắt đầu làm lúc 9 giờ. “Ihre Arbeit beginnt um neun Uhr”"
+          },
+          "en": {
+            "prompt": "When does Aya start work?",
+            "options": [
+              "At ten",
+              "At noon",
+              "At nine",
+              "At eight"
+            ],
+            "explanation": "Aya starts work at nine. “Ihre Arbeit beginnt um neun Uhr”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Wie lange dauert die Mittagspause?",
+        "options": [
+          "Dreißig Minuten",
+          "Zwei Stunden",
+          "Fünfzehn Minuten",
+          "Eine Stunde"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Ab zwölf Uhr hat sie eine Stunde Mittagspause.",
+        "translations": {
+          "vi": {
+            "prompt": "Giờ nghỉ trưa kéo dài bao lâu?",
+            "options": [
+              "30 phút",
+              "Hai giờ",
+              "15 phút",
+              "Một giờ"
+            ],
+            "explanation": "Giờ nghỉ trưa kéo dài một giờ và bắt đầu lúc 12 giờ. “Ab zwölf Uhr hat sie eine Stunde Mittagspause.”"
+          },
+          "en": {
+            "prompt": "How long is the lunch break?",
+            "options": [
+              "Thirty minutes",
+              "Two hours",
+              "Fifteen minutes",
+              "One hour"
+            ],
+            "explanation": "Her lunch break lasts one hour and starts at twelve. “Ab zwölf Uhr hat sie eine Stunde Mittagspause.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Was gießt Aya jeden Tag?",
+        "options": [
+          "Die Blumen",
+          "Das Gemüse",
+          "Die Bäume",
+          "Den Rasen"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Aya gießt jeden Tag die Blumen.",
+        "translations": {
+          "vi": {
+            "prompt": "Aya tưới gì mỗi ngày?",
+            "options": [
+              "Hoa",
+              "Rau",
+              "Cây thân gỗ",
+              "Bãi cỏ"
+            ],
+            "explanation": "Công việc hàng ngày được nêu là tưới hoa. “Aya gießt jeden Tag die Blumen.”"
+          },
+          "en": {
+            "prompt": "What does Aya water every day?",
+            "options": [
+              "The flowers",
+              "The vegetables",
+              "The trees",
+              "The lawn"
+            ],
+            "explanation": "Watering the flowers is one of her daily tasks. “Aya gießt jeden Tag die Blumen.”"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": 10,
+    "languageCode": "de",
+    "code": "work-cafe-shift",
+    "title": "Kens Nebenjob",
+    "body": "Ken lernt vormittags in der Schule. Dienstags und donnerstags arbeitet er nebenbei in einem Café. Seine Schicht dauert von sechzehn bis zwanzig Uhr. Zuerst putzt er die Tische. Danach nimmt er die Bestellungen der Gäste auf. Bei Fragen hilft ihm die Chefin Sara.",
+    "translations": {
+      "vi": {
+        "title": "Công việc làm thêm của Ken",
+        "body": "Buổi sáng Ken học ở trường. Thứ Ba và thứ Năm anh làm thêm tại quán cà phê. Ca làm kéo dài từ 16 đến 20 giờ. Đầu tiên anh lau bàn. Sau đó anh nhận yêu cầu gọi món của khách. Khi có điều chưa rõ, anh hỏi quản lý Sara.",
+        "notes": "最初に và zuerst đánh dấu việc làm trước tiên. アルバイト và Nebenjob là việc làm thêm."
+      },
+      "en": {
+        "title": "Ken’s part-time job",
+        "body": "Ken studies at school in the morning. On Tuesdays and Thursdays he has a part-time job at a café. His shift runs from sixteen hundred to twenty hundred. First he cleans the tables. Then he takes customers’ orders. When he has a question, his manager Sara helps him.",
+        "notes": "最初に and zuerst introduce the first task. アルバイト and Nebenjob refer to a part-time or secondary job."
+      }
+    },
+    "questions": [
+      {
+        "key": 1,
+        "code": "question-1",
+        "prompt": "Was macht Ken vormittags?",
+        "options": [
+          "Er schläft zu Hause",
+          "Er lernt in der Schule",
+          "Er arbeitet im Café",
+          "Er geht einkaufen"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Ken lernt vormittags in der Schule.",
+        "translations": {
+          "vi": {
+            "prompt": "Ken làm gì vào buổi sáng?",
+            "options": [
+              "Ngủ ở nhà",
+              "Học ở trường",
+              "Làm tại quán cà phê",
+              "Đi mua sắm"
+            ],
+            "explanation": "Buổi sáng Ken dành thời gian học ở trường. “Ken lernt vormittags in der Schule.”"
+          },
+          "en": {
+            "prompt": "What does Ken do in the morning?",
+            "options": [
+              "He sleeps at home",
+              "He studies at school",
+              "He works at the café",
+              "He goes shopping"
+            ],
+            "explanation": "Ken attends school in the morning. “Ken lernt vormittags in der Schule.”"
+          }
+        }
+      },
+      {
+        "key": 2,
+        "code": "question-2",
+        "prompt": "An welchen Tagen arbeitet Ken im Café?",
+        "options": [
+          "Freitags und samstags",
+          "Samstags und sonntags",
+          "Dienstags und donnerstags",
+          "Montags und mittwochs"
+        ],
+        "correctOptionIndex": 2,
+        "evidence": "Dienstags und donnerstags arbeitet er nebenbei in einem Café.",
+        "translations": {
+          "vi": {
+            "prompt": "Ken làm tại quán vào những ngày nào?",
+            "options": [
+              "Thứ Sáu và thứ Bảy",
+              "Thứ Bảy và Chủ nhật",
+              "Thứ Ba và thứ Năm",
+              "Thứ Hai và thứ Tư"
+            ],
+            "explanation": "Hai ngày làm việc là thứ Ba và thứ Năm. “Dienstags und donnerstags arbeitet er nebenbei in einem Café.”"
+          },
+          "en": {
+            "prompt": "On which days does Ken work at the café?",
+            "options": [
+              "Fridays and Saturdays",
+              "Saturdays and Sundays",
+              "Tuesdays and Thursdays",
+              "Mondays and Wednesdays"
+            ],
+            "explanation": "His work days are Tuesday and Thursday. “Dienstags und donnerstags arbeitet er nebenbei in einem Café.”"
+          }
+        }
+      },
+      {
+        "key": 3,
+        "code": "question-3",
+        "prompt": "Wann endet Kens Schicht?",
+        "options": [
+          "Um sechzehn Uhr",
+          "Um achtzehn Uhr",
+          "Um zweiundzwanzig Uhr",
+          "Um zwanzig Uhr"
+        ],
+        "correctOptionIndex": 3,
+        "evidence": "Seine Schicht dauert von sechzehn bis zwanzig Uhr.",
+        "translations": {
+          "vi": {
+            "prompt": "Ca làm của Ken kết thúc lúc mấy giờ?",
+            "options": [
+              "16 giờ",
+              "18 giờ",
+              "22 giờ",
+              "20 giờ"
+            ],
+            "explanation": "Ca bắt đầu lúc 16 giờ và kết thúc lúc 20 giờ. “Seine Schicht dauert von sechzehn bis zwanzig Uhr.”"
+          },
+          "en": {
+            "prompt": "When does Ken’s shift end?",
+            "options": [
+              "At sixteen hundred",
+              "At eighteen hundred",
+              "At twenty-two hundred",
+              "At twenty hundred"
+            ],
+            "explanation": "His shift begins at sixteen hundred and ends at twenty hundred. “Seine Schicht dauert von sechzehn bis zwanzig Uhr.”"
+          }
+        }
+      },
+      {
+        "key": 4,
+        "code": "question-4",
+        "prompt": "Was macht Ken zuerst bei der Arbeit?",
+        "options": [
+          "Er putzt die Tische",
+          "Er nimmt Bestellungen auf",
+          "Er kocht",
+          "Er schließt das Café"
+        ],
+        "correctOptionIndex": 0,
+        "evidence": "Zuerst putzt er die Tische.",
+        "translations": {
+          "vi": {
+            "prompt": "Ken làm việc gì đầu tiên trong ca?",
+            "options": [
+              "Lau bàn",
+              "Nhận gọi món",
+              "Nấu ăn",
+              "Đóng cửa quán"
+            ],
+            "explanation": "Việc đầu tiên được nêu là lau bàn, rồi mới nhận gọi món. “Zuerst putzt er die Tische.”"
+          },
+          "en": {
+            "prompt": "What does Ken do first at work?",
+            "options": [
+              "He cleans the tables",
+              "He takes orders",
+              "He cooks",
+              "He closes the café"
+            ],
+            "explanation": "He first cleans the tables and then takes orders. “Zuerst putzt er die Tische.”"
+          }
+        }
+      },
+      {
+        "key": 5,
+        "code": "question-5",
+        "prompt": "Wer hilft Ken bei Fragen?",
+        "options": [
+          "Die Gäste",
+          "Die Chefin Sara",
+          "Sein Freund Tom",
+          "Seine Lehrerin"
+        ],
+        "correctOptionIndex": 1,
+        "evidence": "Bei Fragen hilft ihm die Chefin Sara.",
+        "translations": {
+          "vi": {
+            "prompt": "Ken hỏi ai khi có điều chưa rõ?",
+            "options": [
+              "Khách hàng",
+              "Quản lý Sara",
+              "Bạn Tom",
+              "Cô giáo"
+            ],
+            "explanation": "Quản lý Sara là người giúp Ken. “Bei Fragen hilft ihm die Chefin Sara.”"
+          },
+          "en": {
+            "prompt": "Who helps Ken when he has questions?",
+            "options": [
+              "The customers",
+              "His manager Sara",
+              "His friend Tom",
+              "His teacher"
+            ],
+            "explanation": "His manager Sara helps him with questions. “Bei Fragen hilft ihm die Chefin Sara.”"
+          }
+        }
+      }
+    ]
+  }
+]

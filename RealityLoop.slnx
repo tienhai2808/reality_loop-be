@@ -6,6 +6,10 @@
     <Project Path="src/Infrastructure/Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Reading.Tests/Reading.Tests.csproj" />
+    <Project Path="tests/Today.Tests/Today.Tests.csproj" />
+    <Project Path="tests/ListeningPractice.Tests/ListeningPractice.Tests.csproj" />
+    <Project Path="tests/LearningTopicPractice.Tests/LearningTopicPractice.Tests.csproj" />
     <Project Path="tests/SeedCompletion.Tests/SeedCompletion.Tests.csproj" />
     <Project Path="tests/LearningTopics.Tests/LearningTopics.Tests.csproj" />
     <Project Path="tests/GrammarProgress.Tests/GrammarProgress.Tests.csproj" />

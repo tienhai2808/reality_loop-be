@@ -1,0 +1,3 @@
+namespace Application.ListeningPractice.Queries.GetListeningPracticeOptions;
+
+public sealed record GetListeningPracticeOptionsQuery(long ProfileId);

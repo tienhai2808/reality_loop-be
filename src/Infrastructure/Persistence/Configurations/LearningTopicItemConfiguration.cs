@@ -30,6 +30,7 @@ internal sealed class LearningTopicItemConfiguration : IEntityTypeConfiguration<
                 "(cardinality(accepted_answers) < 2 OR lower(accepted_answers[1]) <> lower(accepted_answers[2])) AND (cardinality(accepted_answers) < 3 OR lower(accepted_answers[1]) <> lower(accepted_answers[3])) AND (cardinality(accepted_answers) < 4 OR lower(accepted_answers[1]) <> lower(accepted_answers[4])) AND (cardinality(accepted_answers) < 3 OR lower(accepted_answers[2]) <> lower(accepted_answers[3])) AND (cardinality(accepted_answers) < 4 OR lower(accepted_answers[2]) <> lower(accepted_answers[4])) AND (cardinality(accepted_answers) < 4 OR lower(accepted_answers[3]) <> lower(accepted_answers[4]))");
         });
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.LearningTopicId, x.VocabularyEntryId }).HasName("ak_learning_topic_items_id_topic_vocabulary");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.LearningTopicId).HasColumnName("learning_topic_id").IsRequired();
         builder.Property(x => x.VocabularyEntryId).HasColumnName("vocabulary_entry_id").IsRequired();

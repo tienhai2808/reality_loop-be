@@ -26,6 +26,7 @@ internal sealed class LearningProfileConfiguration : IEntityTypeConfiguration<Le
         });
 
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.TargetLanguage }).HasName("ak_learning_profiles_id_target_language");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.UserId).HasColumnName("user_id").IsRequired();
         builder.Property(x => x.TargetLanguage).HasColumnName("target_language")

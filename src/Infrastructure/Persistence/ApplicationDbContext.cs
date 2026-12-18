@@ -4,6 +4,8 @@ using Domain.AI;
 using Domain.LearningProfiles;
 using Domain.LearningProgress;
 using Domain.LearningTopics;
+using Domain.LearningTopicPractice;
+using Domain.ListeningPractice;
 using Domain.WritingSystemPractice;
 using Domain.Languages;
 using Domain.WritingSystems;
@@ -13,6 +15,7 @@ using Domain.Grammar;
 using Domain.GrammarPractice;
 using Domain.VocabularyLearning;
 using Domain.Handwriting;
+using Domain.Reading;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence;
@@ -30,6 +33,13 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<Language> Languages => Set<Language>();
     public DbSet<LanguageTranslation> LanguageTranslations => Set<LanguageTranslation>();
+    public DbSet<LearningTopicPracticeSession> LearningTopicPracticeSessions => Set<LearningTopicPracticeSession>();
+    public DbSet<LearningTopicPracticeSessionItem> LearningTopicPracticeSessionItems => Set<LearningTopicPracticeSessionItem>();
+    public DbSet<LearningTopicProgress> LearningTopicProgress => Set<LearningTopicProgress>();
+    public DbSet<ListeningPracticeSession> ListeningPracticeSessions => Set<ListeningPracticeSession>();
+    public DbSet<ListeningPracticeSessionItem> ListeningPracticeSessionItems => Set<ListeningPracticeSessionItem>();
+    public DbSet<ListeningTopicProgress> ListeningTopicProgress => Set<ListeningTopicProgress>();
+
     public DbSet<LearningTopic> LearningTopics => Set<LearningTopic>();
     public DbSet<LearningTopicTranslation> LearningTopicTranslations => Set<LearningTopicTranslation>();
     public DbSet<LearningTopicItem> LearningTopicItems => Set<LearningTopicItem>();
@@ -53,6 +63,11 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<VocabularyLearningProgress> VocabularyLearningProgress => Set<VocabularyLearningProgress>();
     public DbSet<VocabularyReview> VocabularyReviews => Set<VocabularyReview>();
+
+    public DbSet<ReadingPassage> ReadingPassages => Set<ReadingPassage>();
+    public DbSet<ReadingPassageTranslation> ReadingPassageTranslations => Set<ReadingPassageTranslation>();
+    public DbSet<ReadingQuestion> ReadingQuestions => Set<ReadingQuestion>();
+    public DbSet<ReadingQuestionTranslation> ReadingQuestionTranslations => Set<ReadingQuestionTranslation>();
 
     public DbSet<GrammarPoint> GrammarPoints => Set<GrammarPoint>();
     public DbSet<GrammarPointTranslation> GrammarPointTranslations => Set<GrammarPointTranslation>();

@@ -45505,6 +45505,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "Code")
+                        .HasName("ak_languages_id_code");
+
                     b.HasIndex("Code")
                         .IsUnique()
                         .HasDatabaseName("ux_languages_code");
@@ -45724,6 +45727,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "TargetLanguage")
+                        .HasName("ak_learning_profiles_id_target_language");
+
                     b.HasAlternateKey("UserId", "Id")
                         .HasName("ak_learning_profiles_user_id_id");
 
@@ -45843,6 +45849,174 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.LearningProgress.LearningTopicProgress", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<long>("AnsweredQuestionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("answered_question_count");
+
+                    b.Property<long>("CompletedSessionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("completed_session_count");
+
+                    b.Property<long>("CorrectAnswerCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("correct_answer_count");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<DateTimeOffset?>("LastPracticedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_practiced_at");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<long>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_topic_progress_language");
+
+                    b.HasIndex("LearningTopicId", "LanguageId")
+                        .HasDatabaseName("ix_topic_progress_topic");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "LearningTopicId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_topic_progress_profile_language_topic");
+
+                    b.ToTable("learning_topic_progress", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_topic_progress_counts", "completed_session_count >= 0 AND answered_question_count >= 0\nAND correct_answer_count >= 0 AND correct_answer_count <= answered_question_count\nAND answered_question_count::numeric BETWEEN completed_session_count::numeric * 5\n    AND completed_session_count::numeric * 10");
+
+                            t.HasCheckConstraint("ck_topic_progress_ids", "id > 0 AND learning_profile_id > 0 AND learning_topic_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_topic_progress_language", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_topic_progress_last_practice", "(completed_session_count = 0 AND last_practiced_at IS NULL)\nOR (completed_session_count > 0 AND last_practiced_at IS NOT NULL AND last_practiced_at <= updated_at)");
+
+                            t.HasCheckConstraint("ck_topic_progress_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_topic_progress_version", "version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.LearningProgress.ListeningTopicProgress", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<long>("AnsweredQuestionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("answered_question_count");
+
+                    b.Property<long>("CompletedSessionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("completed_session_count");
+
+                    b.Property<long>("CorrectAnswerCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("correct_answer_count");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<DateTimeOffset?>("LastPracticedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_practiced_at");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<long>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_listening_topic_progress_language");
+
+                    b.HasIndex("LearningTopicId", "LanguageId")
+                        .HasDatabaseName("ix_listening_topic_progress_topic");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "LearningTopicId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_listening_topic_progress_profile_language_topic");
+
+                    b.ToTable("listening_topic_progress", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_listening_topic_progress_counts", "completed_session_count >= 0 AND answered_question_count >= 0\nAND correct_answer_count >= 0 AND correct_answer_count <= answered_question_count\nAND answered_question_count::numeric BETWEEN completed_session_count::numeric * 5\n    AND completed_session_count::numeric * 10");
+
+                            t.HasCheckConstraint("ck_listening_topic_progress_ids", "id > 0 AND learning_profile_id > 0 AND learning_topic_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_listening_topic_progress_language", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_listening_topic_progress_last_practice", "(completed_session_count = 0 AND last_practiced_at IS NULL)\nOR (completed_session_count > 0 AND last_practiced_at IS NOT NULL AND last_practiced_at <= updated_at)");
+
+                            t.HasCheckConstraint("ck_listening_topic_progress_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_listening_topic_progress_version", "version > 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.LearningProgress.WritingSystemItemProgress", b =>
                 {
                     b.Property<long>("Id")
@@ -45915,6 +46089,266 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.LearningTopicPractice.LearningTopicPracticeSession", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<string>("ExplanationLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("explanation_language");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<long>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<DateTimeOffset?>("ProgressRecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("progress_recorded_at");
+
+                    b.Property<int>("QuestionCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("question_count");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("request_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasDefaultValue("InProgress")
+                        .HasColumnName("status");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<long>("TopicVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("topic_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LearningTopicId", "LanguageId")
+                        .HasName("ak_topic_practice_sessions_id_topic_language");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_topic_practice_sessions_language");
+
+                    b.HasIndex("LearningProfileId", "RequestId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_topic_practice_sessions_profile_request");
+
+                    b.HasIndex("LearningTopicId", "LanguageId")
+                        .HasDatabaseName("ix_topic_practice_sessions_topic");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "Id")
+                        .IsDescending(false, false, true)
+                        .HasDatabaseName("ix_topic_practice_sessions_profile_history");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "LearningTopicId", "Id")
+                        .IsDescending(false, false, false, true)
+                        .HasDatabaseName("ix_topic_practice_sessions_profile_topic_history");
+
+                    b.ToTable("learning_topic_practice_sessions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_topic_practice_sessions_end_state", "(status = 'InProgress' AND ended_at IS NULL AND progress_recorded_at IS NULL)\nOR (status = 'Abandoned' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at = updated_at AND progress_recorded_at IS NULL)\nOR (status = 'Completed' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at <= updated_at AND (\n        (progress_recorded_at IS NULL AND ended_at = updated_at)\n        OR (progress_recorded_at IS NOT NULL AND progress_recorded_at >= ended_at AND progress_recorded_at = updated_at)))");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_ids", "id > 0 AND learning_profile_id > 0 AND learning_topic_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_languages", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$' AND explanation_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_question_count", "question_count BETWEEN 5 AND 10");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_request", "request_id <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_status", "status IN ('InProgress', 'Completed', 'Abandoned')");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_topic_practice_sessions_versions", "version > 0 AND topic_version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.LearningTopicPractice.LearningTopicPracticeSessionItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.PrimitiveCollection<string[]>("AcceptedAnswers")
+                        .IsRequired()
+                        .HasColumnType("character varying(200)[]")
+                        .HasColumnName("accepted_answers");
+
+                    b.Property<DateTimeOffset?>("AnsweredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("answered_at");
+
+                    b.Property<int>("CorrectOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("correct_option_index");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("DisplayText")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("display_text");
+
+                    b.Property<string>("ExpectedAnswer")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("expected_answer");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<long>("LearningTopicItemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_item_id");
+
+                    b.PrimitiveCollection<string[]>("Options")
+                        .IsRequired()
+                        .HasColumnType("character varying(200)[]")
+                        .HasColumnName("options");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<int?>("SelectedOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("selected_option_index");
+
+                    b.Property<long>("SessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("session_id");
+
+                    b.Property<string>("Term")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("term");
+
+                    b.Property<long>("TopicItemVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("topic_item_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.Property<long>("VocabularyEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_entry_id");
+
+                    b.Property<long>("VocabularyVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SessionId", "Position")
+                        .IsUnique()
+                        .HasDatabaseName("ux_topic_practice_items_session_position");
+
+                    b.HasIndex("VocabularyEntryId", "LanguageId")
+                        .HasDatabaseName("ix_topic_practice_items_vocabulary");
+
+                    b.HasIndex("LearningTopicItemId", "LearningTopicId", "VocabularyEntryId")
+                        .HasDatabaseName("ix_topic_practice_items_source");
+
+                    b.HasIndex("SessionId", "LearningTopicId", "LanguageId", "LearningTopicItemId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_topic_practice_items_session_source");
+
+                    b.ToTable("learning_topic_practice_session_items", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_topic_practice_items_answer_state", "(selected_option_index IS NULL AND answered_at IS NULL AND version = 1 AND updated_at = created_at)\nOR (selected_option_index IS NOT NULL AND answered_at IS NOT NULL AND version = 2\n    AND selected_option_index >= 0 AND selected_option_index < cardinality(options)\n    AND answered_at >= created_at AND answered_at = updated_at)");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_answers_distinct", "(cardinality(accepted_answers) < 2 OR lower(accepted_answers[1]) <> lower(accepted_answers[2])) AND (cardinality(accepted_answers) < 3 OR lower(accepted_answers[1]) <> lower(accepted_answers[3])) AND (cardinality(accepted_answers) < 4 OR lower(accepted_answers[1]) <> lower(accepted_answers[4])) AND (cardinality(accepted_answers) < 3 OR lower(accepted_answers[2]) <> lower(accepted_answers[3])) AND (cardinality(accepted_answers) < 4 OR lower(accepted_answers[2]) <> lower(accepted_answers[4])) AND (cardinality(accepted_answers) < 4 OR lower(accepted_answers[3]) <> lower(accepted_answers[4]))");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_answers_shape", "CASE WHEN cardinality(accepted_answers) = 0 THEN TRUE WHEN array_ndims(accepted_answers) = 1 AND array_lower(accepted_answers, 1) = 1 THEN cardinality(accepted_answers) BETWEEN 0 AND 4 AND array_position(accepted_answers, NULL) IS NULL ELSE FALSE END");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_answers_text", "(cardinality(accepted_answers) < 1 OR accepted_answers[1] ~ '[^[:space:]]') AND (cardinality(accepted_answers) < 2 OR accepted_answers[2] ~ '[^[:space:]]') AND (cardinality(accepted_answers) < 3 OR accepted_answers[3] ~ '[^[:space:]]') AND (cardinality(accepted_answers) < 4 OR accepted_answers[4] ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_correct_index", "correct_option_index >= 0 AND correct_option_index < cardinality(options)");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_correct_reading", "COALESCE((lower(options[correct_option_index + 1]) = lower(expected_answer) OR lower(options[correct_option_index + 1]) = lower(accepted_answers[1]) OR lower(options[correct_option_index + 1]) = lower(accepted_answers[2]) OR lower(options[correct_option_index + 1]) = lower(accepted_answers[3]) OR lower(options[correct_option_index + 1]) = lower(accepted_answers[4])), FALSE)");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_ids", "id > 0 AND session_id > 0 AND learning_topic_id > 0 AND language_id > 0 AND learning_topic_item_id > 0 AND vocabulary_entry_id > 0");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_one_correct", "(CASE WHEN cardinality(options) >= 1 AND COALESCE((lower(options[1]) = lower(expected_answer) OR lower(options[1]) = lower(accepted_answers[1]) OR lower(options[1]) = lower(accepted_answers[2]) OR lower(options[1]) = lower(accepted_answers[3]) OR lower(options[1]) = lower(accepted_answers[4])), FALSE) THEN 1 ELSE 0 END) + (CASE WHEN cardinality(options) >= 2 AND COALESCE((lower(options[2]) = lower(expected_answer) OR lower(options[2]) = lower(accepted_answers[1]) OR lower(options[2]) = lower(accepted_answers[2]) OR lower(options[2]) = lower(accepted_answers[3]) OR lower(options[2]) = lower(accepted_answers[4])), FALSE) THEN 1 ELSE 0 END) + (CASE WHEN cardinality(options) >= 3 AND COALESCE((lower(options[3]) = lower(expected_answer) OR lower(options[3]) = lower(accepted_answers[1]) OR lower(options[3]) = lower(accepted_answers[2]) OR lower(options[3]) = lower(accepted_answers[3]) OR lower(options[3]) = lower(accepted_answers[4])), FALSE) THEN 1 ELSE 0 END) + (CASE WHEN cardinality(options) >= 4 AND COALESCE((lower(options[4]) = lower(expected_answer) OR lower(options[4]) = lower(accepted_answers[1]) OR lower(options[4]) = lower(accepted_answers[2]) OR lower(options[4]) = lower(accepted_answers[3]) OR lower(options[4]) = lower(accepted_answers[4])), FALSE) THEN 1 ELSE 0 END) = 1");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_options_distinct", "(cardinality(options) < 2 OR lower(options[1]) <> lower(options[2])) AND (cardinality(options) < 3 OR lower(options[1]) <> lower(options[3])) AND (cardinality(options) < 4 OR lower(options[1]) <> lower(options[4])) AND (cardinality(options) < 3 OR lower(options[2]) <> lower(options[3])) AND (cardinality(options) < 4 OR lower(options[2]) <> lower(options[4])) AND (cardinality(options) < 4 OR lower(options[3]) <> lower(options[4]))");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_options_shape", "CASE WHEN cardinality(options) = 0 THEN FALSE WHEN array_ndims(options) = 1 AND array_lower(options, 1) = 1 THEN cardinality(options) BETWEEN 2 AND 4 AND array_position(options, NULL) IS NULL ELSE FALSE END");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_options_text", "(cardinality(options) < 1 OR options[1] ~ '[^[:space:]]') AND (cardinality(options) < 2 OR options[2] ~ '[^[:space:]]') AND (cardinality(options) < 3 OR options[3] ~ '[^[:space:]]') AND (cardinality(options) < 4 OR options[4] ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_position", "position BETWEEN 0 AND 9");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_text", "display_text ~ '[^[:space:]]' AND term ~ '[^[:space:]]' AND expected_answer ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_topic_practice_items_versions", "version > 0 AND topic_item_version > 0 AND vocabulary_version > 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.LearningTopics.LearningTopic", b =>
                 {
                     b.Property<long>("Id")
@@ -45962,6 +46396,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("version");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_learning_topics_id_language_id");
 
                     b.HasIndex("LanguageId", "Code")
                         .IsUnique()
@@ -46202,6 +46639,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("vocabulary_entry_id");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LearningTopicId", "VocabularyEntryId")
+                        .HasName("ak_learning_topic_items_id_topic_vocabulary");
 
                     b.HasIndex("VocabularyEntryId")
                         .HasDatabaseName("ix_learning_topic_items_source");
@@ -59515,6 +59955,260 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.ListeningPractice.ListeningPracticeSession", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<string>("ExplanationLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("explanation_language");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<long>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<DateTimeOffset?>("ProgressRecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("progress_recorded_at");
+
+                    b.Property<int>("QuestionCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("question_count");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("request_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasDefaultValue("InProgress")
+                        .HasColumnName("status");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<long>("TopicVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("topic_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LearningTopicId", "LanguageId")
+                        .HasName("ak_listening_practice_sessions_id_topic_language");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_listening_practice_sessions_language");
+
+                    b.HasIndex("LearningProfileId", "RequestId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_listening_practice_sessions_profile_request");
+
+                    b.HasIndex("LearningTopicId", "LanguageId")
+                        .HasDatabaseName("ix_listening_practice_sessions_topic");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "Id")
+                        .IsDescending(false, false, true)
+                        .HasDatabaseName("ix_listening_practice_sessions_profile_history");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "LearningTopicId", "Id")
+                        .IsDescending(false, false, false, true)
+                        .HasDatabaseName("ix_listening_practice_sessions_profile_topic_history");
+
+                    b.ToTable("listening_practice_sessions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_listening_practice_sessions_end_state", "(status = 'InProgress' AND ended_at IS NULL AND progress_recorded_at IS NULL)\nOR (status = 'Abandoned' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at = updated_at AND progress_recorded_at IS NULL)\nOR (status = 'Completed' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at <= updated_at AND (\n        (progress_recorded_at IS NULL AND ended_at = updated_at)\n        OR (progress_recorded_at IS NOT NULL AND progress_recorded_at >= ended_at AND progress_recorded_at = updated_at)))");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_ids", "id > 0 AND learning_profile_id > 0 AND learning_topic_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_languages", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$' AND explanation_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_question_count", "question_count BETWEEN 5 AND 10");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_request", "request_id <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_status", "status IN ('InProgress', 'Completed', 'Abandoned')");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_listening_practice_sessions_versions", "version > 0 AND topic_version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.ListeningPractice.ListeningPracticeSessionItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("AnsweredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("answered_at");
+
+                    b.Property<string>("AudioUrl")
+                        .IsRequired()
+                        .HasMaxLength(1024)
+                        .HasColumnType("character varying(1024)")
+                        .HasColumnName("audio_url");
+
+                    b.Property<int>("CorrectOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("correct_option_index");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("DisplayText")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("display_text");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<long>("LearningTopicItemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_item_id");
+
+                    b.PrimitiveCollection<string[]>("Options")
+                        .IsRequired()
+                        .HasColumnType("character varying(200)[]")
+                        .HasColumnName("options");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<string>("Reading")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("reading");
+
+                    b.Property<int?>("SelectedOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("selected_option_index");
+
+                    b.Property<long>("SessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("session_id");
+
+                    b.Property<string>("Term")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("term");
+
+                    b.Property<long>("TopicItemVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("topic_item_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.Property<long>("VocabularyEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_entry_id");
+
+                    b.Property<long>("VocabularyVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SessionId", "Position")
+                        .IsUnique()
+                        .HasDatabaseName("ux_listening_practice_items_session_position");
+
+                    b.HasIndex("VocabularyEntryId", "LanguageId")
+                        .HasDatabaseName("ix_listening_practice_items_vocabulary");
+
+                    b.HasIndex("LearningTopicItemId", "LearningTopicId", "VocabularyEntryId")
+                        .HasDatabaseName("ix_listening_practice_items_source");
+
+                    b.HasIndex("SessionId", "LearningTopicId", "LanguageId", "LearningTopicItemId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_listening_practice_items_session_source");
+
+                    b.ToTable("listening_practice_session_items", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_listening_practice_items_answer_state", "(selected_option_index IS NULL AND answered_at IS NULL AND version = 1 AND updated_at = created_at)\nOR (selected_option_index IS NOT NULL AND answered_at IS NOT NULL AND version = 2\n    AND selected_option_index >= 0 AND selected_option_index < cardinality(options)\n    AND answered_at >= created_at AND answered_at = updated_at)");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_audio_url", "audio_url ~ '^https://[^/?#[:space:]@]+([/?][^#[:space:]]*)?$' AND position(chr(92) in audio_url) = 0 AND audio_url !~ '[[:cntrl:]]'");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_correct_index", "correct_option_index >= 0 AND correct_option_index < cardinality(options)");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_correct_text", "lower(options[correct_option_index + 1]) = lower(display_text)");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_ids", "id > 0 AND session_id > 0 AND learning_topic_id > 0 AND language_id > 0 AND learning_topic_item_id > 0 AND vocabulary_entry_id > 0");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_options_distinct", "(cardinality(options) < 2 OR lower(options[1]) <> lower(options[2])) AND (cardinality(options) < 3 OR lower(options[1]) <> lower(options[3])) AND (cardinality(options) < 4 OR lower(options[1]) <> lower(options[4])) AND (cardinality(options) < 3 OR lower(options[2]) <> lower(options[3])) AND (cardinality(options) < 4 OR lower(options[2]) <> lower(options[4])) AND (cardinality(options) < 4 OR lower(options[3]) <> lower(options[4]))");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_options_shape", "CASE WHEN cardinality(options) = 0 THEN FALSE WHEN array_ndims(options) = 1 AND array_lower(options, 1) = 1 THEN cardinality(options) BETWEEN 2 AND 4 AND array_position(options, NULL) IS NULL ELSE FALSE END");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_options_text", "(cardinality(options) < 1 OR options[1] ~ '[^[:space:]]') AND (cardinality(options) < 2 OR options[2] ~ '[^[:space:]]') AND (cardinality(options) < 3 OR options[3] ~ '[^[:space:]]') AND (cardinality(options) < 4 OR options[4] ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_position", "position BETWEEN 0 AND 9");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_text", "display_text ~ '[^[:space:]]' AND term ~ '[^[:space:]]' AND (reading IS NULL OR reading ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_listening_practice_items_versions", "version > 0 AND topic_item_version > 0 AND vocabulary_version > 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.Pronunciation.PronunciationExample", b =>
                 {
                     b.Property<long>("Id")
@@ -65052,6 +65746,5219 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.Reading.ReadingPassage", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(12000)
+                        .HasColumnType("character varying(12000)")
+                        .HasColumnName("body");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_published");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LanguageId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_passages_language_code");
+
+                    b.HasIndex("LanguageId", "SortOrder", "Id")
+                        .HasDatabaseName("ix_reading_passages_language_order_id");
+
+                    b.ToTable("reading_passages", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_passages_code", "code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_reading_passages_ids", "id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_passages_order", "sort_order >= 0");
+
+                            t.HasCheckConstraint("ck_reading_passages_text", "title ~ '[^[:space:]]' AND body ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_reading_passages_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_passages_versions", "version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640164659201L,
+                            Body = "Ich heiße Mika und bin 23 Jahre alt. Ich komme aus Vietnam. Jetzt wohne ich in Berlin. Ich studiere an einer Universität. Ich wohne mit meiner älteren Schwester zusammen. Am Wochenende koche ich gern.",
+                            Code = "introductions-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 0,
+                            Title = "Mika stellt sich vor",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659202L,
+                            Body = "Toms Familie hat vier Personen. Sein Vater ist Koch und seine Mutter ist Lehrerin. Sein jüngerer Bruder ist zwölf Jahre alt. Tom und sein Bruder besuchen dieselbe Schule. Die Familie hat eine weiße Katze. Samstags gehen alle zusammen in den Park.",
+                            Code = "introductions-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 1,
+                            Title = "Toms Familie",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659203L,
+                            Body = "Mika steht jeden Morgen um sechs Uhr auf. Um sieben Uhr isst sie Brot und Eier. Um acht Uhr fährt sie mit dem Fahrrad zur Universität. Der Unterricht beginnt um neun Uhr. Um neunzehn Uhr isst sie zu Hause zu Abend. Um zweiundzwanzig Uhr geht sie schlafen.",
+                            Code = "routine-weekday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 2,
+                            Title = "Mikas Alltag",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659204L,
+                            Body = "Am Sonntag geht Mika um zehn Uhr in die Bibliothek. Sie leiht einen Roman aus. Um zwölf Uhr trifft sie ihre Freundin Anna. Die beiden essen ihr mitgebrachtes Mittagessen im Park. Am Nachmittag gehen sie zusammen spazieren. Um siebzehn Uhr fährt Mika mit dem Bus nach Hause.",
+                            Code = "routine-sunday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 3,
+                            Title = "Ein Sonntag mit einer Freundin",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659205L,
+                            Body = "Am Samstag geht Mika in den Obstladen. Ein Apfel kostet zwei Euro. Mika kauft drei Äpfel. Eine Banane kostet einen Euro und sie kauft zwei Bananen. Alles zusammen kostet acht Euro. Sie bezahlt bar mit zehn Euro und bekommt zwei Euro zurück.",
+                            Code = "shopping-fruit",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 4,
+                            Title = "Im Obstladen",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659206L,
+                            Body = "Mika und Tom gehen in ein Café. Mika bestellt einen Kaffee für drei Euro. Tom bestellt einen Tee für zwei Euro. Sie teilen sich ein Stück Kuchen für vier Euro. Zusammen kostet die Bestellung neun Euro. Mika bezahlt mit Karte.",
+                            Code = "shopping-cafe",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 5,
+                            Title = "Eine Bestellung im Café",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659207L,
+                            Body = "Linh nimmt jeden Morgen den Bus um acht Uhr zehn. Die Fahrt von zu Hause zur Universität dauert zwanzig Minuten. Sie kommt um acht Uhr dreißig an. Die erste Unterrichtsstunde beginnt um neun Uhr. Um fünfzehn Uhr endet der Unterricht. Linh fährt mit dem Bus um sechzehn Uhr nach Hause.",
+                            Code = "travel-bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 6,
+                            Title = "Linhs Weg zur Schule",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659208L,
+                            Body = "Am Samstag machen Mika und Anna einen Ausflug mit dem Zug. Der Zug fährt um neun Uhr fünfzehn ab. Sie kommen um elf Uhr in der Stadt an. Eine Hin- und Rückfahrkarte kostet zwanzig Euro pro Person. Um vierzehn Uhr besuchen sie das Museum. Das Museum schließt um siebzehn Uhr.",
+                            Code = "travel-train-day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 7,
+                            Title = "Ein Ausflug mit dem Zug",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659209L,
+                            Body = "Aya arbeitet in einem Blumenladen. Sie arbeitet von Montag bis Freitag. Ihre Arbeit beginnt um neun Uhr und endet um siebzehn Uhr. Ab zwölf Uhr hat sie eine Stunde Mittagspause. Aya gießt jeden Tag die Blumen. Sie beantwortet auch Anrufe von Kunden.",
+                            Code = "work-flower-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 8,
+                            Title = "Ayas Arbeit im Blumenladen",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659210L,
+                            Body = "Ken lernt vormittags in der Schule. Dienstags und donnerstags arbeitet er nebenbei in einem Café. Seine Schicht dauert von sechzehn bis zwanzig Uhr. Zuerst putzt er die Tische. Danach nimmt er die Bestellungen der Gäste auf. Bei Fragen hilft ihm die Chefin Sara.",
+                            Code = "work-cafe-shift",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            SortOrder = 9,
+                            Title = "Kens Nebenjob",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464897L,
+                            Body = "私はミカです。23歳で、ベトナムから来ました。今はベルリンに住んでいます。大学で勉強しています。姉と二人で住んでいます。週末は料理をするのが好きです。",
+                            Code = "introductions-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 0,
+                            Title = "ミカの自己紹介",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464898L,
+                            Body = "トムの家族は四人です。父は料理人で、母は先生です。弟は12歳です。トムと弟は同じ学校に通っています。家では白い猫を一匹飼っています。土曜日は家族で公園へ行きます。",
+                            Code = "introductions-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 1,
+                            Title = "トムの家族",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464899L,
+                            Body = "ミカは毎朝六時に起きます。七時にパンと卵を食べます。八時に自転車で大学へ行きます。授業は九時に始まります。夜七時に家で晩ご飯を食べます。十時に寝ます。",
+                            Code = "routine-weekday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 2,
+                            Title = "ミカの平日",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464900L,
+                            Body = "日曜日、ミカは十時に図書館へ行きます。小説を一冊借ります。十二時に友達のアンナに会います。二人は公園でお弁当を食べます。午後は一緒に散歩します。ミカは五時にバスで家へ帰ります。",
+                            Code = "routine-sunday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 3,
+                            Title = "日曜日の予定",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464901L,
+                            Body = "ミカは土曜日に果物屋へ行きます。りんごは一個二ユーロです。ミカはりんごを三個買います。バナナは一本一ユーロで、二本買います。全部で八ユーロです。十ユーロを現金で払い、おつりを二ユーロもらいます。",
+                            Code = "shopping-fruit",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 4,
+                            Title = "果物の買い物",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464902L,
+                            Body = "ミカとトムはカフェに入ります。ミカは三ユーロのコーヒーを注文します。トムは二ユーロの紅茶を注文します。二人は四ユーロのケーキを一つ分けて食べます。全部で九ユーロです。ミカがカードで払います。",
+                            Code = "shopping-cafe",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 5,
+                            Title = "カフェでの注文",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464903L,
+                            Body = "リンは毎朝八時十分のバスに乗ります。家から大学まで二十分かかります。八時半に大学に着きます。最初の授業は九時に始まります。午後三時に授業が終わります。リンは四時のバスで帰ります。",
+                            Code = "travel-bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 6,
+                            Title = "リンの通学",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464904L,
+                            Body = "土曜日、ミカとアンナは電車で旅行します。電車は九時十五分に出発します。十一時に町に着きます。往復切符は一人二十ユーロです。二人は二時に博物館を見学します。博物館は五時に閉まります。",
+                            Code = "travel-train-day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 7,
+                            Title = "土曜日の電車旅行",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464905L,
+                            Body = "アヤは花屋で働いています。月曜日から金曜日まで仕事をします。朝九時に仕事を始め、午後五時に終わります。十二時から一時間、昼休みがあります。アヤは毎日花に水をやります。お客さんからの電話にも出ます。",
+                            Code = "work-flower-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 8,
+                            Title = "アヤの花屋の仕事",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464906L,
+                            Body = "ケンは午前中、学校で勉強しています。火曜日と木曜日はカフェでアルバイトをします。仕事は午後四時から八時までです。最初にテーブルを掃除します。その後、お客さんの注文を聞きます。分からないことは店長のサラに聞きます。",
+                            Code = "work-cafe-shift",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            SortOrder = 9,
+                            Title = "ケンのアルバイト",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingPassageTranslation", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(12000)
+                        .HasColumnType("character varying(12000)")
+                        .HasColumnName("body");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Locale")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("locale");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<long>("PassageVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("passage_version");
+
+                    b.Property<long>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReadingPassageId", "Locale")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_passage_translations_passage_locale");
+
+                    b.ToTable("reading_passage_translations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_passage_translations_ids", "id > 0 AND reading_passage_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_passage_translations_locale", "locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_reading_passage_translations_text", "title ~ '[^[:space:]]' AND body ~ '[^[:space:]]' AND (notes IS NULL OR notes ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_reading_passage_translations_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_passage_translations_versions", "version > 0 AND passage_version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640164659300L,
+                            Body = "Tôi tên là Mika và 23 tuổi. Tôi đến từ Việt Nam. Hiện tôi sống ở Berlin. Tôi học tại một trường đại học. Tôi sống cùng chị gái. Cuối tuần tôi thích nấu ăn.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "姉 là chị gái của người nói. Trong tiếng Đức, studieren dùng cho việc học ở đại học.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659201L,
+                            Title = "Mika giới thiệu bản thân",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659301L,
+                            Body = "My name is Mika and I am 23 years old. I come from Vietnam. I now live in Berlin. I study at a university. I live with my older sister. I enjoy cooking on weekends.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "姉 means the speaker’s older sister. German studieren refers to studying at university.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659201L,
+                            Title = "Mika introduces herself",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659302L,
+                            Body = "Gia đình Tom có bốn người. Bố là đầu bếp và mẹ là giáo viên. Em trai của Tom 12 tuổi. Tom và em học cùng trường. Gia đình nuôi một con mèo trắng. Vào thứ Bảy, cả nhà cùng đi công viên.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "四人 là bốn người. 同じ và dieselbe đều mang nghĩa cùng một.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659202L,
+                            Title = "Gia đình của Tom",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659303L,
+                            Body = "Tom’s family has four people. His father is a cook and his mother is a teacher. His younger brother is twelve. Tom and his brother attend the same school. The family has a white cat. On Saturdays they go to the park together.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "四人 means four people. 同じ and dieselbe both express the idea of the same one.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659202L,
+                            Title = "Tom’s family",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659304L,
+                            Body = "Mỗi sáng Mika thức dậy lúc 6 giờ. Lúc 7 giờ cô ăn bánh mì và trứng. Lúc 8 giờ cô đạp xe tới đại học. Giờ học bắt đầu lúc 9 giờ. Cô ăn tối ở nhà lúc 19 giờ. Cô đi ngủ lúc 22 giờ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "夜七時 tương ứng 19 giờ. aufstehen là động từ tách trong tiếng Đức.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659203L,
+                            Title = "Ngày thường của Mika",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659305L,
+                            Body = "Mika gets up at six every morning. At seven she eats bread and eggs. At eight she cycles to university. Classes begin at nine. She eats dinner at home at nineteen hundred. She goes to bed at twenty-two hundred.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "夜七時 means 7 p.m. German aufstehen is a separable verb.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659203L,
+                            Title = "Mika’s weekday",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659306L,
+                            Body = "Chủ nhật, Mika đến thư viện lúc 10 giờ. Cô mượn một cuốn tiểu thuyết. Lúc 12 giờ cô gặp bạn Anna. Hai người ăn phần cơm mang theo trong công viên. Buổi chiều họ cùng đi dạo. Lúc 17 giờ Mika về nhà bằng xe buýt.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "借ります và ausleihen trong đoạn này là mượn sách. お弁当 là phần ăn chuẩn bị sẵn.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659204L,
+                            Title = "Kế hoạch ngày Chủ nhật",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659307L,
+                            Body = "On Sunday Mika goes to the library at ten. She borrows a novel. At twelve she meets her friend Anna. They eat their packed lunches in the park. In the afternoon they go for a walk together. At seventeen hundred Mika takes the bus home.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "借ります and ausleihen refer to borrowing a book here. お弁当 is a prepared packed meal.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659204L,
+                            Title = "Plans for Sunday",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659308L,
+                            Body = "Thứ Bảy Mika đến cửa hàng trái cây. Một quả táo giá 2 euro. Cô mua ba quả táo. Một quả chuối giá 1 euro và cô mua hai quả. Tổng giá là 8 euro. Cô trả tiền mặt 10 euro và nhận lại 2 euro.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "個 dùng đếm đồ vật nhỏ, 本 dùng đếm vật dài như chuối. Giá tiền là số liệu của tình huống giả định.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659205L,
+                            Title = "Mua trái cây",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659309L,
+                            Body = "On Saturday Mika visits a fruit shop. One apple costs two euros. She buys three apples. One banana costs one euro and she buys two. The total is eight euros. She pays ten euros in cash and receives two euros in change.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "個 counts small objects and 本 counts long objects such as bananas. The prices belong to this fictional situation.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659205L,
+                            Title = "Shopping for fruit",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659310L,
+                            Body = "Mika và Tom vào một quán cà phê. Mika gọi cà phê giá 3 euro. Tom gọi trà giá 2 euro. Họ chia nhau một miếng bánh giá 4 euro. Tổng hóa đơn là 9 euro. Mika thanh toán bằng thẻ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "注文します và bestellen nghĩa là gọi món. teilen sich diễn tả cùng chia sẻ một món.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659206L,
+                            Title = "Gọi món ở quán cà phê",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659311L,
+                            Body = "Mika and Tom go to a café. Mika orders a coffee for three euros. Tom orders a tea for two euros. They share one piece of cake costing four euros. The total bill is nine euros. Mika pays by card.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "注文します and bestellen mean to order. teilen sich describes sharing one item.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659206L,
+                            Title = "Ordering at a café",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659312L,
+                            Body = "Mỗi sáng Linh bắt xe buýt lúc 8 giờ 10. Quãng đường từ nhà đến đại học mất 20 phút. Cô đến nơi lúc 8 giờ 30. Tiết học đầu tiên bắt đầu lúc 9 giờ. Buổi học kết thúc lúc 15 giờ. Linh về nhà bằng chuyến xe buýt lúc 16 giờ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "かかります và dauern dùng để nói thời gian cần cho một hoạt động. 着きます nghĩa là đến nơi.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659207L,
+                            Title = "Đường đi học của Linh",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659313L,
+                            Body = "Every morning Linh takes the bus at eight ten. The journey from home to university takes twenty minutes. She arrives at eight thirty. Her first class starts at nine. Classes end at fifteen hundred. Linh takes the bus home at sixteen hundred.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "かかります and dauern describe how long an activity takes. 着きます means to arrive.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659207L,
+                            Title = "Linh’s journey to school",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659314L,
+                            Body = "Thứ Bảy Mika và Anna đi chơi bằng tàu. Tàu khởi hành lúc 9 giờ 15. Họ đến thị trấn lúc 11 giờ. Vé khứ hồi giá 20 euro một người. Lúc 14 giờ họ tham quan bảo tàng. Bảo tàng đóng cửa lúc 17 giờ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "往復切符 và Hin- und Rückfahrkarte đều là vé khứ hồi. 出発します nghĩa là khởi hành.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659208L,
+                            Title = "Chuyến đi tàu ngày thứ Bảy",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659315L,
+                            Body = "On Saturday Mika and Anna take a train trip. The train leaves at nine fifteen. They arrive in town at eleven. A return ticket costs twenty euros per person. At fourteen hundred they visit the museum. The museum closes at seventeen hundred.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "往復切符 and Hin- und Rückfahrkarte both mean a return ticket. 出発します means to depart.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659208L,
+                            Title = "A Saturday train trip",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659316L,
+                            Body = "Aya làm việc ở một tiệm hoa. Cô làm từ thứ Hai đến thứ Sáu. Công việc bắt đầu lúc 9 giờ và kết thúc lúc 17 giờ. Cô nghỉ trưa một giờ từ 12 giờ. Mỗi ngày Aya tưới hoa. Cô cũng trả lời điện thoại của khách.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "から…まで và von…bis diễn tả khoảng thời gian. 昼休み và Mittagspause là giờ nghỉ trưa.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659209L,
+                            Title = "Công việc ở tiệm hoa của Aya",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659317L,
+                            Body = "Aya works in a flower shop from Monday to Friday. Her work starts at nine and ends at seventeen hundred. She has a one-hour lunch break starting at twelve. Aya waters the flowers every day. She also answers customers’ phone calls.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "から…まで and von…bis describe a time range. 昼休み and Mittagspause mean a lunch break.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659209L,
+                            Title = "Aya’s work at a flower shop",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659318L,
+                            Body = "Buổi sáng Ken học ở trường. Thứ Ba và thứ Năm anh làm thêm tại quán cà phê. Ca làm kéo dài từ 16 đến 20 giờ. Đầu tiên anh lau bàn. Sau đó anh nhận yêu cầu gọi món của khách. Khi có điều chưa rõ, anh hỏi quản lý Sara.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "最初に và zuerst đánh dấu việc làm trước tiên. アルバイト và Nebenjob là việc làm thêm.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659210L,
+                            Title = "Công việc làm thêm của Ken",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659319L,
+                            Body = "Ken studies at school in the morning. On Tuesdays and Thursdays he has a part-time job at a café. His shift runs from sixteen hundred to twenty hundred. First he cleans the tables. Then he takes customers’ orders. When he has a question, his manager Sara helps him.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "最初に and zuerst introduce the first task. アルバイト and Nebenjob refer to a part-time or secondary job.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640164659210L,
+                            Title = "Ken’s part-time job",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464996L,
+                            Body = "Tôi tên là Mika và 23 tuổi. Tôi đến từ Việt Nam. Hiện tôi sống ở Berlin. Tôi học tại một trường đại học. Tôi sống cùng chị gái. Cuối tuần tôi thích nấu ăn.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "姉 là chị gái của người nói. Trong tiếng Đức, studieren dùng cho việc học ở đại học.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464897L,
+                            Title = "Mika giới thiệu bản thân",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464997L,
+                            Body = "My name is Mika and I am 23 years old. I come from Vietnam. I now live in Berlin. I study at a university. I live with my older sister. I enjoy cooking on weekends.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "姉 means the speaker’s older sister. German studieren refers to studying at university.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464897L,
+                            Title = "Mika introduces herself",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464998L,
+                            Body = "Gia đình Tom có bốn người. Bố là đầu bếp và mẹ là giáo viên. Em trai của Tom 12 tuổi. Tom và em học cùng trường. Gia đình nuôi một con mèo trắng. Vào thứ Bảy, cả nhà cùng đi công viên.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "四人 là bốn người. 同じ và dieselbe đều mang nghĩa cùng một.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464898L,
+                            Title = "Gia đình của Tom",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160464999L,
+                            Body = "Tom’s family has four people. His father is a cook and his mother is a teacher. His younger brother is twelve. Tom and his brother attend the same school. The family has a white cat. On Saturdays they go to the park together.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "四人 means four people. 同じ and dieselbe both express the idea of the same one.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464898L,
+                            Title = "Tom’s family",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465000L,
+                            Body = "Mỗi sáng Mika thức dậy lúc 6 giờ. Lúc 7 giờ cô ăn bánh mì và trứng. Lúc 8 giờ cô đạp xe tới đại học. Giờ học bắt đầu lúc 9 giờ. Cô ăn tối ở nhà lúc 19 giờ. Cô đi ngủ lúc 22 giờ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "夜七時 tương ứng 19 giờ. aufstehen là động từ tách trong tiếng Đức.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464899L,
+                            Title = "Ngày thường của Mika",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465001L,
+                            Body = "Mika gets up at six every morning. At seven she eats bread and eggs. At eight she cycles to university. Classes begin at nine. She eats dinner at home at nineteen hundred. She goes to bed at twenty-two hundred.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "夜七時 means 7 p.m. German aufstehen is a separable verb.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464899L,
+                            Title = "Mika’s weekday",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465002L,
+                            Body = "Chủ nhật, Mika đến thư viện lúc 10 giờ. Cô mượn một cuốn tiểu thuyết. Lúc 12 giờ cô gặp bạn Anna. Hai người ăn phần cơm mang theo trong công viên. Buổi chiều họ cùng đi dạo. Lúc 17 giờ Mika về nhà bằng xe buýt.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "借ります và ausleihen trong đoạn này là mượn sách. お弁当 là phần ăn chuẩn bị sẵn.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464900L,
+                            Title = "Kế hoạch ngày Chủ nhật",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465003L,
+                            Body = "On Sunday Mika goes to the library at ten. She borrows a novel. At twelve she meets her friend Anna. They eat their packed lunches in the park. In the afternoon they go for a walk together. At seventeen hundred Mika takes the bus home.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "借ります and ausleihen refer to borrowing a book here. お弁当 is a prepared packed meal.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464900L,
+                            Title = "Plans for Sunday",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465004L,
+                            Body = "Thứ Bảy Mika đến cửa hàng trái cây. Một quả táo giá 2 euro. Cô mua ba quả táo. Một quả chuối giá 1 euro và cô mua hai quả. Tổng giá là 8 euro. Cô trả tiền mặt 10 euro và nhận lại 2 euro.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "個 dùng đếm đồ vật nhỏ, 本 dùng đếm vật dài như chuối. Giá tiền là số liệu của tình huống giả định.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464901L,
+                            Title = "Mua trái cây",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465005L,
+                            Body = "On Saturday Mika visits a fruit shop. One apple costs two euros. She buys three apples. One banana costs one euro and she buys two. The total is eight euros. She pays ten euros in cash and receives two euros in change.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "個 counts small objects and 本 counts long objects such as bananas. The prices belong to this fictional situation.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464901L,
+                            Title = "Shopping for fruit",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465006L,
+                            Body = "Mika và Tom vào một quán cà phê. Mika gọi cà phê giá 3 euro. Tom gọi trà giá 2 euro. Họ chia nhau một miếng bánh giá 4 euro. Tổng hóa đơn là 9 euro. Mika thanh toán bằng thẻ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "注文します và bestellen nghĩa là gọi món. teilen sich diễn tả cùng chia sẻ một món.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464902L,
+                            Title = "Gọi món ở quán cà phê",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465007L,
+                            Body = "Mika and Tom go to a café. Mika orders a coffee for three euros. Tom orders a tea for two euros. They share one piece of cake costing four euros. The total bill is nine euros. Mika pays by card.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "注文します and bestellen mean to order. teilen sich describes sharing one item.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464902L,
+                            Title = "Ordering at a café",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465008L,
+                            Body = "Mỗi sáng Linh bắt xe buýt lúc 8 giờ 10. Quãng đường từ nhà đến đại học mất 20 phút. Cô đến nơi lúc 8 giờ 30. Tiết học đầu tiên bắt đầu lúc 9 giờ. Buổi học kết thúc lúc 15 giờ. Linh về nhà bằng chuyến xe buýt lúc 16 giờ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "かかります và dauern dùng để nói thời gian cần cho một hoạt động. 着きます nghĩa là đến nơi.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464903L,
+                            Title = "Đường đi học của Linh",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465009L,
+                            Body = "Every morning Linh takes the bus at eight ten. The journey from home to university takes twenty minutes. She arrives at eight thirty. Her first class starts at nine. Classes end at fifteen hundred. Linh takes the bus home at sixteen hundred.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "かかります and dauern describe how long an activity takes. 着きます means to arrive.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464903L,
+                            Title = "Linh’s journey to school",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465010L,
+                            Body = "Thứ Bảy Mika và Anna đi chơi bằng tàu. Tàu khởi hành lúc 9 giờ 15. Họ đến thị trấn lúc 11 giờ. Vé khứ hồi giá 20 euro một người. Lúc 14 giờ họ tham quan bảo tàng. Bảo tàng đóng cửa lúc 17 giờ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "往復切符 và Hin- und Rückfahrkarte đều là vé khứ hồi. 出発します nghĩa là khởi hành.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464904L,
+                            Title = "Chuyến đi tàu ngày thứ Bảy",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465011L,
+                            Body = "On Saturday Mika and Anna take a train trip. The train leaves at nine fifteen. They arrive in town at eleven. A return ticket costs twenty euros per person. At fourteen hundred they visit the museum. The museum closes at seventeen hundred.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "往復切符 and Hin- und Rückfahrkarte both mean a return ticket. 出発します means to depart.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464904L,
+                            Title = "A Saturday train trip",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465012L,
+                            Body = "Aya làm việc ở một tiệm hoa. Cô làm từ thứ Hai đến thứ Sáu. Công việc bắt đầu lúc 9 giờ và kết thúc lúc 17 giờ. Cô nghỉ trưa một giờ từ 12 giờ. Mỗi ngày Aya tưới hoa. Cô cũng trả lời điện thoại của khách.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "から…まで và von…bis diễn tả khoảng thời gian. 昼休み và Mittagspause là giờ nghỉ trưa.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464905L,
+                            Title = "Công việc ở tiệm hoa của Aya",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465013L,
+                            Body = "Aya works in a flower shop from Monday to Friday. Her work starts at nine and ends at seventeen hundred. She has a one-hour lunch break starting at twelve. Aya waters the flowers every day. She also answers customers’ phone calls.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "から…まで and von…bis describe a time range. 昼休み and Mittagspause mean a lunch break.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464905L,
+                            Title = "Aya’s work at a flower shop",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465014L,
+                            Body = "Buổi sáng Ken học ở trường. Thứ Ba và thứ Năm anh làm thêm tại quán cà phê. Ca làm kéo dài từ 16 đến 20 giờ. Đầu tiên anh lau bàn. Sau đó anh nhận yêu cầu gọi món của khách. Khi có điều chưa rõ, anh hỏi quản lý Sara.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "vi",
+                            Notes = "最初に và zuerst đánh dấu việc làm trước tiên. アルバイト và Nebenjob là việc làm thêm.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464906L,
+                            Title = "Công việc làm thêm của Ken",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465015L,
+                            Body = "Ken studies at school in the morning. On Tuesdays and Thursdays he has a part-time job at a café. His shift runs from sixteen hundred to twenty hundred. First he cleans the tables. Then he takes customers’ orders. When he has a question, his manager Sara helps him.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Locale = "en",
+                            Notes = "最初に and zuerst introduce the first task. アルバイト and Nebenjob refer to a part-time or secondary job.",
+                            PassageVersion = 1L,
+                            ReadingPassageId = 1563703640160464906L,
+                            Title = "Ken’s part-time job",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingQuestion", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<int>("CorrectOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("correct_option_index");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_published");
+
+                    b.PrimitiveCollection<string[]>("Options")
+                        .IsRequired()
+                        .HasColumnType("character varying(250)[]")
+                        .HasColumnName("options");
+
+                    b.Property<long>("PassageVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("passage_version");
+
+                    b.Property<string>("Prompt")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("prompt");
+
+                    b.Property<long>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReadingPassageId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_questions_passage_code");
+
+                    b.HasIndex("ReadingPassageId", "SortOrder", "Id")
+                        .HasDatabaseName("ix_reading_questions_passage_order_id");
+
+                    b.ToTable("reading_questions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_questions_answer", "correct_option_index >= 0 AND correct_option_index < cardinality(options)");
+
+                            t.HasCheckConstraint("ck_reading_questions_code", "code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_reading_questions_ids", "id > 0 AND reading_passage_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_questions_options_distinct", "options[1] <> options[2]\nAND (cardinality(options) < 3 OR (options[1] <> options[3] AND options[2] <> options[3]))\nAND (cardinality(options) < 4 OR (options[1] <> options[4] AND options[2] <> options[4] AND options[3] <> options[4]))");
+
+                            t.HasCheckConstraint("ck_reading_questions_options_shape", "CASE WHEN array_ndims(options) = 1 AND array_lower(options, 1) = 1\n    THEN cardinality(options) BETWEEN 2 AND 4 AND array_position(options, NULL) IS NULL\n    ELSE FALSE END");
+
+                            t.HasCheckConstraint("ck_reading_questions_options_text", "options[1] ~ '[^[:space:]]' AND options[2] ~ '[^[:space:]]'\nAND (cardinality(options) < 3 OR options[3] ~ '[^[:space:]]')\nAND (cardinality(options) < 4 OR options[4] ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_reading_questions_order", "sort_order >= 0");
+
+                            t.HasCheckConstraint("ck_reading_questions_prompt", "prompt ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_reading_questions_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_questions_versions", "version > 0 AND passage_version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640164659600L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "23 Jahre", "20 Jahre", "25 Jahre", "30 Jahre" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie alt ist Mika?",
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659601L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Frankreich", "Vietnam", "Japan", "Deutschland" },
+                            PassageVersion = 1L,
+                            Prompt = "Aus welchem Land kommt Mika?",
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659602L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Hanoi", "Paris", "Berlin", "Tokio" },
+                            PassageVersion = 1L,
+                            Prompt = "Wo wohnt Mika jetzt?",
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659603L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Mit ihrem jüngeren Bruder", "Mit ihrem Vater", "Mit einer Freundin", "Mit ihrer älteren Schwester" },
+                            PassageVersion = 1L,
+                            Prompt = "Mit wem wohnt Mika zusammen?",
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659604L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Kochen", "Schwimmen", "Filme sehen", "Laufen" },
+                            PassageVersion = 1L,
+                            Prompt = "Was macht Mika am Wochenende gern?",
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659610L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Sechs", "Vier", "Drei", "Fünf" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viele Personen hat Toms Familie?",
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659611L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Ärztin", "Verkäuferin", "Lehrerin", "Köchin" },
+                            PassageVersion = 1L,
+                            Prompt = "Was ist Toms Mutter von Beruf?",
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659612L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Zehn Jahre", "Vierzehn Jahre", "Sechzehn Jahre", "Zwölf Jahre" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie alt ist Toms jüngerer Bruder?",
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659613L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Eine weiße Katze", "Einen schwarzen Hund", "Einen weißen Vogel", "Ein braunes Pferd" },
+                            PassageVersion = 1L,
+                            Prompt = "Welches Haustier hat die Familie?",
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659614L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Zum Bahnhof", "In den Park", "Ins Kino", "In die Bibliothek" },
+                            PassageVersion = 1L,
+                            Prompt = "Wohin geht die Familie samstags?",
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659620L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um acht Uhr", "Um neun Uhr", "Um sechs Uhr", "Um sieben Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann steht Mika auf?",
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659621L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Reis und Fisch", "Nur Obst", "Suppe", "Brot und Eier" },
+                            PassageVersion = 1L,
+                            Prompt = "Was isst Mika zum Frühstück?",
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659622L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Mit dem Fahrrad", "Mit dem Bus", "Mit dem Zug", "Mit dem Auto" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie fährt Mika zur Universität?",
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659623L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um acht Uhr", "Um neun Uhr", "Um sechs Uhr", "Um sieben Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann beginnt der Unterricht?",
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659624L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Im Restaurant", "Im Park", "Zu Hause", "An der Universität" },
+                            PassageVersion = 1L,
+                            Prompt = "Wo isst Mika zu Abend?",
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659630L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Am Montag", "Am Freitag", "Am Samstag", "Am Sonntag" },
+                            PassageVersion = 1L,
+                            Prompt = "An welchem Tag geht Mika in die Bibliothek?",
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659631L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Einen Roman", "Ein Wörterbuch", "Eine Zeitschrift", "Eine Karte" },
+                            PassageVersion = 1L,
+                            Prompt = "Was leiht Mika aus?",
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659632L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Tom", "Anna", "Ihre Schwester", "Ihre Lehrerin" },
+                            PassageVersion = 1L,
+                            Prompt = "Wen trifft Mika um zwölf Uhr?",
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659633L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Am Bahnhof", "Im Restaurant", "Im Park", "In der Bibliothek" },
+                            PassageVersion = 1L,
+                            Prompt = "Wo essen die beiden zu Mittag?",
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659634L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Mit dem Fahrrad", "Mit dem Zug", "Mit dem Taxi", "Mit dem Bus" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie fährt Mika nach Hause?",
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659640L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Zwei Euro", "Ein Euro", "Drei Euro", "Acht Euro" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viel kostet ein Apfel?",
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659641L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Fünf", "Drei", "Zwei", "Vier" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viele Äpfel kauft Mika?",
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659642L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Drei", "Vier", "Zwei", "Eine" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viele Bananen kauft Mika?",
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659643L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Sechs Euro", "Zehn Euro", "Zwölf Euro", "Acht Euro" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viel kostet alles zusammen?",
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659644L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Zwei Euro", "Ein Euro", "Drei Euro", "Vier Euro" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viel Geld bekommt Mika zurück?",
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659650L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Saft", "Kaffee", "Tee", "Wasser" },
+                            PassageVersion = 1L,
+                            Prompt = "Welches Getränk bestellt Mika?",
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659651L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Vier Euro", "Neun Euro", "Zwei Euro", "Drei Euro" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viel kostet Toms Tee?",
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659652L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Zwei Stücke", "Drei Stücke", "Vier Stücke", "Ein Stück" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viele Stücke Kuchen bestellen die beiden?",
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659653L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Neun Euro", "Fünf Euro", "Sieben Euro", "Zwölf Euro" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viel kostet die gesamte Bestellung?",
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659654L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Sie bezahlt noch nicht", "Mit Karte", "Bar", "Mit einem Gutschein" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie bezahlt Mika?",
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659660L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um neun Uhr", "Um sieben Uhr fünfzig", "Um acht Uhr zehn", "Um acht Uhr dreißig" },
+                            PassageVersion = 1L,
+                            Prompt = "Um wie viel Uhr nimmt Linh morgens den Bus?",
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659661L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Zehn Minuten", "Dreißig Minuten", "Eine Stunde", "Zwanzig Minuten" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie lange dauert die Fahrt zur Universität?",
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659662L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um acht Uhr dreißig", "Um acht Uhr zehn", "Um neun Uhr", "Um neun Uhr dreißig" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann kommt Linh an der Universität an?",
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659663L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um siebzehn Uhr", "Um fünfzehn Uhr", "Um vierzehn Uhr", "Um sechzehn Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann endet Linhs Unterricht?",
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659664L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Den Bus um siebzehn Uhr", "Den Bus um achtzehn Uhr", "Den Bus um sechzehn Uhr", "Den Bus um fünfzehn Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Welchen Bus nimmt Linh nach Hause?",
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659670L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Mit dem Bus", "Mit dem Auto", "Mit dem Flugzeug", "Mit dem Zug" },
+                            PassageVersion = 1L,
+                            Prompt = "Mit welchem Verkehrsmittel reisen Mika und Anna?",
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659671L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um neun Uhr fünfzehn", "Um neun Uhr dreißig", "Um zehn Uhr", "Um elf Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann fährt der Zug ab?",
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659672L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Vierzig Euro", "Zwanzig Euro", "Zehn Euro", "Dreißig Euro" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie viel kostet eine Hin- und Rückfahrkarte pro Person?",
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659673L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um fünfzehn Uhr", "Um siebzehn Uhr", "Um vierzehn Uhr", "Um elf Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann besuchen die beiden das Museum?",
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659674L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um vierzehn Uhr", "Um sechzehn Uhr", "Um achtzehn Uhr", "Um siebzehn Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann schließt das Museum?",
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659680L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "In einem Blumenladen", "In einer Bank", "In einem Krankenhaus", "In einer Schule" },
+                            PassageVersion = 1L,
+                            Prompt = "Wo arbeitet Aya?",
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659681L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Jeden Tag", "Von Montag bis Freitag", "Von Dienstag bis Samstag", "Samstags und sonntags" },
+                            PassageVersion = 1L,
+                            Prompt = "An welchen Tagen arbeitet Aya?",
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659682L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um zehn Uhr", "Um zwölf Uhr", "Um neun Uhr", "Um acht Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann beginnt Ayas Arbeit?",
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659683L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Dreißig Minuten", "Zwei Stunden", "Fünfzehn Minuten", "Eine Stunde" },
+                            PassageVersion = 1L,
+                            Prompt = "Wie lange dauert die Mittagspause?",
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659684L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Die Blumen", "Das Gemüse", "Die Bäume", "Den Rasen" },
+                            PassageVersion = 1L,
+                            Prompt = "Was gießt Aya jeden Tag?",
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659690L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Er schläft zu Hause", "Er lernt in der Schule", "Er arbeitet im Café", "Er geht einkaufen" },
+                            PassageVersion = 1L,
+                            Prompt = "Was macht Ken vormittags?",
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659691L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Freitags und samstags", "Samstags und sonntags", "Dienstags und donnerstags", "Montags und mittwochs" },
+                            PassageVersion = 1L,
+                            Prompt = "An welchen Tagen arbeitet Ken im Café?",
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659692L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Um sechzehn Uhr", "Um achtzehn Uhr", "Um zweiundzwanzig Uhr", "Um zwanzig Uhr" },
+                            PassageVersion = 1L,
+                            Prompt = "Wann endet Kens Schicht?",
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659693L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Er putzt die Tische", "Er nimmt Bestellungen auf", "Er kocht", "Er schließt das Café" },
+                            PassageVersion = 1L,
+                            Prompt = "Was macht Ken zuerst bei der Arbeit?",
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164659694L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "Die Gäste", "Die Chefin Sara", "Sein Freund Tom", "Seine Lehrerin" },
+                            PassageVersion = 1L,
+                            Prompt = "Wer hilft Ken bei Fragen?",
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465296L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "23歳", "20歳", "25歳", "30歳" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何歳ですか。",
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465297L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "フランス", "ベトナム", "日本", "ドイツ" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんはどこの国から来ましたか。",
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465298L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "ハノイ", "パリ", "ベルリン", "東京" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは今どこに住んでいますか。",
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465299L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "弟", "父", "友達", "姉" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは誰と住んでいますか。",
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465300L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "料理をすること", "泳ぐこと", "映画を見ること", "走ること" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは週末に何をするのが好きですか。",
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465306L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "六人", "四人", "三人", "五人" },
+                            PassageVersion = 1L,
+                            Prompt = "トムの家族は何人ですか。",
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465307L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "医者", "店員", "先生", "料理人" },
+                            PassageVersion = 1L,
+                            Prompt = "トムのお母さんの仕事は何ですか。",
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465308L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "10歳", "14歳", "16歳", "12歳" },
+                            PassageVersion = 1L,
+                            Prompt = "トムの弟は何歳ですか。",
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465309L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "白い猫", "黒い犬", "白い鳥", "茶色い馬" },
+                            PassageVersion = 1L,
+                            Prompt = "家族はどんな動物を飼っていますか。",
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465310L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "駅", "公園", "映画館", "図書館" },
+                            PassageVersion = 1L,
+                            Prompt = "家族は土曜日にどこへ行きますか。",
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465316L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "八時", "九時", "六時", "七時" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何時に起きますか。",
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465317L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "ご飯と魚", "果物だけ", "スープ", "パンと卵" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは朝ご飯に何を食べますか。",
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465318L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "自転車", "バス", "電車", "車" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何で大学へ行きますか。",
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465319L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "八時", "九時", "六時", "七時" },
+                            PassageVersion = 1L,
+                            Prompt = "授業は何時に始まりますか。",
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465320L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "レストラン", "公園", "家", "大学" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんはどこで晩ご飯を食べますか。",
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465326L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "月曜日", "金曜日", "土曜日", "日曜日" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何曜日に図書館へ行きますか。",
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465327L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "小説", "辞書", "雑誌", "地図" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何を借りますか。",
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465328L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "トム", "アンナ", "姉", "先生" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは十二時に誰に会いますか。",
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465329L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "駅", "レストラン", "公園", "図書館の中" },
+                            PassageVersion = 1L,
+                            Prompt = "二人はどこで昼ご飯を食べますか。",
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465330L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "自転車", "電車", "タクシー", "バス" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何で家へ帰りますか。",
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465336L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "二ユーロ", "一ユーロ", "三ユーロ", "八ユーロ" },
+                            PassageVersion = 1L,
+                            Prompt = "りんご一個はいくらですか。",
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465337L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "五個", "三個", "二個", "四個" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんはりんごを何個買いますか。",
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465338L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "三本", "四本", "二本", "一本" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんはバナナを何本買いますか。",
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465339L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "六ユーロ", "十ユーロ", "十二ユーロ", "八ユーロ" },
+                            PassageVersion = 1L,
+                            Prompt = "買い物は全部でいくらですか。",
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465340L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "二ユーロ", "一ユーロ", "三ユーロ", "四ユーロ" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんはおつりをいくらもらいますか。",
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465346L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "ジュース", "コーヒー", "紅茶", "水" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんは何を飲みますか。",
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465347L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "四ユーロ", "九ユーロ", "二ユーロ", "三ユーロ" },
+                            PassageVersion = 1L,
+                            Prompt = "トムさんの紅茶はいくらですか。",
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465348L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "二つ", "三つ", "四つ", "一つ" },
+                            PassageVersion = 1L,
+                            Prompt = "二人はケーキをいくつ注文しますか。",
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465349L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "九ユーロ", "五ユーロ", "七ユーロ", "十二ユーロ" },
+                            PassageVersion = 1L,
+                            Prompt = "全部でいくら払いますか。",
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465350L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "まだ払わない", "カードで", "現金で", "商品券で" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんはどうやって払いますか。",
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465356L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "九時", "七時五十分", "八時十分", "八時半" },
+                            PassageVersion = 1L,
+                            Prompt = "リンさんは朝何時のバスに乗りますか。",
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465357L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "十分", "三十分", "一時間", "二十分" },
+                            PassageVersion = 1L,
+                            Prompt = "大学までどのくらいかかりますか。",
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465358L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "八時半", "八時十分", "九時", "九時半" },
+                            PassageVersion = 1L,
+                            Prompt = "リンさんは何時に大学に着きますか。",
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465359L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "五時", "三時", "二時", "四時" },
+                            PassageVersion = 1L,
+                            Prompt = "授業は午後何時に終わりますか。",
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465360L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "五時", "六時", "四時", "三時" },
+                            PassageVersion = 1L,
+                            Prompt = "リンさんは何時のバスで帰りますか。",
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465366L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "バス", "車", "飛行機", "電車" },
+                            PassageVersion = 1L,
+                            Prompt = "ミカさんとアンナさんは何で旅行しますか。",
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465367L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "九時十五分", "九時半", "十時", "十一時" },
+                            PassageVersion = 1L,
+                            Prompt = "電車は何時に出発しますか。",
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465368L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "四十ユーロ", "二十ユーロ", "十ユーロ", "三十ユーロ" },
+                            PassageVersion = 1L,
+                            Prompt = "一人分の往復切符はいくらですか。",
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465369L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "午後三時", "午後五時", "午後二時", "午前十一時" },
+                            PassageVersion = 1L,
+                            Prompt = "二人は何時に博物館を見学しますか。",
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465370L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "午後二時", "午後四時", "午後六時", "午後五時" },
+                            PassageVersion = 1L,
+                            Prompt = "博物館は何時に閉まりますか。",
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465376L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "花屋", "銀行", "病院", "学校" },
+                            PassageVersion = 1L,
+                            Prompt = "アヤさんはどこで働いていますか。",
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465377L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "毎日", "月曜日から金曜日まで", "火曜日から土曜日まで", "土曜日と日曜日" },
+                            PassageVersion = 1L,
+                            Prompt = "アヤさんは何曜日から何曜日まで働きますか。",
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465378L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "朝十時", "正午", "朝九時", "朝八時" },
+                            PassageVersion = 1L,
+                            Prompt = "アヤさんは何時に仕事を始めますか。",
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465379L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "三十分", "二時間", "十五分", "一時間" },
+                            PassageVersion = 1L,
+                            Prompt = "昼休みは何時間ですか。",
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465380L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "花", "野菜", "木", "芝生" },
+                            PassageVersion = 1L,
+                            Prompt = "アヤさんは毎日何に水をやりますか。",
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465386L,
+                            Code = "question-1",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "家で寝る", "学校で勉強する", "カフェで働く", "買い物をする" },
+                            PassageVersion = 1L,
+                            Prompt = "ケンさんは午前中に何をしていますか。",
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465387L,
+                            Code = "question-2",
+                            CorrectOptionIndex = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "金曜日と土曜日", "土曜日と日曜日", "火曜日と木曜日", "月曜日と水曜日" },
+                            PassageVersion = 1L,
+                            Prompt = "ケンさんは何曜日にカフェで働きますか。",
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465388L,
+                            Code = "question-3",
+                            CorrectOptionIndex = 3,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "午後四時", "午後六時", "夜十時", "夜八時" },
+                            PassageVersion = 1L,
+                            Prompt = "ケンさんの仕事は何時に終わりますか。",
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465389L,
+                            Code = "question-4",
+                            CorrectOptionIndex = 0,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "テーブルを掃除する", "注文を聞く", "料理を作る", "店を閉める" },
+                            PassageVersion = 1L,
+                            Prompt = "ケンさんは仕事で最初に何をしますか。",
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465390L,
+                            Code = "question-5",
+                            CorrectOptionIndex = 1,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Options = new[] { "お客さん", "店長のサラ", "友達のトム", "先生" },
+                            PassageVersion = 1L,
+                            Prompt = "ケンさんは分からないことを誰に聞きますか。",
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingQuestionTranslation", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Explanation")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("explanation");
+
+                    b.Property<string>("Locale")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("locale");
+
+                    b.PrimitiveCollection<string[]>("Options")
+                        .IsRequired()
+                        .HasColumnType("character varying(250)[]")
+                        .HasColumnName("options");
+
+                    b.Property<string>("Prompt")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("prompt");
+
+                    b.Property<long>("QuestionVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("question_version");
+
+                    b.Property<long>("ReadingQuestionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_question_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReadingQuestionId", "Locale")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_question_translations_question_locale");
+
+                    b.ToTable("reading_question_translations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_question_translations_ids", "id > 0 AND reading_question_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_locale", "locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_options_distinct", "options[1] <> options[2]\nAND (cardinality(options) < 3 OR (options[1] <> options[3] AND options[2] <> options[3]))\nAND (cardinality(options) < 4 OR (options[1] <> options[4] AND options[2] <> options[4] AND options[3] <> options[4]))");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_options_shape", "CASE WHEN array_ndims(options) = 1 AND array_lower(options, 1) = 1\n    THEN cardinality(options) BETWEEN 2 AND 4 AND array_position(options, NULL) IS NULL\n    ELSE FALSE END");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_options_text", "options[1] ~ '[^[:space:]]' AND options[2] ~ '[^[:space:]]'\nAND (cardinality(options) < 3 OR options[3] ~ '[^[:space:]]')\nAND (cardinality(options) < 4 OR options[4] ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_text", "prompt ~ '[^[:space:]]' AND explanation ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_question_translations_versions", "version > 0 AND question_version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640164660200L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika nói mình 23 tuổi. “bin 23 Jahre alt.”",
+                            Locale = "vi",
+                            Options = new[] { "23 tuổi", "20 tuổi", "25 tuổi", "30 tuổi" },
+                            Prompt = "Mika bao nhiêu tuổi?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659600L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660201L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika states that she is 23 years old. “bin 23 Jahre alt.”",
+                            Locale = "en",
+                            Options = new[] { "23 years old", "20 years old", "25 years old", "30 years old" },
+                            Prompt = "How old is Mika?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659600L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660202L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Quê hương của Mika là Việt Nam. “Ich komme aus Vietnam.”",
+                            Locale = "vi",
+                            Options = new[] { "Pháp", "Việt Nam", "Nhật Bản", "Đức" },
+                            Prompt = "Mika đến từ nước nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659601L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660203L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika comes from Vietnam. “Ich komme aus Vietnam.”",
+                            Locale = "en",
+                            Options = new[] { "France", "Vietnam", "Japan", "Germany" },
+                            Prompt = "Which country does Mika come from?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659601L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660204L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Nơi ở hiện tại của Mika là Berlin. “Jetzt wohne ich in Berlin.”",
+                            Locale = "vi",
+                            Options = new[] { "Hà Nội", "Paris", "Berlin", "Tokyo" },
+                            Prompt = "Hiện Mika sống ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659602L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660205L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika currently lives in Berlin. “Jetzt wohne ich in Berlin.”",
+                            Locale = "en",
+                            Options = new[] { "Hanoi", "Paris", "Berlin", "Tokyo" },
+                            Prompt = "Where does Mika live now?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659602L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660206L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika sống cùng chị gái. “Ich wohne mit meiner älteren Schwester zusammen.”",
+                            Locale = "vi",
+                            Options = new[] { "Em trai", "Bố", "Một người bạn", "Chị gái" },
+                            Prompt = "Mika sống cùng ai?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659603L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660207L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika shares her home with her older sister. “Ich wohne mit meiner älteren Schwester zusammen.”",
+                            Locale = "en",
+                            Options = new[] { "Her younger brother", "Her father", "A friend", "Her older sister" },
+                            Prompt = "Who does Mika live with?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659603L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660208L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Hoạt động được nhắc đến là nấu ăn. “Am Wochenende koche ich gern.”",
+                            Locale = "vi",
+                            Options = new[] { "Nấu ăn", "Bơi", "Xem phim", "Chạy bộ" },
+                            Prompt = "Cuối tuần Mika thích làm gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659604L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660209L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cooking is the activity mentioned in the passage. “Am Wochenende koche ich gern.”",
+                            Locale = "en",
+                            Options = new[] { "Cooking", "Swimming", "Watching films", "Running" },
+                            Prompt = "What does Mika enjoy doing on weekends?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659604L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660220L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Gia đình có bốn người. “Toms Familie hat vier Personen.”",
+                            Locale = "vi",
+                            Options = new[] { "Sáu người", "Bốn người", "Ba người", "Năm người" },
+                            Prompt = "Gia đình Tom có mấy người?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659610L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660221L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "There are four people in the family. “Toms Familie hat vier Personen.”",
+                            Locale = "en",
+                            Options = new[] { "Six", "Four", "Three", "Five" },
+                            Prompt = "How many people are in Tom’s family?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659610L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660222L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mẹ của Tom là giáo viên, còn bố là đầu bếp. “seine Mutter ist Lehrerin.”",
+                            Locale = "vi",
+                            Options = new[] { "Bác sĩ", "Nhân viên bán hàng", "Giáo viên", "Đầu bếp" },
+                            Prompt = "Mẹ của Tom làm nghề gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659611L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660223L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Tom’s mother is a teacher and his father is a cook. “seine Mutter ist Lehrerin.”",
+                            Locale = "en",
+                            Options = new[] { "Doctor", "Shop assistant", "Teacher", "Cook" },
+                            Prompt = "What is Tom’s mother’s job?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659611L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660224L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Tuổi của em trai là 12. “Sein jüngerer Bruder ist zwölf Jahre alt.”",
+                            Locale = "vi",
+                            Options = new[] { "10 tuổi", "14 tuổi", "16 tuổi", "12 tuổi" },
+                            Prompt = "Em trai Tom bao nhiêu tuổi?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659612L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660225L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The younger brother is twelve. “Sein jüngerer Bruder ist zwölf Jahre alt.”",
+                            Locale = "en",
+                            Options = new[] { "Ten", "Fourteen", "Sixteen", "Twelve" },
+                            Prompt = "How old is Tom’s younger brother?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659612L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660226L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bài đọc mô tả một con mèo trắng. “Die Familie hat eine weiße Katze.”",
+                            Locale = "vi",
+                            Options = new[] { "Một con mèo trắng", "Một con chó đen", "Một con chim trắng", "Một con ngựa nâu" },
+                            Prompt = "Gia đình nuôi con vật nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659613L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660227L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The passage describes a white cat. “Die Familie hat eine weiße Katze.”",
+                            Locale = "en",
+                            Options = new[] { "A white cat", "A black dog", "A white bird", "A brown horse" },
+                            Prompt = "Which pet does the family have?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659613L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660228L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Hoạt động thứ Bảy là cùng đi công viên. “Samstags gehen alle zusammen in den Park.”",
+                            Locale = "vi",
+                            Options = new[] { "Nhà ga", "Công viên", "Rạp phim", "Thư viện" },
+                            Prompt = "Thứ Bảy gia đình đi đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659614L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660229L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They visit the park together on Saturdays. “Samstags gehen alle zusammen in den Park.”",
+                            Locale = "en",
+                            Options = new[] { "To the station", "To the park", "To the cinema", "To the library" },
+                            Prompt = "Where does the family go on Saturdays?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659614L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660240L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ thức dậy là 6 giờ, trước bữa sáng lúc 7 giờ. “um sechs Uhr auf.”",
+                            Locale = "vi",
+                            Options = new[] { "8 giờ", "9 giờ", "6 giờ", "7 giờ" },
+                            Prompt = "Mika thức dậy lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659620L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660241L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She gets up at six, before breakfast at seven. “um sechs Uhr auf.”",
+                            Locale = "en",
+                            Options = new[] { "At eight", "At nine", "At six", "At seven" },
+                            Prompt = "When does Mika get up?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659620L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660242L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bữa sáng gồm bánh mì và trứng. “Um sieben Uhr isst sie Brot und Eier.”",
+                            Locale = "vi",
+                            Options = new[] { "Cơm và cá", "Chỉ trái cây", "Súp", "Bánh mì và trứng" },
+                            Prompt = "Mika ăn gì vào bữa sáng?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659621L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660243L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Breakfast consists of bread and eggs. “Um sieben Uhr isst sie Brot und Eier.”",
+                            Locale = "en",
+                            Options = new[] { "Rice and fish", "Only fruit", "Soup", "Bread and eggs" },
+                            Prompt = "What does Mika eat for breakfast?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659621L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660244L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô đi học bằng xe đạp. “mit dem Fahrrad zur Universität.”",
+                            Locale = "vi",
+                            Options = new[] { "Xe đạp", "Xe buýt", "Tàu", "Ô tô" },
+                            Prompt = "Mika đến đại học bằng gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659622L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660245L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She cycles to university. “mit dem Fahrrad zur Universität.”",
+                            Locale = "en",
+                            Options = new[] { "By bicycle", "By bus", "By train", "By car" },
+                            Prompt = "How does Mika travel to university?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659622L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660246L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ học bắt đầu lúc 9 giờ, sau khi cô rời nhà lúc 8 giờ. “Der Unterricht beginnt um neun Uhr.”",
+                            Locale = "vi",
+                            Options = new[] { "8 giờ", "9 giờ", "6 giờ", "7 giờ" },
+                            Prompt = "Giờ học bắt đầu lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659623L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660247L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Classes begin at nine, after she leaves at eight. “Der Unterricht beginnt um neun Uhr.”",
+                            Locale = "en",
+                            Options = new[] { "At eight", "At nine", "At six", "At seven" },
+                            Prompt = "When do classes begin?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659623L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660248L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bữa tối diễn ra ở nhà. “isst sie zu Hause zu Abend.”",
+                            Locale = "vi",
+                            Options = new[] { "Trong nhà hàng", "Trong công viên", "Ở nhà", "Tại đại học" },
+                            Prompt = "Mika ăn tối ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659624L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660249L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She eats dinner at home. “isst sie zu Hause zu Abend.”",
+                            Locale = "en",
+                            Options = new[] { "At a restaurant", "In the park", "At home", "At university" },
+                            Prompt = "Where does Mika eat dinner?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659624L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660260L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Ngày được nhắc đến là Chủ nhật. “Am Sonntag geht Mika um zehn Uhr in die Bibliothek.”",
+                            Locale = "vi",
+                            Options = new[] { "Thứ Hai", "Thứ Sáu", "Thứ Bảy", "Chủ nhật" },
+                            Prompt = "Mika đến thư viện vào thứ mấy?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659630L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660261L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The passage takes place on Sunday. “Am Sonntag geht Mika um zehn Uhr in die Bibliothek.”",
+                            Locale = "en",
+                            Options = new[] { "Monday", "Friday", "Saturday", "Sunday" },
+                            Prompt = "On which day does Mika visit the library?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659630L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660262L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô mượn một cuốn tiểu thuyết. “Sie leiht einen Roman aus.”",
+                            Locale = "vi",
+                            Options = new[] { "Một cuốn tiểu thuyết", "Một cuốn từ điển", "Một tạp chí", "Một bản đồ" },
+                            Prompt = "Mika mượn thứ gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659631L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660263L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She borrows one novel. “Sie leiht einen Roman aus.”",
+                            Locale = "en",
+                            Options = new[] { "A novel", "A dictionary", "A magazine", "A map" },
+                            Prompt = "What does Mika borrow?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659631L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660264L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Người bạn được nhắc tên là Anna. “Um zwölf Uhr trifft sie ihre Freundin Anna.”",
+                            Locale = "vi",
+                            Options = new[] { "Tom", "Anna", "Chị gái", "Cô giáo" },
+                            Prompt = "Mika gặp ai lúc 12 giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659632L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660265L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The friend she meets is Anna. “Um zwölf Uhr trifft sie ihre Freundin Anna.”",
+                            Locale = "en",
+                            Options = new[] { "Tom", "Anna", "Her sister", "Her teacher" },
+                            Prompt = "Who does Mika meet at twelve?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659632L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660266L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Họ ăn phần ăn mang theo trong công viên. “Die beiden essen ihr mitgebrachtes Mittagessen im Park.”",
+                            Locale = "vi",
+                            Options = new[] { "Ở nhà ga", "Trong nhà hàng", "Trong công viên", "Trong thư viện" },
+                            Prompt = "Hai người ăn trưa ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659633L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660267L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They eat their packed lunches in the park. “Die beiden essen ihr mitgebrachtes Mittagessen im Park.”",
+                            Locale = "en",
+                            Options = new[] { "At the station", "In a restaurant", "In the park", "Inside the library" },
+                            Prompt = "Where do the two friends eat lunch?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659633L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660268L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Phương tiện về nhà là xe buýt. “fährt Mika mit dem Bus nach Hause.”",
+                            Locale = "vi",
+                            Options = new[] { "Xe đạp", "Tàu", "Taxi", "Xe buýt" },
+                            Prompt = "Mika về nhà bằng gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659634L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660269L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She takes the bus home. “fährt Mika mit dem Bus nach Hause.”",
+                            Locale = "en",
+                            Options = new[] { "By bicycle", "By train", "By taxi", "By bus" },
+                            Prompt = "How does Mika travel home?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659634L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660280L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giá một quả táo là 2 euro. “Ein Apfel kostet zwei Euro.”",
+                            Locale = "vi",
+                            Options = new[] { "2 euro", "1 euro", "3 euro", "8 euro" },
+                            Prompt = "Một quả táo giá bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659640L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660281L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Each apple costs two euros. “Ein Apfel kostet zwei Euro.”",
+                            Locale = "en",
+                            Options = new[] { "Two euros", "One euro", "Three euros", "Eight euros" },
+                            Prompt = "How much does one apple cost?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659640L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660282L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô mua ba quả táo, còn chuối là hai quả. “Mika kauft drei Äpfel.”",
+                            Locale = "vi",
+                            Options = new[] { "Năm quả", "Ba quả", "Hai quả", "Bốn quả" },
+                            Prompt = "Mika mua mấy quả táo?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659641L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660283L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She buys three apples and two bananas. “Mika kauft drei Äpfel.”",
+                            Locale = "en",
+                            Options = new[] { "Five", "Three", "Two", "Four" },
+                            Prompt = "How many apples does Mika buy?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659641L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660284L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Số chuối được mua là hai quả. “sie kauft zwei Bananen.”",
+                            Locale = "vi",
+                            Options = new[] { "Ba quả", "Bốn quả", "Hai quả", "Một quả" },
+                            Prompt = "Mika mua mấy quả chuối?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659642L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660285L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She buys two bananas. “sie kauft zwei Bananen.”",
+                            Locale = "en",
+                            Options = new[] { "Three", "Four", "Two", "One" },
+                            Prompt = "How many bananas does Mika buy?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659642L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660286L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bài đọc nêu tổng giá là 8 euro. “Alles zusammen kostet acht Euro.”",
+                            Locale = "vi",
+                            Options = new[] { "6 euro", "10 euro", "12 euro", "8 euro" },
+                            Prompt = "Tổng số tiền mua hàng là bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659643L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660287L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The passage gives the total as eight euros. “Alles zusammen kostet acht Euro.”",
+                            Locale = "en",
+                            Options = new[] { "Six euros", "Ten euros", "Twelve euros", "Eight euros" },
+                            Prompt = "How much does all the fruit cost?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659643L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660288L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô trả 10 euro cho hóa đơn 8 euro và nhận lại 2 euro. “bekommt zwei Euro zurück.”",
+                            Locale = "vi",
+                            Options = new[] { "2 euro", "1 euro", "3 euro", "4 euro" },
+                            Prompt = "Mika nhận lại bao nhiêu tiền thừa?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659644L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660289L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She pays ten for an eight-euro bill and receives two back. “bekommt zwei Euro zurück.”",
+                            Locale = "en",
+                            Options = new[] { "Two euros", "One euro", "Three euros", "Four euros" },
+                            Prompt = "How much change does Mika receive?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659644L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660300L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika gọi cà phê. “Mika bestellt einen Kaffee für drei Euro.”",
+                            Locale = "vi",
+                            Options = new[] { "Nước ép", "Cà phê", "Trà", "Nước lọc" },
+                            Prompt = "Mika gọi đồ uống nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659650L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660301L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika orders coffee. “Mika bestellt einen Kaffee für drei Euro.”",
+                            Locale = "en",
+                            Options = new[] { "Juice", "Coffee", "Tea", "Water" },
+                            Prompt = "Which drink does Mika order?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659650L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660302L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giá trà là 2 euro. “Tom bestellt einen Tee für zwei Euro.”",
+                            Locale = "vi",
+                            Options = new[] { "4 euro", "9 euro", "2 euro", "3 euro" },
+                            Prompt = "Trà của Tom có giá bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659651L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660303L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The tea costs two euros. “Tom bestellt einen Tee für zwei Euro.”",
+                            Locale = "en",
+                            Options = new[] { "Four euros", "Nine euros", "Two euros", "Three euros" },
+                            Prompt = "How much does Tom’s tea cost?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659651L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660304L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Họ chia nhau một miếng bánh. “Sie teilen sich ein Stück Kuchen”",
+                            Locale = "vi",
+                            Options = new[] { "Hai miếng", "Ba miếng", "Bốn miếng", "Một miếng" },
+                            Prompt = "Hai người gọi mấy miếng bánh?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659652L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660305L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They share a single piece of cake. “Sie teilen sich ein Stück Kuchen”",
+                            Locale = "en",
+                            Options = new[] { "Two pieces", "Three pieces", "Four pieces", "One piece" },
+                            Prompt = "How many pieces of cake do they order?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659652L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660306L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cà phê, trà và bánh có tổng giá 9 euro. “Zusammen kostet die Bestellung neun Euro.”",
+                            Locale = "vi",
+                            Options = new[] { "9 euro", "5 euro", "7 euro", "12 euro" },
+                            Prompt = "Tổng hóa đơn là bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659653L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660307L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The coffee, tea and cake cost nine euros in total. “Zusammen kostet die Bestellung neun Euro.”",
+                            Locale = "en",
+                            Options = new[] { "Nine euros", "Five euros", "Seven euros", "Twelve euros" },
+                            Prompt = "How much is the total bill?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659653L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660308L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika thanh toán bằng thẻ. “Mika bezahlt mit Karte.”",
+                            Locale = "vi",
+                            Options = new[] { "Cô chưa thanh toán", "Bằng thẻ", "Bằng tiền mặt", "Bằng phiếu mua hàng" },
+                            Prompt = "Mika thanh toán bằng cách nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659654L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660309L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika pays by card. “Mika bezahlt mit Karte.”",
+                            Locale = "en",
+                            Options = new[] { "She has not paid yet", "By card", "In cash", "With a voucher" },
+                            Prompt = "How does Mika pay?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659654L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660320L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Chuyến đi buổi sáng xuất phát lúc 8 giờ 10. “den Bus um acht Uhr zehn.”",
+                            Locale = "vi",
+                            Options = new[] { "9 giờ", "7 giờ 50", "8 giờ 10", "8 giờ 30" },
+                            Prompt = "Buổi sáng Linh bắt xe buýt lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659660L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660321L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her morning bus leaves at eight ten. “den Bus um acht Uhr zehn.”",
+                            Locale = "en",
+                            Options = new[] { "Nine o’clock", "Seven fifty", "Eight ten", "Eight thirty" },
+                            Prompt = "What time does Linh take the morning bus?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659660L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660322L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Thời gian di chuyển là 20 phút. “dauert zwanzig Minuten.”",
+                            Locale = "vi",
+                            Options = new[] { "10 phút", "30 phút", "Một giờ", "20 phút" },
+                            Prompt = "Đi đến đại học mất bao lâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659661L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660323L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The journey takes twenty minutes. “dauert zwanzig Minuten.”",
+                            Locale = "en",
+                            Options = new[] { "Ten minutes", "Thirty minutes", "One hour", "Twenty minutes" },
+                            Prompt = "How long does the journey to university take?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659661L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660324L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ đến là 8 giờ 30, trước giờ học 30 phút. “Sie kommt um acht Uhr dreißig an.”",
+                            Locale = "vi",
+                            Options = new[] { "8 giờ 30", "8 giờ 10", "9 giờ", "9 giờ 30" },
+                            Prompt = "Linh đến đại học lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659662L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660325L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She arrives at eight thirty, thirty minutes before class. “Sie kommt um acht Uhr dreißig an.”",
+                            Locale = "en",
+                            Options = new[] { "Eight thirty", "Eight ten", "Nine o’clock", "Nine thirty" },
+                            Prompt = "When does Linh arrive at university?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659662L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660326L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Buổi học kết thúc lúc 15 giờ. “Um fünfzehn Uhr endet der Unterricht.”",
+                            Locale = "vi",
+                            Options = new[] { "17 giờ", "15 giờ", "14 giờ", "16 giờ" },
+                            Prompt = "Buổi học kết thúc lúc mấy giờ chiều?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659663L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660327L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her classes end at fifteen hundred. “Um fünfzehn Uhr endet der Unterricht.”",
+                            Locale = "en",
+                            Options = new[] { "At seventeen hundred", "At fifteen hundred", "At fourteen hundred", "At sixteen hundred" },
+                            Prompt = "When do Linh’s classes end?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659663L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660328L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Chuyến xe về là lúc 16 giờ. “mit dem Bus um sechzehn Uhr nach Hause.”",
+                            Locale = "vi",
+                            Options = new[] { "Chuyến 17 giờ", "Chuyến 18 giờ", "Chuyến 16 giờ", "Chuyến 15 giờ" },
+                            Prompt = "Linh về bằng chuyến xe buýt lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659664L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660329L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her bus home is at sixteen hundred. “mit dem Bus um sechzehn Uhr nach Hause.”",
+                            Locale = "en",
+                            Options = new[] { "The seventeen hundred bus", "The eighteen hundred bus", "The sixteen hundred bus", "The fifteen hundred bus" },
+                            Prompt = "Which bus does Linh take home?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659664L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660340L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Phương tiện là tàu. “einen Ausflug mit dem Zug.”",
+                            Locale = "vi",
+                            Options = new[] { "Xe buýt", "Ô tô", "Máy bay", "Tàu" },
+                            Prompt = "Mika và Anna đi bằng phương tiện nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659670L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660341L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They travel by train. “einen Ausflug mit dem Zug.”",
+                            Locale = "en",
+                            Options = new[] { "By bus", "By car", "By plane", "By train" },
+                            Prompt = "How do Mika and Anna travel?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659670L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660342L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ khởi hành là 9 giờ 15. “Der Zug fährt um neun Uhr fünfzehn ab.”",
+                            Locale = "vi",
+                            Options = new[] { "9 giờ 15", "9 giờ 30", "10 giờ", "11 giờ" },
+                            Prompt = "Tàu khởi hành lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659671L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660343L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Departure is at nine fifteen. “Der Zug fährt um neun Uhr fünfzehn ab.”",
+                            Locale = "en",
+                            Options = new[] { "Nine fifteen", "Nine thirty", "Ten o’clock", "Eleven o’clock" },
+                            Prompt = "When does the train depart?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659671L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660344L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giá vé được tính theo từng người là 20 euro. “zwanzig Euro pro Person.”",
+                            Locale = "vi",
+                            Options = new[] { "40 euro", "20 euro", "10 euro", "30 euro" },
+                            Prompt = "Vé khứ hồi cho một người giá bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659672L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660345L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The quoted return fare is twenty euros per person. “zwanzig Euro pro Person.”",
+                            Locale = "en",
+                            Options = new[] { "Forty euros", "Twenty euros", "Ten euros", "Thirty euros" },
+                            Prompt = "How much is a return ticket for one person?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659672L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660346L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Họ tham quan bảo tàng lúc 14 giờ. “Um vierzehn Uhr besuchen sie das Museum.”",
+                            Locale = "vi",
+                            Options = new[] { "15 giờ", "17 giờ", "14 giờ", "11 giờ" },
+                            Prompt = "Hai người tham quan bảo tàng lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659673L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660347L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Their museum visit starts at fourteen hundred. “Um vierzehn Uhr besuchen sie das Museum.”",
+                            Locale = "en",
+                            Options = new[] { "At fifteen hundred", "At seventeen hundred", "At fourteen hundred", "At eleven" },
+                            Prompt = "When do they visit the museum?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659673L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660348L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ đóng cửa là 17 giờ. “Das Museum schließt um siebzehn Uhr.”",
+                            Locale = "vi",
+                            Options = new[] { "14 giờ", "16 giờ", "18 giờ", "17 giờ" },
+                            Prompt = "Bảo tàng đóng cửa lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659674L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660349L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The museum closes at seventeen hundred. “Das Museum schließt um siebzehn Uhr.”",
+                            Locale = "en",
+                            Options = new[] { "At fourteen hundred", "At sixteen hundred", "At eighteen hundred", "At seventeen hundred" },
+                            Prompt = "When does the museum close?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659674L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660360L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Nơi làm việc của Aya là tiệm hoa. “Aya arbeitet in einem Blumenladen.”",
+                            Locale = "vi",
+                            Options = new[] { "Tiệm hoa", "Ngân hàng", "Bệnh viện", "Trường học" },
+                            Prompt = "Aya làm việc ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659680L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660361L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Aya works in a flower shop. “Aya arbeitet in einem Blumenladen.”",
+                            Locale = "en",
+                            Options = new[] { "At a flower shop", "At a bank", "At a hospital", "At a school" },
+                            Prompt = "Where does Aya work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659680L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660362L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Lịch làm việc trải từ thứ Hai đến thứ Sáu. “Sie arbeitet von Montag bis Freitag.”",
+                            Locale = "vi",
+                            Options = new[] { "Hàng ngày", "Từ thứ Hai đến thứ Sáu", "Từ thứ Ba đến thứ Bảy", "Thứ Bảy và Chủ nhật" },
+                            Prompt = "Aya làm việc vào những ngày nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659681L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660363L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her work week runs from Monday to Friday. “Sie arbeitet von Montag bis Freitag.”",
+                            Locale = "en",
+                            Options = new[] { "Every day", "Monday to Friday", "Tuesday to Saturday", "Saturday and Sunday" },
+                            Prompt = "On which days does Aya work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659681L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660364L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Aya bắt đầu làm lúc 9 giờ. “Ihre Arbeit beginnt um neun Uhr”",
+                            Locale = "vi",
+                            Options = new[] { "10 giờ sáng", "12 giờ trưa", "9 giờ sáng", "8 giờ sáng" },
+                            Prompt = "Aya bắt đầu làm lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659682L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660365L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Aya starts work at nine. “Ihre Arbeit beginnt um neun Uhr”",
+                            Locale = "en",
+                            Options = new[] { "At ten", "At noon", "At nine", "At eight" },
+                            Prompt = "When does Aya start work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659682L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660366L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ nghỉ trưa kéo dài một giờ và bắt đầu lúc 12 giờ. “Ab zwölf Uhr hat sie eine Stunde Mittagspause.”",
+                            Locale = "vi",
+                            Options = new[] { "30 phút", "Hai giờ", "15 phút", "Một giờ" },
+                            Prompt = "Giờ nghỉ trưa kéo dài bao lâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659683L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660367L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her lunch break lasts one hour and starts at twelve. “Ab zwölf Uhr hat sie eine Stunde Mittagspause.”",
+                            Locale = "en",
+                            Options = new[] { "Thirty minutes", "Two hours", "Fifteen minutes", "One hour" },
+                            Prompt = "How long is the lunch break?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659683L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660368L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Công việc hàng ngày được nêu là tưới hoa. “Aya gießt jeden Tag die Blumen.”",
+                            Locale = "vi",
+                            Options = new[] { "Hoa", "Rau", "Cây thân gỗ", "Bãi cỏ" },
+                            Prompt = "Aya tưới gì mỗi ngày?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659684L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660369L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Watering the flowers is one of her daily tasks. “Aya gießt jeden Tag die Blumen.”",
+                            Locale = "en",
+                            Options = new[] { "The flowers", "The vegetables", "The trees", "The lawn" },
+                            Prompt = "What does Aya water every day?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659684L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660380L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Buổi sáng Ken dành thời gian học ở trường. “Ken lernt vormittags in der Schule.”",
+                            Locale = "vi",
+                            Options = new[] { "Ngủ ở nhà", "Học ở trường", "Làm tại quán cà phê", "Đi mua sắm" },
+                            Prompt = "Ken làm gì vào buổi sáng?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659690L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660381L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Ken attends school in the morning. “Ken lernt vormittags in der Schule.”",
+                            Locale = "en",
+                            Options = new[] { "He sleeps at home", "He studies at school", "He works at the café", "He goes shopping" },
+                            Prompt = "What does Ken do in the morning?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659690L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660382L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Hai ngày làm việc là thứ Ba và thứ Năm. “Dienstags und donnerstags arbeitet er nebenbei in einem Café.”",
+                            Locale = "vi",
+                            Options = new[] { "Thứ Sáu và thứ Bảy", "Thứ Bảy và Chủ nhật", "Thứ Ba và thứ Năm", "Thứ Hai và thứ Tư" },
+                            Prompt = "Ken làm tại quán vào những ngày nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659691L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660383L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "His work days are Tuesday and Thursday. “Dienstags und donnerstags arbeitet er nebenbei in einem Café.”",
+                            Locale = "en",
+                            Options = new[] { "Fridays and Saturdays", "Saturdays and Sundays", "Tuesdays and Thursdays", "Mondays and Wednesdays" },
+                            Prompt = "On which days does Ken work at the café?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659691L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660384L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Ca bắt đầu lúc 16 giờ và kết thúc lúc 20 giờ. “Seine Schicht dauert von sechzehn bis zwanzig Uhr.”",
+                            Locale = "vi",
+                            Options = new[] { "16 giờ", "18 giờ", "22 giờ", "20 giờ" },
+                            Prompt = "Ca làm của Ken kết thúc lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659692L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660385L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "His shift begins at sixteen hundred and ends at twenty hundred. “Seine Schicht dauert von sechzehn bis zwanzig Uhr.”",
+                            Locale = "en",
+                            Options = new[] { "At sixteen hundred", "At eighteen hundred", "At twenty-two hundred", "At twenty hundred" },
+                            Prompt = "When does Ken’s shift end?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659692L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660386L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Việc đầu tiên được nêu là lau bàn, rồi mới nhận gọi món. “Zuerst putzt er die Tische.”",
+                            Locale = "vi",
+                            Options = new[] { "Lau bàn", "Nhận gọi món", "Nấu ăn", "Đóng cửa quán" },
+                            Prompt = "Ken làm việc gì đầu tiên trong ca?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659693L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660387L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "He first cleans the tables and then takes orders. “Zuerst putzt er die Tische.”",
+                            Locale = "en",
+                            Options = new[] { "He cleans the tables", "He takes orders", "He cooks", "He closes the café" },
+                            Prompt = "What does Ken do first at work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659693L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660388L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Quản lý Sara là người giúp Ken. “Bei Fragen hilft ihm die Chefin Sara.”",
+                            Locale = "vi",
+                            Options = new[] { "Khách hàng", "Quản lý Sara", "Bạn Tom", "Cô giáo" },
+                            Prompt = "Ken hỏi ai khi có điều chưa rõ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659694L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640164660389L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "His manager Sara helps him with questions. “Bei Fragen hilft ihm die Chefin Sara.”",
+                            Locale = "en",
+                            Options = new[] { "The customers", "His manager Sara", "His friend Tom", "His teacher" },
+                            Prompt = "Who helps Ken when he has questions?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640164659694L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465896L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika nói mình 23 tuổi. “23歳で、ベトナムから来ました。”",
+                            Locale = "vi",
+                            Options = new[] { "23 tuổi", "20 tuổi", "25 tuổi", "30 tuổi" },
+                            Prompt = "Mika bao nhiêu tuổi?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465296L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465897L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika states that she is 23 years old. “23歳で、ベトナムから来ました。”",
+                            Locale = "en",
+                            Options = new[] { "23 years old", "20 years old", "25 years old", "30 years old" },
+                            Prompt = "How old is Mika?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465296L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465898L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Quê hương của Mika là Việt Nam. “ベトナムから来ました。”",
+                            Locale = "vi",
+                            Options = new[] { "Pháp", "Việt Nam", "Nhật Bản", "Đức" },
+                            Prompt = "Mika đến từ nước nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465297L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465899L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika comes from Vietnam. “ベトナムから来ました。”",
+                            Locale = "en",
+                            Options = new[] { "France", "Vietnam", "Japan", "Germany" },
+                            Prompt = "Which country does Mika come from?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465297L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465900L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Nơi ở hiện tại của Mika là Berlin. “今はベルリンに住んでいます。”",
+                            Locale = "vi",
+                            Options = new[] { "Hà Nội", "Paris", "Berlin", "Tokyo" },
+                            Prompt = "Hiện Mika sống ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465298L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465901L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika currently lives in Berlin. “今はベルリンに住んでいます。”",
+                            Locale = "en",
+                            Options = new[] { "Hanoi", "Paris", "Berlin", "Tokyo" },
+                            Prompt = "Where does Mika live now?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465298L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465902L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika sống cùng chị gái. “姉と二人で住んでいます。”",
+                            Locale = "vi",
+                            Options = new[] { "Em trai", "Bố", "Một người bạn", "Chị gái" },
+                            Prompt = "Mika sống cùng ai?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465299L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465903L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika shares her home with her older sister. “姉と二人で住んでいます。”",
+                            Locale = "en",
+                            Options = new[] { "Her younger brother", "Her father", "A friend", "Her older sister" },
+                            Prompt = "Who does Mika live with?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465299L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465904L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Hoạt động được nhắc đến là nấu ăn. “週末は料理をするのが好きです。”",
+                            Locale = "vi",
+                            Options = new[] { "Nấu ăn", "Bơi", "Xem phim", "Chạy bộ" },
+                            Prompt = "Cuối tuần Mika thích làm gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465300L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465905L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cooking is the activity mentioned in the passage. “週末は料理をするのが好きです。”",
+                            Locale = "en",
+                            Options = new[] { "Cooking", "Swimming", "Watching films", "Running" },
+                            Prompt = "What does Mika enjoy doing on weekends?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465300L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465916L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Gia đình có bốn người. “トムの家族は四人です。”",
+                            Locale = "vi",
+                            Options = new[] { "Sáu người", "Bốn người", "Ba người", "Năm người" },
+                            Prompt = "Gia đình Tom có mấy người?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465306L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465917L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "There are four people in the family. “トムの家族は四人です。”",
+                            Locale = "en",
+                            Options = new[] { "Six", "Four", "Three", "Five" },
+                            Prompt = "How many people are in Tom’s family?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465306L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465918L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mẹ của Tom là giáo viên, còn bố là đầu bếp. “母は先生です。”",
+                            Locale = "vi",
+                            Options = new[] { "Bác sĩ", "Nhân viên bán hàng", "Giáo viên", "Đầu bếp" },
+                            Prompt = "Mẹ của Tom làm nghề gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465307L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465919L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Tom’s mother is a teacher and his father is a cook. “母は先生です。”",
+                            Locale = "en",
+                            Options = new[] { "Doctor", "Shop assistant", "Teacher", "Cook" },
+                            Prompt = "What is Tom’s mother’s job?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465307L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465920L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Tuổi của em trai là 12. “弟は12歳です。”",
+                            Locale = "vi",
+                            Options = new[] { "10 tuổi", "14 tuổi", "16 tuổi", "12 tuổi" },
+                            Prompt = "Em trai Tom bao nhiêu tuổi?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465308L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465921L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The younger brother is twelve. “弟は12歳です。”",
+                            Locale = "en",
+                            Options = new[] { "Ten", "Fourteen", "Sixteen", "Twelve" },
+                            Prompt = "How old is Tom’s younger brother?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465308L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465922L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bài đọc mô tả một con mèo trắng. “白い猫を一匹飼っています。”",
+                            Locale = "vi",
+                            Options = new[] { "Một con mèo trắng", "Một con chó đen", "Một con chim trắng", "Một con ngựa nâu" },
+                            Prompt = "Gia đình nuôi con vật nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465309L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465923L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The passage describes a white cat. “白い猫を一匹飼っています。”",
+                            Locale = "en",
+                            Options = new[] { "A white cat", "A black dog", "A white bird", "A brown horse" },
+                            Prompt = "Which pet does the family have?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465309L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465924L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Hoạt động thứ Bảy là cùng đi công viên. “土曜日は家族で公園へ行きます。”",
+                            Locale = "vi",
+                            Options = new[] { "Nhà ga", "Công viên", "Rạp phim", "Thư viện" },
+                            Prompt = "Thứ Bảy gia đình đi đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465310L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465925L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They visit the park together on Saturdays. “土曜日は家族で公園へ行きます。”",
+                            Locale = "en",
+                            Options = new[] { "To the station", "To the park", "To the cinema", "To the library" },
+                            Prompt = "Where does the family go on Saturdays?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465310L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465936L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ thức dậy là 6 giờ, trước bữa sáng lúc 7 giờ. “毎朝六時に起きます。”",
+                            Locale = "vi",
+                            Options = new[] { "8 giờ", "9 giờ", "6 giờ", "7 giờ" },
+                            Prompt = "Mika thức dậy lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465316L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465937L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She gets up at six, before breakfast at seven. “毎朝六時に起きます。”",
+                            Locale = "en",
+                            Options = new[] { "At eight", "At nine", "At six", "At seven" },
+                            Prompt = "When does Mika get up?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465316L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465938L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bữa sáng gồm bánh mì và trứng. “七時にパンと卵を食べます。”",
+                            Locale = "vi",
+                            Options = new[] { "Cơm và cá", "Chỉ trái cây", "Súp", "Bánh mì và trứng" },
+                            Prompt = "Mika ăn gì vào bữa sáng?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465317L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465939L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Breakfast consists of bread and eggs. “七時にパンと卵を食べます。”",
+                            Locale = "en",
+                            Options = new[] { "Rice and fish", "Only fruit", "Soup", "Bread and eggs" },
+                            Prompt = "What does Mika eat for breakfast?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465317L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465940L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô đi học bằng xe đạp. “自転車で大学へ行きます。”",
+                            Locale = "vi",
+                            Options = new[] { "Xe đạp", "Xe buýt", "Tàu", "Ô tô" },
+                            Prompt = "Mika đến đại học bằng gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465318L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465941L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She cycles to university. “自転車で大学へ行きます。”",
+                            Locale = "en",
+                            Options = new[] { "By bicycle", "By bus", "By train", "By car" },
+                            Prompt = "How does Mika travel to university?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465318L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465942L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ học bắt đầu lúc 9 giờ, sau khi cô rời nhà lúc 8 giờ. “授業は九時に始まります。”",
+                            Locale = "vi",
+                            Options = new[] { "8 giờ", "9 giờ", "6 giờ", "7 giờ" },
+                            Prompt = "Giờ học bắt đầu lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465319L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465943L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Classes begin at nine, after she leaves at eight. “授業は九時に始まります。”",
+                            Locale = "en",
+                            Options = new[] { "At eight", "At nine", "At six", "At seven" },
+                            Prompt = "When do classes begin?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465319L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465944L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bữa tối diễn ra ở nhà. “家で晩ご飯を食べます。”",
+                            Locale = "vi",
+                            Options = new[] { "Trong nhà hàng", "Trong công viên", "Ở nhà", "Tại đại học" },
+                            Prompt = "Mika ăn tối ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465320L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465945L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She eats dinner at home. “家で晩ご飯を食べます。”",
+                            Locale = "en",
+                            Options = new[] { "At a restaurant", "In the park", "At home", "At university" },
+                            Prompt = "Where does Mika eat dinner?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465320L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465956L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Ngày được nhắc đến là Chủ nhật. “日曜日、ミカは十時に図書館へ行きます。”",
+                            Locale = "vi",
+                            Options = new[] { "Thứ Hai", "Thứ Sáu", "Thứ Bảy", "Chủ nhật" },
+                            Prompt = "Mika đến thư viện vào thứ mấy?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465326L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465957L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The passage takes place on Sunday. “日曜日、ミカは十時に図書館へ行きます。”",
+                            Locale = "en",
+                            Options = new[] { "Monday", "Friday", "Saturday", "Sunday" },
+                            Prompt = "On which day does Mika visit the library?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465326L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465958L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô mượn một cuốn tiểu thuyết. “小説を一冊借ります。”",
+                            Locale = "vi",
+                            Options = new[] { "Một cuốn tiểu thuyết", "Một cuốn từ điển", "Một tạp chí", "Một bản đồ" },
+                            Prompt = "Mika mượn thứ gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465327L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465959L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She borrows one novel. “小説を一冊借ります。”",
+                            Locale = "en",
+                            Options = new[] { "A novel", "A dictionary", "A magazine", "A map" },
+                            Prompt = "What does Mika borrow?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465327L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465960L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Người bạn được nhắc tên là Anna. “十二時に友達のアンナに会います。”",
+                            Locale = "vi",
+                            Options = new[] { "Tom", "Anna", "Chị gái", "Cô giáo" },
+                            Prompt = "Mika gặp ai lúc 12 giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465328L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465961L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The friend she meets is Anna. “十二時に友達のアンナに会います。”",
+                            Locale = "en",
+                            Options = new[] { "Tom", "Anna", "Her sister", "Her teacher" },
+                            Prompt = "Who does Mika meet at twelve?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465328L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465962L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Họ ăn phần ăn mang theo trong công viên. “二人は公園でお弁当を食べます。”",
+                            Locale = "vi",
+                            Options = new[] { "Ở nhà ga", "Trong nhà hàng", "Trong công viên", "Trong thư viện" },
+                            Prompt = "Hai người ăn trưa ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465329L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465963L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They eat their packed lunches in the park. “二人は公園でお弁当を食べます。”",
+                            Locale = "en",
+                            Options = new[] { "At the station", "In a restaurant", "In the park", "Inside the library" },
+                            Prompt = "Where do the two friends eat lunch?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465329L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465964L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Phương tiện về nhà là xe buýt. “バスで家へ帰ります。”",
+                            Locale = "vi",
+                            Options = new[] { "Xe đạp", "Tàu", "Taxi", "Xe buýt" },
+                            Prompt = "Mika về nhà bằng gì?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465330L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465965L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She takes the bus home. “バスで家へ帰ります。”",
+                            Locale = "en",
+                            Options = new[] { "By bicycle", "By train", "By taxi", "By bus" },
+                            Prompt = "How does Mika travel home?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465330L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465976L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giá một quả táo là 2 euro. “りんごは一個二ユーロです。”",
+                            Locale = "vi",
+                            Options = new[] { "2 euro", "1 euro", "3 euro", "8 euro" },
+                            Prompt = "Một quả táo giá bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465336L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465977L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Each apple costs two euros. “りんごは一個二ユーロです。”",
+                            Locale = "en",
+                            Options = new[] { "Two euros", "One euro", "Three euros", "Eight euros" },
+                            Prompt = "How much does one apple cost?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465336L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465978L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô mua ba quả táo, còn chuối là hai quả. “りんごを三個買います。”",
+                            Locale = "vi",
+                            Options = new[] { "Năm quả", "Ba quả", "Hai quả", "Bốn quả" },
+                            Prompt = "Mika mua mấy quả táo?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465337L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465979L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She buys three apples and two bananas. “りんごを三個買います。”",
+                            Locale = "en",
+                            Options = new[] { "Five", "Three", "Two", "Four" },
+                            Prompt = "How many apples does Mika buy?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465337L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465980L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Số chuối được mua là hai quả. “二本買います。”",
+                            Locale = "vi",
+                            Options = new[] { "Ba quả", "Bốn quả", "Hai quả", "Một quả" },
+                            Prompt = "Mika mua mấy quả chuối?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465338L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465981L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She buys two bananas. “二本買います。”",
+                            Locale = "en",
+                            Options = new[] { "Three", "Four", "Two", "One" },
+                            Prompt = "How many bananas does Mika buy?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465338L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465982L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Bài đọc nêu tổng giá là 8 euro. “全部で八ユーロです。”",
+                            Locale = "vi",
+                            Options = new[] { "6 euro", "10 euro", "12 euro", "8 euro" },
+                            Prompt = "Tổng số tiền mua hàng là bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465339L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465983L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The passage gives the total as eight euros. “全部で八ユーロです。”",
+                            Locale = "en",
+                            Options = new[] { "Six euros", "Ten euros", "Twelve euros", "Eight euros" },
+                            Prompt = "How much does all the fruit cost?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465339L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465984L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cô trả 10 euro cho hóa đơn 8 euro và nhận lại 2 euro. “おつりを二ユーロもらいます。”",
+                            Locale = "vi",
+                            Options = new[] { "2 euro", "1 euro", "3 euro", "4 euro" },
+                            Prompt = "Mika nhận lại bao nhiêu tiền thừa?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465340L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465985L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She pays ten for an eight-euro bill and receives two back. “おつりを二ユーロもらいます。”",
+                            Locale = "en",
+                            Options = new[] { "Two euros", "One euro", "Three euros", "Four euros" },
+                            Prompt = "How much change does Mika receive?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465340L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465996L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika gọi cà phê. “ミカは三ユーロのコーヒーを注文します。”",
+                            Locale = "vi",
+                            Options = new[] { "Nước ép", "Cà phê", "Trà", "Nước lọc" },
+                            Prompt = "Mika gọi đồ uống nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465346L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465997L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika orders coffee. “ミカは三ユーロのコーヒーを注文します。”",
+                            Locale = "en",
+                            Options = new[] { "Juice", "Coffee", "Tea", "Water" },
+                            Prompt = "Which drink does Mika order?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465346L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465998L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giá trà là 2 euro. “トムは二ユーロの紅茶を注文します。”",
+                            Locale = "vi",
+                            Options = new[] { "4 euro", "9 euro", "2 euro", "3 euro" },
+                            Prompt = "Trà của Tom có giá bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465347L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160465999L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The tea costs two euros. “トムは二ユーロの紅茶を注文します。”",
+                            Locale = "en",
+                            Options = new[] { "Four euros", "Nine euros", "Two euros", "Three euros" },
+                            Prompt = "How much does Tom’s tea cost?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465347L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466000L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Họ chia nhau một miếng bánh. “ケーキを一つ分けて食べます。”",
+                            Locale = "vi",
+                            Options = new[] { "Hai miếng", "Ba miếng", "Bốn miếng", "Một miếng" },
+                            Prompt = "Hai người gọi mấy miếng bánh?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465348L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466001L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They share a single piece of cake. “ケーキを一つ分けて食べます。”",
+                            Locale = "en",
+                            Options = new[] { "Two pieces", "Three pieces", "Four pieces", "One piece" },
+                            Prompt = "How many pieces of cake do they order?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465348L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466002L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Cà phê, trà và bánh có tổng giá 9 euro. “全部で九ユーロです。”",
+                            Locale = "vi",
+                            Options = new[] { "9 euro", "5 euro", "7 euro", "12 euro" },
+                            Prompt = "Tổng hóa đơn là bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465349L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466003L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The coffee, tea and cake cost nine euros in total. “全部で九ユーロです。”",
+                            Locale = "en",
+                            Options = new[] { "Nine euros", "Five euros", "Seven euros", "Twelve euros" },
+                            Prompt = "How much is the total bill?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465349L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466004L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika thanh toán bằng thẻ. “ミカがカードで払います。”",
+                            Locale = "vi",
+                            Options = new[] { "Cô chưa thanh toán", "Bằng thẻ", "Bằng tiền mặt", "Bằng phiếu mua hàng" },
+                            Prompt = "Mika thanh toán bằng cách nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465350L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466005L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Mika pays by card. “ミカがカードで払います。”",
+                            Locale = "en",
+                            Options = new[] { "She has not paid yet", "By card", "In cash", "With a voucher" },
+                            Prompt = "How does Mika pay?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465350L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466016L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Chuyến đi buổi sáng xuất phát lúc 8 giờ 10. “八時十分のバスに乗ります。”",
+                            Locale = "vi",
+                            Options = new[] { "9 giờ", "7 giờ 50", "8 giờ 10", "8 giờ 30" },
+                            Prompt = "Buổi sáng Linh bắt xe buýt lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465356L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466017L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her morning bus leaves at eight ten. “八時十分のバスに乗ります。”",
+                            Locale = "en",
+                            Options = new[] { "Nine o’clock", "Seven fifty", "Eight ten", "Eight thirty" },
+                            Prompt = "What time does Linh take the morning bus?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465356L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466018L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Thời gian di chuyển là 20 phút. “大学まで二十分かかります。”",
+                            Locale = "vi",
+                            Options = new[] { "10 phút", "30 phút", "Một giờ", "20 phút" },
+                            Prompt = "Đi đến đại học mất bao lâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465357L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466019L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The journey takes twenty minutes. “大学まで二十分かかります。”",
+                            Locale = "en",
+                            Options = new[] { "Ten minutes", "Thirty minutes", "One hour", "Twenty minutes" },
+                            Prompt = "How long does the journey to university take?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465357L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466020L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ đến là 8 giờ 30, trước giờ học 30 phút. “八時半に大学に着きます。”",
+                            Locale = "vi",
+                            Options = new[] { "8 giờ 30", "8 giờ 10", "9 giờ", "9 giờ 30" },
+                            Prompt = "Linh đến đại học lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465358L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466021L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "She arrives at eight thirty, thirty minutes before class. “八時半に大学に着きます。”",
+                            Locale = "en",
+                            Options = new[] { "Eight thirty", "Eight ten", "Nine o’clock", "Nine thirty" },
+                            Prompt = "When does Linh arrive at university?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465358L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466022L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Buổi học kết thúc lúc 15 giờ. “午後三時に授業が終わります。”",
+                            Locale = "vi",
+                            Options = new[] { "17 giờ", "15 giờ", "14 giờ", "16 giờ" },
+                            Prompt = "Buổi học kết thúc lúc mấy giờ chiều?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465359L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466023L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her classes end at fifteen hundred. “午後三時に授業が終わります。”",
+                            Locale = "en",
+                            Options = new[] { "At seventeen hundred", "At fifteen hundred", "At fourteen hundred", "At sixteen hundred" },
+                            Prompt = "When do Linh’s classes end?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465359L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466024L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Chuyến xe về là lúc 16 giờ. “四時のバスで帰ります。”",
+                            Locale = "vi",
+                            Options = new[] { "Chuyến 17 giờ", "Chuyến 18 giờ", "Chuyến 16 giờ", "Chuyến 15 giờ" },
+                            Prompt = "Linh về bằng chuyến xe buýt lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465360L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466025L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her bus home is at sixteen hundred. “四時のバスで帰ります。”",
+                            Locale = "en",
+                            Options = new[] { "The seventeen hundred bus", "The eighteen hundred bus", "The sixteen hundred bus", "The fifteen hundred bus" },
+                            Prompt = "Which bus does Linh take home?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465360L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466036L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Phương tiện là tàu. “電車で旅行します。”",
+                            Locale = "vi",
+                            Options = new[] { "Xe buýt", "Ô tô", "Máy bay", "Tàu" },
+                            Prompt = "Mika và Anna đi bằng phương tiện nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465366L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466037L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "They travel by train. “電車で旅行します。”",
+                            Locale = "en",
+                            Options = new[] { "By bus", "By car", "By plane", "By train" },
+                            Prompt = "How do Mika and Anna travel?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465366L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466038L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ khởi hành là 9 giờ 15. “電車は九時十五分に出発します。”",
+                            Locale = "vi",
+                            Options = new[] { "9 giờ 15", "9 giờ 30", "10 giờ", "11 giờ" },
+                            Prompt = "Tàu khởi hành lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465367L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466039L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Departure is at nine fifteen. “電車は九時十五分に出発します。”",
+                            Locale = "en",
+                            Options = new[] { "Nine fifteen", "Nine thirty", "Ten o’clock", "Eleven o’clock" },
+                            Prompt = "When does the train depart?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465367L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466040L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giá vé được tính theo từng người là 20 euro. “往復切符は一人二十ユーロです。”",
+                            Locale = "vi",
+                            Options = new[] { "40 euro", "20 euro", "10 euro", "30 euro" },
+                            Prompt = "Vé khứ hồi cho một người giá bao nhiêu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465368L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466041L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The quoted return fare is twenty euros per person. “往復切符は一人二十ユーロです。”",
+                            Locale = "en",
+                            Options = new[] { "Forty euros", "Twenty euros", "Ten euros", "Thirty euros" },
+                            Prompt = "How much is a return ticket for one person?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465368L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466042L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Họ tham quan bảo tàng lúc 14 giờ. “二人は二時に博物館を見学します。”",
+                            Locale = "vi",
+                            Options = new[] { "15 giờ", "17 giờ", "14 giờ", "11 giờ" },
+                            Prompt = "Hai người tham quan bảo tàng lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465369L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466043L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Their museum visit starts at fourteen hundred. “二人は二時に博物館を見学します。”",
+                            Locale = "en",
+                            Options = new[] { "At fifteen hundred", "At seventeen hundred", "At fourteen hundred", "At eleven" },
+                            Prompt = "When do they visit the museum?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465369L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466044L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ đóng cửa là 17 giờ. “博物館は五時に閉まります。”",
+                            Locale = "vi",
+                            Options = new[] { "14 giờ", "16 giờ", "18 giờ", "17 giờ" },
+                            Prompt = "Bảo tàng đóng cửa lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465370L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466045L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "The museum closes at seventeen hundred. “博物館は五時に閉まります。”",
+                            Locale = "en",
+                            Options = new[] { "At fourteen hundred", "At sixteen hundred", "At eighteen hundred", "At seventeen hundred" },
+                            Prompt = "When does the museum close?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465370L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466056L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Nơi làm việc của Aya là tiệm hoa. “アヤは花屋で働いています。”",
+                            Locale = "vi",
+                            Options = new[] { "Tiệm hoa", "Ngân hàng", "Bệnh viện", "Trường học" },
+                            Prompt = "Aya làm việc ở đâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465376L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466057L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Aya works in a flower shop. “アヤは花屋で働いています。”",
+                            Locale = "en",
+                            Options = new[] { "At a flower shop", "At a bank", "At a hospital", "At a school" },
+                            Prompt = "Where does Aya work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465376L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466058L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Lịch làm việc trải từ thứ Hai đến thứ Sáu. “月曜日から金曜日まで仕事をします。”",
+                            Locale = "vi",
+                            Options = new[] { "Hàng ngày", "Từ thứ Hai đến thứ Sáu", "Từ thứ Ba đến thứ Bảy", "Thứ Bảy và Chủ nhật" },
+                            Prompt = "Aya làm việc vào những ngày nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465377L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466059L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her work week runs from Monday to Friday. “月曜日から金曜日まで仕事をします。”",
+                            Locale = "en",
+                            Options = new[] { "Every day", "Monday to Friday", "Tuesday to Saturday", "Saturday and Sunday" },
+                            Prompt = "On which days does Aya work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465377L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466060L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Aya bắt đầu làm lúc 9 giờ. “朝九時に仕事を始め”",
+                            Locale = "vi",
+                            Options = new[] { "10 giờ sáng", "12 giờ trưa", "9 giờ sáng", "8 giờ sáng" },
+                            Prompt = "Aya bắt đầu làm lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465378L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466061L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Aya starts work at nine. “朝九時に仕事を始め”",
+                            Locale = "en",
+                            Options = new[] { "At ten", "At noon", "At nine", "At eight" },
+                            Prompt = "When does Aya start work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465378L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466062L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Giờ nghỉ trưa kéo dài một giờ và bắt đầu lúc 12 giờ. “十二時から一時間、昼休みがあります。”",
+                            Locale = "vi",
+                            Options = new[] { "30 phút", "Hai giờ", "15 phút", "Một giờ" },
+                            Prompt = "Giờ nghỉ trưa kéo dài bao lâu?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465379L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466063L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Her lunch break lasts one hour and starts at twelve. “十二時から一時間、昼休みがあります。”",
+                            Locale = "en",
+                            Options = new[] { "Thirty minutes", "Two hours", "Fifteen minutes", "One hour" },
+                            Prompt = "How long is the lunch break?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465379L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466064L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Công việc hàng ngày được nêu là tưới hoa. “アヤは毎日花に水をやります。”",
+                            Locale = "vi",
+                            Options = new[] { "Hoa", "Rau", "Cây thân gỗ", "Bãi cỏ" },
+                            Prompt = "Aya tưới gì mỗi ngày?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465380L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466065L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Watering the flowers is one of her daily tasks. “アヤは毎日花に水をやります。”",
+                            Locale = "en",
+                            Options = new[] { "The flowers", "The vegetables", "The trees", "The lawn" },
+                            Prompt = "What does Aya water every day?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465380L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466076L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Buổi sáng Ken dành thời gian học ở trường. “ケンは午前中、学校で勉強しています。”",
+                            Locale = "vi",
+                            Options = new[] { "Ngủ ở nhà", "Học ở trường", "Làm tại quán cà phê", "Đi mua sắm" },
+                            Prompt = "Ken làm gì vào buổi sáng?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465386L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466077L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Ken attends school in the morning. “ケンは午前中、学校で勉強しています。”",
+                            Locale = "en",
+                            Options = new[] { "He sleeps at home", "He studies at school", "He works at the café", "He goes shopping" },
+                            Prompt = "What does Ken do in the morning?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465386L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466078L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Hai ngày làm việc là thứ Ba và thứ Năm. “火曜日と木曜日はカフェでアルバイトをします。”",
+                            Locale = "vi",
+                            Options = new[] { "Thứ Sáu và thứ Bảy", "Thứ Bảy và Chủ nhật", "Thứ Ba và thứ Năm", "Thứ Hai và thứ Tư" },
+                            Prompt = "Ken làm tại quán vào những ngày nào?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465387L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466079L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "His work days are Tuesday and Thursday. “火曜日と木曜日はカフェでアルバイトをします。”",
+                            Locale = "en",
+                            Options = new[] { "Fridays and Saturdays", "Saturdays and Sundays", "Tuesdays and Thursdays", "Mondays and Wednesdays" },
+                            Prompt = "On which days does Ken work at the café?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465387L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466080L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Ca bắt đầu lúc 16 giờ và kết thúc lúc 20 giờ. “仕事は午後四時から八時までです。”",
+                            Locale = "vi",
+                            Options = new[] { "16 giờ", "18 giờ", "22 giờ", "20 giờ" },
+                            Prompt = "Ca làm của Ken kết thúc lúc mấy giờ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465388L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466081L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "His shift begins at sixteen hundred and ends at twenty hundred. “仕事は午後四時から八時までです。”",
+                            Locale = "en",
+                            Options = new[] { "At sixteen hundred", "At eighteen hundred", "At twenty-two hundred", "At twenty hundred" },
+                            Prompt = "When does Ken’s shift end?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465388L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466082L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Việc đầu tiên được nêu là lau bàn, rồi mới nhận gọi món. “最初にテーブルを掃除します。”",
+                            Locale = "vi",
+                            Options = new[] { "Lau bàn", "Nhận gọi món", "Nấu ăn", "Đóng cửa quán" },
+                            Prompt = "Ken làm việc gì đầu tiên trong ca?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465389L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466083L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "He first cleans the tables and then takes orders. “最初にテーブルを掃除します。”",
+                            Locale = "en",
+                            Options = new[] { "He cleans the tables", "He takes orders", "He cooks", "He closes the café" },
+                            Prompt = "What does Ken do first at work?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465389L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466084L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "Quản lý Sara là người giúp Ken. “分からないことは店長のサラに聞きます。”",
+                            Locale = "vi",
+                            Options = new[] { "Khách hàng", "Quản lý Sara", "Bạn Tom", "Cô giáo" },
+                            Prompt = "Ken hỏi ai khi có điều chưa rõ?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465390L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640160466085L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Explanation = "His manager Sara helps him with questions. “分からないことは店長のサラに聞きます。”",
+                            Locale = "en",
+                            Options = new[] { "The customers", "His manager Sara", "His friend Tom", "His teacher" },
+                            Prompt = "Who helps Ken when he has questions?",
+                            QuestionVersion = 1L,
+                            ReadingQuestionId = 1563703640160465390L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        });
+                });
+
             modelBuilder.Entity("Domain.Users.OAuthAccount", b =>
                 {
                     b.Property<long>("Id")
@@ -65345,6 +71252,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("version");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_vocabulary_entries_id_language_id");
 
                     b.HasIndex("LanguageId", "Code")
                         .IsUnique()
@@ -130095,6 +136005,54 @@ namespace Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.LearningProgress.LearningTopicProgress", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopic", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningProgress.ListeningTopicProgress", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopic", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.LearningProgress.WritingSystemItemProgress", b =>
                 {
                     b.HasOne("Domain.LearningProfiles.LearningProfile", null)
@@ -130106,6 +136064,54 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.WritingSystems.WritingSystemItem", null)
                         .WithMany()
                         .HasForeignKey("WritingSystemItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningTopicPractice.LearningTopicPracticeSession", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopic", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningTopicPractice.LearningTopicPracticeSessionItem", b =>
+                {
+                    b.HasOne("Domain.Vocabulary.VocabularyEntry", null)
+                        .WithMany()
+                        .HasForeignKey("VocabularyEntryId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopicItem", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicItemId", "LearningTopicId", "VocabularyEntryId")
+                        .HasPrincipalKey("Id", "LearningTopicId", "VocabularyEntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopicPractice.LearningTopicPracticeSession", null)
+                        .WithMany("Items")
+                        .HasForeignKey("SessionId", "LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LearningTopicId", "LanguageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -130158,6 +136164,54 @@ namespace Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.ListeningPractice.ListeningPracticeSession", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopic", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.ListeningPractice.ListeningPracticeSessionItem", b =>
+                {
+                    b.HasOne("Domain.Vocabulary.VocabularyEntry", null)
+                        .WithMany()
+                        .HasForeignKey("VocabularyEntryId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopicItem", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicItemId", "LearningTopicId", "VocabularyEntryId")
+                        .HasPrincipalKey("Id", "LearningTopicId", "VocabularyEntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.ListeningPractice.ListeningPracticeSession", null)
+                        .WithMany("Items")
+                        .HasForeignKey("SessionId", "LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LearningTopicId", "LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.Pronunciation.PronunciationExample", b =>
                 {
                     b.HasOne("Domain.Pronunciation.PronunciationRule", null)
@@ -130181,6 +136235,42 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.Pronunciation.PronunciationRule", null)
                         .WithMany()
                         .HasForeignKey("PronunciationRuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingPassage", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingPassageTranslation", b =>
+                {
+                    b.HasOne("Domain.Reading.ReadingPassage", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingPassageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingQuestion", b =>
+                {
+                    b.HasOne("Domain.Reading.ReadingPassage", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingPassageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Reading.ReadingQuestionTranslation", b =>
+                {
+                    b.HasOne("Domain.Reading.ReadingQuestion", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingQuestionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -130351,6 +136441,16 @@ namespace Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Domain.Handwriting.HandwritingPracticeAttempt", b =>
                 {
                     b.Navigation("Characters");
+                });
+
+            modelBuilder.Entity("Domain.LearningTopicPractice.LearningTopicPracticeSession", b =>
+                {
+                    b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("Domain.ListeningPractice.ListeningPracticeSession", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Domain.Users.Session", b =>
