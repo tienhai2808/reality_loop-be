@@ -2,6 +2,8 @@ namespace Infrastructure.Persistence.Configurations;
 
 internal static class ReadingContentConstraints
 {
+    internal const string Locale = "^[a-z]{2,8}(-[a-z0-9]{1,8})*$";
+
     internal const string OptionsShape = """
         CASE WHEN array_ndims(options) = 1 AND array_lower(options, 1) = 1
             THEN cardinality(options) BETWEEN 2 AND 4 AND array_position(options, NULL) IS NULL

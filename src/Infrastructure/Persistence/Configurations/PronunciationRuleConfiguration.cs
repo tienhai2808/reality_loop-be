@@ -21,6 +21,7 @@ internal sealed class PronunciationRuleConfiguration : IEntityTypeConfiguration<
         });
 
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.LanguageId }).HasName("ak_pronunciation_rules_id_language");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.LanguageId).HasColumnName("language_id").IsRequired();
         builder.Property(x => x.Code).HasColumnName("code").HasMaxLength(PronunciationRule.CodeMaxLength).IsRequired();

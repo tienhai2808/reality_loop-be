@@ -21,6 +21,7 @@ internal sealed class WritingSystemItemConfiguration : IEntityTypeConfiguration<
         });
 
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.WritingSystemId }).HasName("ak_writing_system_items_id_system");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.WritingSystemId).HasColumnName("writing_system_id").IsRequired();
         builder.Property(x => x.Code).HasColumnName("code").HasMaxLength(64).IsRequired();

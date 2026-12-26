@@ -1,0 +1,3 @@
+namespace Application.LearningProgress.Queries.GetReadingPassageProgressSummary;
+
+public sealed record GetReadingPassageProgressSummaryQuery(long ProfileId);

@@ -25,6 +25,7 @@ internal sealed class ReadingQuestionConfiguration : IEntityTypeConfiguration<Re
             table.HasCheckConstraint("ck_reading_questions_answer", "correct_option_index >= 0 AND correct_option_index < cardinality(options)");
         });
         builder.HasKey(row => row.Id);
+        builder.HasAlternateKey(row => new { row.Id, row.ReadingPassageId }).HasName("ak_reading_questions_id_passage");
         builder.Property(row => row.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(row => row.Version).HasColumnName("version").HasDefaultValue(1L).ValueGeneratedNever().IsConcurrencyToken();
         builder.Property(row => row.CreatedAt).HasColumnName("created_at").HasColumnType("timestamp with time zone").HasDefaultValueSql("now()").IsRequired();

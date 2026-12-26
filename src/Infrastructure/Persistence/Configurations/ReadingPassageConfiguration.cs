@@ -21,6 +21,7 @@ internal sealed class ReadingPassageConfiguration : IEntityTypeConfiguration<Rea
             table.HasCheckConstraint("ck_reading_passages_order", "sort_order >= 0");
         });
         builder.HasKey(row => row.Id);
+        builder.HasAlternateKey(row => new { row.Id, row.LanguageId }).HasName("ak_reading_passages_id_language");
         builder.Property(row => row.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(row => row.Version).HasColumnName("version").HasDefaultValue(1L).ValueGeneratedNever().IsConcurrencyToken();
         builder.Property(row => row.CreatedAt).HasColumnName("created_at").HasColumnType("timestamp with time zone").HasDefaultValueSql("now()").IsRequired();

@@ -1,6 +1,6 @@
 # API đọc hiểu và tích hợp FE
 
-Module phục vụ màn hình danh sách bài đọc, đọc đoạn văn, chọn đáp án và xem giải thích. Nội dung thuộc ngôn ngữ đích của LearningProfile. Luồng hiện tại tự kiểm tra các câu vừa nộp theo revision của danh mục. Lịch sử bài làm, phiên luyện đọc và tiến độ đọc cá nhân là bước triển khai tiếp theo.
+Module phục vụ màn hình danh sách bài đọc, đọc đoạn văn, chọn đáp án và xem giải thích. Nội dung thuộc ngôn ngữ đích của LearningProfile. Luồng hiện tại tự kiểm tra các câu vừa nộp theo revision của danh mục. Phiên luyện đọc, lịch sử, tiến độ đọc cá nhân và Today được tích hợp qua [reading-practice-api.md](reading-practice-api.md).
 
 Seed có 20 đoạn Nhật/Đức, mỗi đoạn 5 câu hỏi và bản dịch Việt/Anh. Model, dữ liệu và migration nằm trong [reading-model.md](reading-model.md).
 

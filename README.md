@@ -475,6 +475,11 @@ riêng (0–1023). User-secrets chỉ là nguồn cấu hình cho development.
 
 ## Tài liệu chi tiết
 
+- [API lộ trình học và tích hợp FE](docs/curriculum-api.md) gồm tám GET, publication/locale, nguồn activity, trạng thái khả dụng và điều hướng sang module hiện có.
+- [Model và DB lộ trình học](docs/curriculum-model.md) gồm course/unit/lesson/activity, bản dịch, typed source FK, publication, migration và lệnh backend.
+
+- [API luyện đọc và tiến độ cho FE](docs/reading-practice-api.md) gồm phát/resume/chấm bài, lịch sử, transaction/CAS, Today và lệnh backend.
+- [Model và DB lượt luyện đọc/tiến độ đọc](docs/reading-practice-model.md) gồm snapshot đoạn văn/câu hỏi, receipt chống cộng trùng, ownership, concurrency và migration.
 - [API đọc hiểu và tích hợp FE](docs/reading-api.md) gồm danh sách, đoạn văn, câu hỏi theo revision, chấm đáp án và ví dụ TypeScript.
 - [Model, DB và seed đọc hiểu](docs/reading-model.md) gồm bốn bảng nội dung, bản dịch, source revision, 20 đoạn Nhật/Đức, 100 câu hỏi và lệnh migration.
 

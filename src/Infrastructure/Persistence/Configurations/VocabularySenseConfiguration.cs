@@ -21,6 +21,7 @@ internal sealed class VocabularySenseConfiguration : IEntityTypeConfiguration<Vo
         });
 
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.VocabularyEntryId }).HasName("ak_vocabulary_senses_id_entry");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.VocabularyEntryId).HasColumnName("vocabulary_entry_id").IsRequired();
         builder.Property(x => x.Code).HasColumnName("code").HasMaxLength(VocabularySense.CodeMaxLength).IsRequired();

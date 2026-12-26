@@ -6,5 +6,6 @@ public enum TodayPracticeKind
     WritingSystem,
     Grammar,
     LearningTopic,
-    Listening
+    Listening,
+    Reading
 }

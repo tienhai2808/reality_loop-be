@@ -22,6 +22,7 @@ internal sealed class GrammarPointConfiguration : IEntityTypeConfiguration<Gramm
         });
 
         builder.HasKey(x => x.Id);
+        builder.HasAlternateKey(x => new { x.Id, x.LanguageId }).HasName("ak_grammar_points_id_language");
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
         builder.Property(x => x.LanguageId).HasColumnName("language_id").IsRequired();
         builder.Property(x => x.Code).HasColumnName("code").HasMaxLength(GrammarPoint.CodeMaxLength).IsRequired();

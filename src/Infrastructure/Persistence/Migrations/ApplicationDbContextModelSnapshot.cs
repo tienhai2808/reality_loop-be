@@ -137,6 +137,607 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.Curriculum.LearningCourse", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_published");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<string>("NativeDescription")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("native_description");
+
+                    b.Property<string>("NativeTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("native_title");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_learning_courses_id_language");
+
+                    b.HasIndex("LanguageId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_courses_language_code");
+
+                    b.HasIndex("LanguageId", "SortOrder", "Id")
+                        .HasDatabaseName("ix_learning_courses_language_order_id");
+
+                    b.ToTable("learning_courses", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_courses_code", "code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_learning_courses_ids", "id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_courses_order", "sort_order >= 0");
+
+                            t.HasCheckConstraint("ck_learning_courses_text", "native_title ~ '[^[:space:]]' AND native_description ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_learning_courses_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_courses_version", "version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningCourseTranslation", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<long>("CourseVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("course_version");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("description");
+
+                    b.Property<long>("LearningCourseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_course_id");
+
+                    b.Property<string>("Locale")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("locale");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LearningCourseId", "Locale")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_course_translations_parent_locale");
+
+                    b.ToTable("learning_course_translations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_course_translations_ids", "id > 0 AND learning_course_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_course_translations_locale", "locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_learning_course_translations_text", "title ~ '[^[:space:]]' AND description ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_learning_course_translations_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_course_translations_versions", "version > 0 AND course_version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningLesson", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_published");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningUnitId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_unit_id");
+
+                    b.Property<string>("NativeObjective")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("native_objective");
+
+                    b.Property<string>("NativeTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("native_title");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_learning_lessons_id_language");
+
+                    b.HasIndex("LearningUnitId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_lessons_parent_code");
+
+                    b.HasIndex("LearningUnitId", "LanguageId", "SortOrder", "Id")
+                        .HasDatabaseName("ix_learning_lessons_parent_order_id");
+
+                    b.ToTable("learning_lessons", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_lessons_code", "code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_learning_lessons_ids", "id > 0 AND language_id > 0 AND learning_unit_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_lessons_order", "sort_order >= 0");
+
+                            t.HasCheckConstraint("ck_learning_lessons_text", "native_title ~ '[^[:space:]]' AND native_objective ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_learning_lessons_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_lessons_version", "version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningLessonActivity", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<long?>("GrammarPointId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("grammar_point_id");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_published");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("kind");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningLessonId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_lesson_id");
+
+                    b.Property<long?>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<long?>("PronunciationRuleId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pronunciation_rule_id");
+
+                    b.Property<long?>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.Property<long?>("VocabularyEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_entry_id");
+
+                    b.Property<long?>("VocabularySenseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_sense_id");
+
+                    b.Property<long?>("WritingSystemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("writing_system_id");
+
+                    b.Property<long?>("WritingSystemItemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("writing_system_item_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GrammarPointId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_activities_grammar")
+                        .HasFilter("grammar_point_id IS NOT NULL");
+
+                    b.HasIndex("LearningLessonId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_lesson_activities_parent_code");
+
+                    b.HasIndex("LearningTopicId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_activities_topic")
+                        .HasFilter("learning_topic_id IS NOT NULL");
+
+                    b.HasIndex("PronunciationRuleId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_activities_pronunciation")
+                        .HasFilter("pronunciation_rule_id IS NOT NULL");
+
+                    b.HasIndex("ReadingPassageId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_activities_reading")
+                        .HasFilter("reading_passage_id IS NOT NULL");
+
+                    b.HasIndex("VocabularyEntryId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_activities_vocabulary")
+                        .HasFilter("vocabulary_entry_id IS NOT NULL");
+
+                    b.HasIndex("VocabularySenseId", "VocabularyEntryId")
+                        .HasDatabaseName("ix_learning_lesson_activities_meaning")
+                        .HasFilter("vocabulary_sense_id IS NOT NULL");
+
+                    b.HasIndex("WritingSystemId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_activities_writing_system")
+                        .HasFilter("writing_system_id IS NOT NULL");
+
+                    b.HasIndex("WritingSystemItemId", "WritingSystemId")
+                        .HasDatabaseName("ix_learning_lesson_activities_character")
+                        .HasFilter("writing_system_item_id IS NOT NULL");
+
+                    b.HasIndex("LearningLessonId", "LanguageId", "SortOrder", "Id")
+                        .HasDatabaseName("ix_learning_lesson_activities_parent_order_id");
+
+                    b.ToTable("learning_lesson_activities", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_lesson_activities_code", "code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_learning_lesson_activities_ids", "id > 0 AND learning_lesson_id > 0 AND language_id > 0\nAND (writing_system_id IS NULL OR writing_system_id > 0)\nAND (writing_system_item_id IS NULL OR writing_system_item_id > 0)\nAND (pronunciation_rule_id IS NULL OR pronunciation_rule_id > 0)\nAND (vocabulary_entry_id IS NULL OR vocabulary_entry_id > 0)\nAND (vocabulary_sense_id IS NULL OR vocabulary_sense_id > 0)\nAND (grammar_point_id IS NULL OR grammar_point_id > 0)\nAND (learning_topic_id IS NULL OR learning_topic_id > 0)\nAND (reading_passage_id IS NULL OR reading_passage_id > 0)");
+
+                            t.HasCheckConstraint("ck_learning_lesson_activities_kind", "kind IN ('WritingSystemStudy', 'WritingSystemPractice', 'HandwritingPractice', 'PronunciationStudy', 'VocabularyStudy', 'GrammarStudy', 'GrammarPractice', 'LearningTopicStudy', 'LearningTopicPractice', 'ListeningPractice', 'ReadingStudy', 'ReadingPractice')");
+
+                            t.HasCheckConstraint("ck_learning_lesson_activities_order", "sort_order >= 0");
+
+                            t.HasCheckConstraint("ck_learning_lesson_activities_source", "(kind IN ('WritingSystemStudy', 'WritingSystemPractice') AND writing_system_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind = 'HandwritingPractice' AND writing_system_id IS NOT NULL AND writing_system_item_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 2)\nOR (kind = 'PronunciationStudy' AND pronunciation_rule_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind = 'VocabularyStudy' AND vocabulary_entry_id IS NOT NULL AND vocabulary_sense_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 2)\nOR (kind IN ('GrammarStudy', 'GrammarPractice') AND grammar_point_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind IN ('LearningTopicStudy', 'LearningTopicPractice', 'ListeningPractice') AND learning_topic_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind IN ('ReadingStudy', 'ReadingPractice') AND reading_passage_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)");
+
+                            t.HasCheckConstraint("ck_learning_lesson_activities_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_lesson_activities_version", "version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningLessonTranslation", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<long>("LearningLessonId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_lesson_id");
+
+                    b.Property<long>("LessonVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("lesson_version");
+
+                    b.Property<string>("Locale")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("locale");
+
+                    b.Property<string>("Objective")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("objective");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LearningLessonId", "Locale")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_lesson_translations_parent_locale");
+
+                    b.ToTable("learning_lesson_translations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_lesson_translations_ids", "id > 0 AND learning_lesson_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_lesson_translations_locale", "locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_learning_lesson_translations_text", "title ~ '[^[:space:]]' AND objective ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_learning_lesson_translations_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_lesson_translations_versions", "version > 0 AND lesson_version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningUnit", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_published");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningCourseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_course_id");
+
+                    b.Property<string>("NativeDescription")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("native_description");
+
+                    b.Property<string>("NativeTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("native_title");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_learning_units_id_language");
+
+                    b.HasIndex("LearningCourseId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_units_parent_code");
+
+                    b.HasIndex("LearningCourseId", "LanguageId", "SortOrder", "Id")
+                        .HasDatabaseName("ix_learning_units_parent_order_id");
+
+                    b.ToTable("learning_units", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_units_code", "code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_learning_units_ids", "id > 0 AND language_id > 0 AND learning_course_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_units_order", "sort_order >= 0");
+
+                            t.HasCheckConstraint("ck_learning_units_text", "native_title ~ '[^[:space:]]' AND native_description ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_learning_units_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_units_version", "version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningUnitTranslation", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("description");
+
+                    b.Property<long>("LearningUnitId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_unit_id");
+
+                    b.Property<string>("Locale")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("locale");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<long>("UnitVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("unit_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LearningUnitId", "Locale")
+                        .IsUnique()
+                        .HasDatabaseName("ux_learning_unit_translations_parent_locale");
+
+                    b.ToTable("learning_unit_translations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_unit_translations_ids", "id > 0 AND learning_unit_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_unit_translations_locale", "locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_learning_unit_translations_text", "title ~ '[^[:space:]]' AND description ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_learning_unit_translations_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_unit_translations_versions", "version > 0 AND unit_version > 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.Grammar.GrammarPoint", b =>
                 {
                     b.Property<long>("Id")
@@ -192,6 +793,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("version");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_grammar_points_id_language");
 
                     b.HasIndex("LanguageId", "Code")
                         .IsUnique()
@@ -46017,6 +46621,90 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.LearningProgress.ReadingPassageProgress", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<long>("AnsweredQuestionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("answered_question_count");
+
+                    b.Property<long>("CompletedSessionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("completed_session_count");
+
+                    b.Property<long>("CorrectAnswerCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("correct_answer_count");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<DateTimeOffset?>("LastPracticedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_practiced_at");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<long>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_reading_passage_progress_language");
+
+                    b.HasIndex("ReadingPassageId", "LanguageId")
+                        .HasDatabaseName("ix_reading_passage_progress_passage");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "ReadingPassageId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_passage_progress_profile_language_passage");
+
+                    b.ToTable("reading_passage_progress", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_passage_progress_counts", "completed_session_count >= 0 AND answered_question_count >= 0\nAND correct_answer_count >= 0 AND correct_answer_count <= answered_question_count\nAND answered_question_count::numeric BETWEEN completed_session_count::numeric * 1\n    AND completed_session_count::numeric * 100");
+
+                            t.HasCheckConstraint("ck_reading_passage_progress_ids", "id > 0 AND learning_profile_id > 0 AND reading_passage_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_passage_progress_language", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_reading_passage_progress_last_practice", "(completed_session_count = 0 AND last_practiced_at IS NULL)\nOR (completed_session_count > 0 AND last_practiced_at IS NOT NULL AND last_practiced_at <= updated_at)");
+
+                            t.HasCheckConstraint("ck_reading_passage_progress_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_passage_progress_version", "version > 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.LearningProgress.WritingSystemItemProgress", b =>
                 {
                     b.Property<long>("Id")
@@ -61912,6 +62600,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_pronunciation_rules_id_language");
+
                     b.HasIndex("LanguageId", "Code")
                         .IsUnique()
                         .HasDatabaseName("ux_pronunciation_rules_language_id_code");
@@ -65802,6 +66493,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_reading_passages_id_language");
+
                     b.HasIndex("LanguageId", "Code")
                         .IsUnique()
                         .HasDatabaseName("ux_reading_passages_language_code");
@@ -66744,6 +67438,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("version");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "ReadingPassageId")
+                        .HasName("ak_reading_questions_id_passage");
 
                     b.HasIndex("ReadingPassageId", "Code")
                         .IsUnique()
@@ -70956,6 +71653,299 @@ namespace Infrastructure.Persistence.Migrations
                             ReadingQuestionId = 1563703640160465390L,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Version = 1L
+                        });
+                });
+
+            modelBuilder.Entity("Domain.ReadingPractice.ReadingPracticeSession", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(12000)
+                        .HasColumnType("character varying(12000)")
+                        .HasColumnName("body");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<string>("ExplanationLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("explanation_language");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<string>("NativeTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("native_title");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("PassageCode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("passage_code");
+
+                    b.Property<long>("PassageVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("passage_version");
+
+                    b.Property<DateTimeOffset?>("ProgressRecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("progress_recorded_at");
+
+                    b.Property<int>("QuestionCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("question_count");
+
+                    b.Property<long>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("request_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasDefaultValue("InProgress")
+                        .HasColumnName("status");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<string>("TranslatedBody")
+                        .HasMaxLength(12000)
+                        .HasColumnType("character varying(12000)")
+                        .HasColumnName("translated_body");
+
+                    b.Property<string>("TranslationLocale")
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("translation_locale");
+
+                    b.Property<long?>("TranslationVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("translation_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "ReadingPassageId")
+                        .HasName("ak_reading_practice_sessions_id_passage");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_reading_practice_sessions_language");
+
+                    b.HasIndex("LearningProfileId", "RequestId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_practice_sessions_profile_request");
+
+                    b.HasIndex("ReadingPassageId", "LanguageId")
+                        .HasDatabaseName("ix_reading_practice_sessions_passage");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "Id")
+                        .IsDescending(false, false, true)
+                        .HasDatabaseName("ix_reading_practice_sessions_profile_history");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "ReadingPassageId", "Id")
+                        .IsDescending(false, false, false, true)
+                        .HasDatabaseName("ix_reading_practice_sessions_profile_passage_history");
+
+                    b.ToTable("reading_practice_sessions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_practice_sessions_code", "passage_code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_end_state", "(status = 'InProgress' AND ended_at IS NULL AND progress_recorded_at IS NULL)\nOR (status = 'Abandoned' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at = updated_at AND progress_recorded_at IS NULL)\nOR (status = 'Completed' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at <= updated_at AND (\n        (progress_recorded_at IS NULL AND ended_at = updated_at)\n        OR (progress_recorded_at IS NOT NULL AND progress_recorded_at >= ended_at AND progress_recorded_at = updated_at)))");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_ids", "id > 0 AND learning_profile_id > 0 AND reading_passage_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_languages", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$' AND explanation_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_question_count", "question_count BETWEEN 1 AND 100");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_request", "request_id <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_status", "status IN ('InProgress', 'Completed', 'Abandoned')");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_text", "native_title ~ '[^[:space:]]' AND title ~ '[^[:space:]]' AND body ~ '[^[:space:]]' AND (notes IS NULL OR notes ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_translation", "(translation_locale IS NULL AND translation_version IS NULL AND translated_body IS NULL AND notes IS NULL AND title = native_title)\nOR (translation_locale IS NOT NULL AND translation_locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'\n    AND (translation_locale = explanation_language OR translation_locale = 'en')\n    AND translation_version IS NOT NULL AND translation_version > 0\n    AND translated_body IS NOT NULL AND translated_body ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_reading_practice_sessions_versions", "version > 0 AND passage_version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.ReadingPractice.ReadingPracticeSessionItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("AnsweredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("answered_at");
+
+                    b.Property<int>("CorrectOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("correct_option_index");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Explanation")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("explanation");
+
+                    b.PrimitiveCollection<string[]>("Options")
+                        .IsRequired()
+                        .HasColumnType("character varying(250)[]")
+                        .HasColumnName("options");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<string>("Prompt")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("prompt");
+
+                    b.Property<string>("QuestionCode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("question_code");
+
+                    b.Property<long>("QuestionVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("question_version");
+
+                    b.Property<long>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<long>("ReadingQuestionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_question_id");
+
+                    b.Property<int?>("SelectedOptionIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("selected_option_index");
+
+                    b.Property<long>("SessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("session_id");
+
+                    b.Property<string>("TranslationLocale")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("translation_locale");
+
+                    b.Property<long>("TranslationVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("translation_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReadingQuestionId", "ReadingPassageId")
+                        .HasDatabaseName("ix_reading_practice_items_source");
+
+                    b.HasIndex("SessionId", "Position")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_practice_items_session_position");
+
+                    b.HasIndex("SessionId", "ReadingPassageId", "ReadingQuestionId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reading_practice_items_session_source");
+
+                    b.ToTable("reading_practice_session_items", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reading_practice_items_answer_state", "(selected_option_index IS NULL AND answered_at IS NULL AND version = 1 AND updated_at = created_at)\nOR (selected_option_index IS NOT NULL AND answered_at IS NOT NULL AND version = 2\n    AND selected_option_index >= 0 AND selected_option_index < cardinality(options)\n    AND answered_at >= created_at AND answered_at = updated_at)");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_code", "question_code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_correct_index", "correct_option_index >= 0 AND correct_option_index < cardinality(options)");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_ids", "id > 0 AND session_id > 0 AND reading_passage_id > 0 AND reading_question_id > 0");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_locale", "translation_locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_options_distinct", "options[1] <> options[2]\nAND (cardinality(options) < 3 OR (options[1] <> options[3] AND options[2] <> options[3]))\nAND (cardinality(options) < 4 OR (options[1] <> options[4] AND options[2] <> options[4] AND options[3] <> options[4]))");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_options_shape", "CASE WHEN array_ndims(options) = 1 AND array_lower(options, 1) = 1\n    THEN cardinality(options) BETWEEN 2 AND 4 AND array_position(options, NULL) IS NULL\n    ELSE FALSE END");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_options_text", "options[1] ~ '[^[:space:]]' AND options[2] ~ '[^[:space:]]'\nAND (cardinality(options) < 3 OR options[3] ~ '[^[:space:]]')\nAND (cardinality(options) < 4 OR options[4] ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_position", "position BETWEEN 0 AND 99");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_text", "prompt ~ '[^[:space:]]' AND explanation ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_reading_practice_items_versions", "version > 0 AND question_version > 0 AND translation_version > 0");
                         });
                 });
 
@@ -87613,6 +88603,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("vocabulary_entry_id");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "VocabularyEntryId")
+                        .HasName("ak_vocabulary_senses_id_entry");
 
                     b.HasIndex("VocabularyEntryId", "Code")
                         .IsUnique()
@@ -128734,6 +129727,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LanguageId")
+                        .HasName("ak_writing_systems_id_language");
+
                     b.HasIndex("LanguageId", "Code")
                         .IsUnique()
                         .HasDatabaseName("ux_writing_systems_language_id_code");
@@ -128847,6 +129843,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("writing_system_id");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "WritingSystemId")
+                        .HasName("ak_writing_system_items_id_system");
 
                     b.HasIndex("WritingSystemId", "Code")
                         .IsUnique()
@@ -135845,6 +136844,120 @@ namespace Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.Curriculum.LearningCourse", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningCourseTranslation", b =>
+                {
+                    b.HasOne("Domain.Curriculum.LearningCourse", null)
+                        .WithMany()
+                        .HasForeignKey("LearningCourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningLesson", b =>
+                {
+                    b.HasOne("Domain.Curriculum.LearningUnit", null)
+                        .WithMany()
+                        .HasForeignKey("LearningUnitId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningLessonActivity", b =>
+                {
+                    b.HasOne("Domain.Grammar.GrammarPoint", null)
+                        .WithMany()
+                        .HasForeignKey("GrammarPointId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Curriculum.LearningLesson", null)
+                        .WithMany()
+                        .HasForeignKey("LearningLessonId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningTopics.LearningTopic", null)
+                        .WithMany()
+                        .HasForeignKey("LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Pronunciation.PronunciationRule", null)
+                        .WithMany()
+                        .HasForeignKey("PronunciationRuleId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Reading.ReadingPassage", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingPassageId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Vocabulary.VocabularyEntry", null)
+                        .WithMany()
+                        .HasForeignKey("VocabularyEntryId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Vocabulary.VocabularySense", null)
+                        .WithMany()
+                        .HasForeignKey("VocabularySenseId", "VocabularyEntryId")
+                        .HasPrincipalKey("Id", "VocabularyEntryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.WritingSystems.WritingSystem", null)
+                        .WithMany()
+                        .HasForeignKey("WritingSystemId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.WritingSystems.WritingSystemItem", null)
+                        .WithMany()
+                        .HasForeignKey("WritingSystemItemId", "WritingSystemId")
+                        .HasPrincipalKey("Id", "WritingSystemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningLessonTranslation", b =>
+                {
+                    b.HasOne("Domain.Curriculum.LearningLesson", null)
+                        .WithMany()
+                        .HasForeignKey("LearningLessonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningUnit", b =>
+                {
+                    b.HasOne("Domain.Curriculum.LearningCourse", null)
+                        .WithMany()
+                        .HasForeignKey("LearningCourseId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Curriculum.LearningUnitTranslation", b =>
+                {
+                    b.HasOne("Domain.Curriculum.LearningUnit", null)
+                        .WithMany()
+                        .HasForeignKey("LearningUnitId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.Grammar.GrammarPoint", b =>
                 {
                     b.HasOne("Domain.Languages.Language", null)
@@ -136048,6 +137161,30 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.LearningTopics.LearningTopic", null)
                         .WithMany()
                         .HasForeignKey("LearningTopicId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningProgress.ReadingPassageProgress", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Reading.ReadingPassage", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingPassageId", "LanguageId")
                         .HasPrincipalKey("Id", "LanguageId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -136275,6 +137412,47 @@ namespace Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.ReadingPractice.ReadingPracticeSession", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Reading.ReadingPassage", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingPassageId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.ReadingPractice.ReadingPracticeSessionItem", b =>
+                {
+                    b.HasOne("Domain.Reading.ReadingQuestion", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingQuestionId", "ReadingPassageId")
+                        .HasPrincipalKey("Id", "ReadingPassageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.ReadingPractice.ReadingPracticeSession", null)
+                        .WithMany("Items")
+                        .HasForeignKey("SessionId", "ReadingPassageId")
+                        .HasPrincipalKey("Id", "ReadingPassageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.Users.OAuthAccount", b =>
                 {
                     b.HasOne("Domain.Users.User", null)
@@ -136449,6 +137627,11 @@ namespace Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("Domain.ListeningPractice.ListeningPracticeSession", b =>
+                {
+                    b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("Domain.ReadingPractice.ReadingPracticeSession", b =>
                 {
                     b.Navigation("Items");
                 });

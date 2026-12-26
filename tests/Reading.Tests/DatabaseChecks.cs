@@ -42,9 +42,10 @@ internal static class DatabaseChecks
         db.Users.Add(User.Create(7000, "reading@test.invalid", "Read", "Test", null, now));
         db.LearningProfiles.Add(LearningProfile.Create(7001, 7000, "ja", "vi", "vi", ProficiencyLevel.Beginner, LearningGoal.Study, null, now));
         await db.SaveChangesAsync(); db.ChangeTracker.Clear();
-        var oldFingerprint = await Fingerprint(connection);
+        var baselineTables = await ExistingTables(connection);
+        var oldFingerprint = await Fingerprint(connection, baselineTables);
         await migrator.MigrateAsync();
-        Check.That(oldFingerprint == await Fingerprint(connection), "Reading Up preserves every existing public table, including user data and audio/content URLs.");
+        Check.That(oldFingerprint == await Fingerprint(connection, baselineTables), "Reading Up preserves every existing public table, including user data and audio/content URLs.");
         Check.That(await db.ReadingPassages.CountAsync() == 20 && await db.ReadingPassageTranslations.CountAsync() == 40 &&
             await db.ReadingQuestions.CountAsync() == 100 && await db.ReadingQuestionTranslations.CountAsync() == 200,
             "Migration inserts exactly 360 complete content rows.");
@@ -138,19 +139,24 @@ internal static class DatabaseChecks
             await db.ReadingPassages.CountAsync(row => row.LanguageId != root.LanguageId) == 10, "Deleting one passage cascades only its own questions/translations.");
         await migrator.MigrateAsync(previous);
         Check.That(await Scalar("SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('reading_passages','reading_passage_translations','reading_questions','reading_question_translations')") == 0 &&
-            oldFingerprint == await Fingerprint(connection), "Down removes the four new tables and preserves all prior catalog/user tables.");
+            oldFingerprint == await Fingerprint(connection, baselineTables), "Down removes the four new tables and preserves all prior catalog/user tables.");
         await migrator.MigrateAsync(); await migrator.MigrateAsync();
         Check.That(await db.ReadingPassages.CountAsync() == 20 && await db.ReadingQuestions.CountAsync() == 100 &&
-            await db.ReadingQuestionTranslations.CountAsync() == 200 && oldFingerprint == await Fingerprint(connection) && !db.Database.HasPendingModelChanges(),
+            await db.ReadingQuestionTranslations.CountAsync() == 200 && oldFingerprint == await Fingerprint(connection, baselineTables) && !db.Database.HasPendingModelChanges(),
             "Up/reapply deterministically restores seed and preserves existing application data.");
     }
 
-    private static async Task<string> Fingerprint(NpgsqlConnection connection)
+    private static async Task<IReadOnlyList<string>> ExistingTables(NpgsqlConnection connection)
     {
         var tables = new List<string>();
         await using (var command = new NpgsqlCommand("SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename <> '__ef_migrations_history' AND tablename NOT LIKE 'reading_%' ORDER BY tablename", connection))
         await using (var reader = await command.ExecuteReaderAsync())
             while (await reader.ReadAsync()) tables.Add(reader.GetString(0));
+        return tables;
+    }
+
+    private static async Task<string> Fingerprint(NpgsqlConnection connection, IReadOnlyList<string> tables)
+    {
         using var identifiers = new NpgsqlCommandBuilder();
         var hashes = new List<string>();
         foreach (var table in tables)

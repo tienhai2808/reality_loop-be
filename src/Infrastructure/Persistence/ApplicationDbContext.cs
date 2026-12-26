@@ -1,3 +1,4 @@
+using Domain.Curriculum;
 using Infrastructure.Persistence.Entities;
 using Domain.Users;
 using Domain.AI;
@@ -16,6 +17,7 @@ using Domain.GrammarPractice;
 using Domain.VocabularyLearning;
 using Domain.Handwriting;
 using Domain.Reading;
+using Domain.ReadingPractice;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence;
@@ -30,6 +32,14 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<AiConnectionCreation> AiConnectionCreations => Set<AiConnectionCreation>();
     public DbSet<LearningProfile> LearningProfiles => Set<LearningProfile>();
     public DbSet<LearningProfileSelection> LearningProfileSelections => Set<LearningProfileSelection>();
+
+    public DbSet<LearningCourse> LearningCourses => Set<LearningCourse>();
+    public DbSet<LearningCourseTranslation> LearningCourseTranslations => Set<LearningCourseTranslation>();
+    public DbSet<LearningUnit> LearningUnits => Set<LearningUnit>();
+    public DbSet<LearningUnitTranslation> LearningUnitTranslations => Set<LearningUnitTranslation>();
+    public DbSet<LearningLesson> LearningLessons => Set<LearningLesson>();
+    public DbSet<LearningLessonTranslation> LearningLessonTranslations => Set<LearningLessonTranslation>();
+    public DbSet<LearningLessonActivity> LearningLessonActivities => Set<LearningLessonActivity>();
 
     public DbSet<Language> Languages => Set<Language>();
     public DbSet<LanguageTranslation> LanguageTranslations => Set<LanguageTranslation>();
@@ -63,6 +73,10 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<VocabularyLearningProgress> VocabularyLearningProgress => Set<VocabularyLearningProgress>();
     public DbSet<VocabularyReview> VocabularyReviews => Set<VocabularyReview>();
+
+    public DbSet<ReadingPracticeSession> ReadingPracticeSessions => Set<ReadingPracticeSession>();
+    public DbSet<ReadingPracticeSessionItem> ReadingPracticeSessionItems => Set<ReadingPracticeSessionItem>();
+    public DbSet<ReadingPassageProgress> ReadingPassageProgress => Set<ReadingPassageProgress>();
 
     public DbSet<ReadingPassage> ReadingPassages => Set<ReadingPassage>();
     public DbSet<ReadingPassageTranslation> ReadingPassageTranslations => Set<ReadingPassageTranslation>();

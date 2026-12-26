@@ -4,6 +4,8 @@ obj/
 artifacts/
 src/Infrastructure/Persistence/Seeding/Audio/manifest.json.tmp
 docs/*
+!docs/curriculum-model.md
+!docs/curriculum-api.md
 !docs/ai-setup-api.md
 !docs/ai-setup-architecture.md
 !docs/learning-profiles-api.md
@@ -38,6 +40,8 @@ docs/*
 !docs/listening-practice-api.md
 !docs/today-api.md
 !docs/reading-model.md
+!docs/reading-practice-model.md
+!docs/reading-practice-api.md
 !docs/reading-api.md
 !docs/learning-topic-practice-api.md
 !docs/time-and-calendar-content.md

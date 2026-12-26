@@ -8,6 +8,7 @@ using Domain.GrammarPractice;
 using Domain.LearningProgress;
 using Domain.LearningTopicPractice;
 using Domain.ListeningPractice;
+using Domain.ReadingPractice;
 using Domain.VocabularyLearning;
 using Domain.WritingSystemPractice;
 using Microsoft.EntityFrameworkCore;
@@ -89,6 +90,20 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
                 Answered = scope.Sum(row => row.progress == null ? 0 : row.progress.AnsweredQuestionCount),
                 Correct = scope.Sum(row => row.progress == null ? 0 : row.progress.CorrectAnswerCount),
                 Last = scope.Max(row => row.progress == null ? null : row.progress.LastPracticedAt) };
+        var reading =
+            from profile in profiles
+            join language in db.Languages.AsNoTracking() on profile.TargetLanguage equals language.Code
+            join passage in db.ReadingPassages.AsNoTracking() on language.Id equals passage.LanguageId
+            from progress in db.ReadingPassageProgress.AsNoTracking().Where(progress => progress.LearningProfileId == profile.Id &&
+                progress.TargetLanguage == profile.TargetLanguage && progress.ReadingPassageId == passage.Id).DefaultIfEmpty()
+            where passage.IsPublished || progress != null
+            group new { passage, progress } by profile.Id into scope
+            select new { ProfileId = scope.Key, Total = scope.Count(),
+                Practiced = scope.Count(row => row.progress != null && row.progress.CompletedSessionCount > 0),
+                Sessions = scope.Sum(row => row.progress == null ? 0 : row.progress.CompletedSessionCount),
+                Answered = scope.Sum(row => row.progress == null ? 0 : row.progress.AnsweredQuestionCount),
+                Correct = scope.Sum(row => row.progress == null ? 0 : row.progress.CorrectAnswerCount),
+                Last = scope.Max(row => row.progress == null ? null : row.progress.LastPracticedAt) };
         var row = await (
             from profile in profiles
             from language in db.Languages.AsNoTracking().Where(language => language.Code == profile.TargetLanguage).DefaultIfEmpty()
@@ -97,6 +112,7 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
             from points in grammar.Where(stats => stats.ProfileId == profile.Id).DefaultIfEmpty()
             from topic in topics.Where(stats => stats.ProfileId == profile.Id).DefaultIfEmpty()
             from audio in listening.Where(stats => stats.ProfileId == profile.Id).DefaultIfEmpty()
+            from reader in reading.Where(stats => stats.ProfileId == profile.Id).DefaultIfEmpty()
             select new
             {
                 Profile = profile, LanguageId = (long?)language.Id, Enabled = (bool?)language.IsEnabled ?? false,
@@ -107,7 +123,9 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
                 Topics = new LearningTopicProgressSummaryDto(profile.Id.ToString(), profile.TargetLanguage, (int?)topic.Total ?? 0,
                     (int?)topic.Practiced ?? 0, (long?)topic.Sessions ?? 0, (long?)topic.Answered ?? 0, (long?)topic.Correct ?? 0, topic.Last),
                 Listening = new ListeningTopicProgressSummaryDto(profile.Id.ToString(), profile.TargetLanguage, (int?)audio.Total ?? 0,
-                    (int?)audio.Practiced ?? 0, (long?)audio.Sessions ?? 0, (long?)audio.Answered ?? 0, (long?)audio.Correct ?? 0, audio.Last)
+                    (int?)audio.Practiced ?? 0, (long?)audio.Sessions ?? 0, (long?)audio.Answered ?? 0, (long?)audio.Correct ?? 0, audio.Last),
+                Reading = new ReadingPassageProgressSummaryDto(profile.Id.ToString(), profile.TargetLanguage, (int?)reader.Total ?? 0,
+                    (int?)reader.Practiced ?? 0, (long?)reader.Sessions ?? 0, (long?)reader.Answered ?? 0, (long?)reader.Correct ?? 0, reader.Last)
             }).TagWith("Today/Overview").SingleOrDefaultAsync(ct);
         if (row is null) return null;
         var sessions = await GetContinueAsync(userId, profileId, row.LanguageId ?? 0, row.Profile.TargetLanguage,
@@ -116,7 +134,7 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
         if (hasMore) sessions.RemoveAt(sessions.Count - 1);
         await transaction.CommitAsync(ct);
         return new TodayOverviewDto(LearningProfileDto.From(row.Profile), row.Enabled, asOf, row.Vocabulary,
-            new TodayProgressDto(row.Writing, row.Grammar, row.Topics, row.Listening), sessions, hasMore);
+            new TodayProgressDto(row.Writing, row.Grammar, row.Topics, row.Listening, row.Reading), sessions, hasMore);
     }
 
     private sealed class SessionHead
@@ -172,11 +190,20 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
             select new SessionHead { Kind = TodayPracticeKind.Listening, Id = session.Id, ScopeId = topic.Id,
                 ScopeCode = topic.Code, NativeName = topic.NativeName, QuestionCount = session.QuestionCount,
                 Version = session.Version, CreatedAt = session.CreatedAt, UpdatedAt = session.UpdatedAt };
+        var reading =
+            from session in db.ReadingPracticeSessions.AsNoTracking()
+            join profile in profiles on new { Id = session.LearningProfileId, Language = session.TargetLanguage }
+                equals new { Id = profile.Id, Language = profile.TargetLanguage }
+            where session.Status == ReadingPracticeSessionStatus.InProgress && session.LanguageId == languageId
+            select new SessionHead { Kind = TodayPracticeKind.Reading, Id = session.Id, ScopeId = session.ReadingPassageId,
+                ScopeCode = session.PassageCode, NativeName = session.Title, QuestionCount = session.QuestionCount,
+                Version = session.Version, CreatedAt = session.CreatedAt, UpdatedAt = session.UpdatedAt };
         // Bound each branch BEFORE UNION ALL; counts and translations are projected only AFTER global TOP.
         var heads = writing.OrderByDescending(row => row.UpdatedAt).ThenByDescending(row => row.Id).Take(limit + 1)
             .Concat(grammar.OrderByDescending(row => row.UpdatedAt).ThenByDescending(row => row.Id).Take(limit + 1))
             .Concat(topics.OrderByDescending(row => row.UpdatedAt).ThenByDescending(row => row.Id).Take(limit + 1))
             .Concat(listening.OrderByDescending(row => row.UpdatedAt).ThenByDescending(row => row.Id).Take(limit + 1))
+            .Concat(reading.OrderByDescending(row => row.UpdatedAt).ThenByDescending(row => row.Id).Take(limit + 1))
             .OrderByDescending(row => row.UpdatedAt).ThenByDescending(row => row.Id).ThenBy(row => row.Kind).Take(limit + 1);
         var rows = await heads.Select(head => new
         {
@@ -187,8 +214,10 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
                     ? db.GrammarPracticeSessionItems.Count(item => item.SessionId == head.Id && item.AnsweredAt != null)
                     : head.Kind == TodayPracticeKind.LearningTopic
                         ? db.LearningTopicPracticeSessionItems.Count(item => item.SessionId == head.Id && item.AnsweredAt != null)
-                        : db.ListeningPracticeSessionItems.Count(item => item.SessionId == head.Id && item.AnsweredAt != null),
-            Name = head.Kind == TodayPracticeKind.WritingSystem
+                        : head.Kind == TodayPracticeKind.Listening
+                            ? db.ListeningPracticeSessionItems.Count(item => item.SessionId == head.Id && item.AnsweredAt != null)
+                            : db.ReadingPracticeSessionItems.Count(item => item.SessionId == head.Id && item.AnsweredAt != null),
+            Name = head.Kind == TodayPracticeKind.Reading ? head.NativeName : head.Kind == TodayPracticeKind.WritingSystem
                 ? db.WritingSystemTranslations.Where(name => name.WritingSystemId == head.ScopeId && (name.Locale == locale || name.Locale == "en"))
                     .OrderBy(name => name.Locale == locale ? 0 : 1).Select(name => name.Name).FirstOrDefault() ?? head.NativeName
                 : head.Kind == TodayPracticeKind.Grammar

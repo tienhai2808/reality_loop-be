@@ -1,3 +1,4 @@
+using Infrastructure.Persistence.Queries;
 using Application.Common.Exceptions;
 using Application.Common.Interfaces;
 using Application.Common.Models;
@@ -9,34 +10,18 @@ namespace Infrastructure.Persistence.Repositories;
 
 internal sealed class ReadingReadRepository(ApplicationDbContext db) : IReadingReadRepository
 {
-    private sealed class QuestionSource
-    {
-        public required ReadingQuestion Question { get; init; }
-        public required ReadingQuestionTranslation Translation { get; init; }
-    }
-
     private IQueryable<ReadingPassage> Passages(string language) =>
         from passage in db.ReadingPassages.AsNoTracking()
         join source in db.Languages.AsNoTracking() on passage.LanguageId equals source.Id
         where source.Code == language && source.IsEnabled && passage.IsPublished
         select passage;
 
-    private IQueryable<QuestionSource> CurrentQuestions(string locale) =>
-        from question in db.ReadingQuestions.AsNoTracking()
-        join passage in db.ReadingPassages.AsNoTracking() on question.ReadingPassageId equals passage.Id
-        from translation in db.ReadingQuestionTranslations.AsNoTracking()
-            .Where(translation => translation.ReadingQuestionId == question.Id && translation.QuestionVersion == question.Version &&
-                translation.Options.Length == question.Options.Length && (translation.Locale == locale || translation.Locale == "en"))
-            .OrderBy(translation => translation.Locale == locale ? 0 : 1).Take(1)
-        where passage.IsPublished && question.IsPublished && question.PassageVersion == passage.Version
-        select new QuestionSource { Question = question, Translation = translation };
-
     public async Task<ReadingPassagePage> GetPageAsync(string language, string locale, int pageSize, CatalogCursor? cursor, CancellationToken ct)
     {
         var query = Passages(language);
         if (cursor is not null) query = query.Where(passage => passage.SortOrder > cursor.SortOrder ||
             (passage.SortOrder == cursor.SortOrder && passage.Id > cursor.Id));
-        var questions = CurrentQuestions(locale);
+        var questions = ReadingSources.CurrentQuestions(db, locale);
         var items = await (
             from passage in query.OrderBy(passage => passage.SortOrder).ThenBy(passage => passage.Id).Take(pageSize + 1)
             from translation in db.ReadingPassageTranslations.AsNoTracking()
@@ -57,7 +42,7 @@ internal sealed class ReadingReadRepository(ApplicationDbContext db) : IReadingR
 
     public Task<ReadingPassageDto?> GetPassageAsync(string language, string code, string locale, CancellationToken ct)
     {
-        var questions = CurrentQuestions(locale);
+        var questions = ReadingSources.CurrentQuestions(db, locale);
         return (
             from passage in Passages(language).Where(passage => passage.Code == code)
             from translation in db.ReadingPassageTranslations.AsNoTracking()
@@ -74,7 +59,7 @@ internal sealed class ReadingReadRepository(ApplicationDbContext db) : IReadingR
     public async Task<ReadingQuestionPage?> GetQuestionsAsync(string language, string code, string locale, long passageVersion,
         int pageSize, CatalogCursor? cursor, CancellationToken ct)
     {
-        var questions = CurrentQuestions(locale);
+        var questions = ReadingSources.CurrentQuestions(db, locale);
         if (cursor is not null) questions = questions.Where(source => source.Question.SortOrder > cursor.SortOrder ||
             (source.Question.SortOrder == cursor.SortOrder && source.Question.Id > cursor.Id));
         // Retain the passage anchor for an empty/end page and for a revision precondition failure.

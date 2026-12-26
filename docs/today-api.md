@@ -27,7 +27,7 @@ Authorization: Bearer <accessToken>
 ```
 
 - `profileId` lấy từ flow LearningProfile đang chọn. API xác minh profile.UserId theo token; profile khác/mất quyền/không tồn tại cùng trả404.
-- `continueLimit` optional, mặc định5, từ1 đến20; là giới hạn **tổng** bài tiếp tục học trên cả bốn module.
+- `continueLimit` optional, mặc định5, từ1 đến20; là giới hạn **tổng** bài tiếp tục học trên cả năm module.
 - GET chỉ đọc, không đổi profile đang chọn, không phát lượt mới, không ghi nhận học/ôn hoặc cộng điểm.
 - Response200, `Cache-Control: no-store`; dùng policy rate limit `learning-profiles` hiện có. ID Snowflake trả string; giữ nguyên, không ép Number trong JavaScript.
 - Không cần truyền locale, languageCode, userId, status hay ngày bắt đầu/kết thúc. Scope và locale lấy từ profile; `asOf` lấy một lần bằng TimeProvider của backend.
@@ -44,7 +44,8 @@ Authorization: Bearer <accessToken>
 | progress.grammar | Tiến độ học các điểm ngữ pháp được publish |
 | progress.learningTopics | Thống kê các lượt luyện đọc chủ đề đã Completed |
 | progress.listening | Thống kê các lượt luyện nghe đã Completed |
-| continueLearning | Bài InProgress gần đây nhất từ bốn module, đã giới hạn |
+| progress.reading | Thống kê lượt đọc đoạn văn đã Completed |
+| continueLearning | Bài InProgress gần đây nhất từ năm module, đã giới hạn |
 | hasMoreContinueLearning | Còn bài InProgress ngoài preview hay không |
 
 Ví dụ minh họa đầy đủ (ID, count, tên không phải seed ID cố định):
@@ -115,6 +116,18 @@ Ví dụ minh họa đầy đủ (ID, count, tên không phải seed ID cố đ�
       "lastPracticedAt": null,
       "incorrectAnswerCount": 0,
       "accuracyPercentage": null
+    },
+    "reading": {
+      "learningProfileId": "7001",
+      "targetLanguage": "ja",
+      "totalPassageCount": 10,
+      "practicedPassageCount": 0,
+      "completedSessionCount": 0,
+      "answeredQuestionCount": 0,
+      "correctAnswerCount": 0,
+      "lastPracticedAt": null,
+      "incorrectAnswerCount": 0,
+      "accuracyPercentage": null
     }
   },
   "continueLearning": [{
@@ -151,8 +164,9 @@ Hàng đợi tự xác định AsOf của lần mở đó và giữ mốc qua cu
 - Bảng chữ: gộp số item của các writing system đã publish trong ngôn ngữ bật. Không phải số nét viết tay hoặc số lượt luyện.
 - Ngữ pháp: đếm các point publish, theo GrammarPointProgress. Luyện xong một session không tự đổi trạng thái point nếu module gốc không làm việc đó.
 - Hai phần trên có `notStarted = total − learning − completed`; completionPercentage = completed/total×100, round2, total0 thì0. Chưa học có LastStudiedAt null.
-- Đọc chủ đề và nghe: chỉ cộng lượt Completed đã được progress ghi nhận. InProgress/Abandoned không làm tăng answered/correct của summary. Accuracy = tổng đúng/tổng câu×100, round2; chưa có câu được tính thì null.
-- Chủ đề đã bắt đầu rồi bị ẩn vẫn có thể nằm trong totalTopicCount/progress, đúng phạm vi summary của từng module. Reading và listening có thể có totalTopicCount khác nhau theo dữ liệu lịch sử của chúng.
+- Luyện chủ đề, nghe và đọc đoạn văn chỉ cộng lượt Completed đã được progress ghi nhận. InProgress/Abandoned không làm tăng answered/correct của summary. Accuracy = tổng đúng/tổng câu×100, round2; chưa có câu được tính thì null.
+- Chủ đề đã bắt đầu rồi bị ẩn vẫn có thể nằm trong totalTopicCount/progress, đúng phạm vi summary của từng module. LearningTopics và Listening có thể có totalTopicCount khác nhau theo dữ liệu lịch sử của chúng.
+- Đọc đoạn văn dùng totalPassageCount/practicedPassageCount theo ReadingPassageProgress. Các đoạn đã bắt đầu rồi bị ẩn giữ kết quả trong summary.
 - Không gộp completionPercentage bảng chữ/ngữ pháp với accuracy luyện đọc/nghe thành một điểm chung. PracticedTopicCount không có nghĩa đã thành thạo chủ đề.
 
 isLanguageEnabled=false làm số liệu live như vocabulary, bảng chữ và ngữ pháp trở về phạm vi khả dụng rỗng. Các thống kê chủ đề cũ và lượt snapshot đang làm vẫn có thể được giữ để xem/tiếp tục. FE vẫn render continueLearning theo response, thay vì khóa toàn màn hình.
@@ -169,12 +183,13 @@ Kind là enum Application, không có enum/bảng mới trong DB:
 | Grammar | scopeId của grammar point hoặc null khi bài tổng hợp | `/api/v1/learning-profiles/{profileId}/grammar-practice/sessions/{id}` |
 | LearningTopic | scopeId của topic | `/api/v1/learning-profiles/{profileId}/learning-topic-practice/sessions/{id}` |
 | Listening | scopeId của topic | `/api/v1/learning-profiles/{profileId}/listening-practice/sessions/{id}` |
+| Reading | scopeId của đoạn đọc, scopeCode là passageCode | `/api/v1/learning-profiles/{profileId}/reading-practice/sessions/{id}` |
 
 - `id` là **session ID**, không phải scopeId. Dù ở hai module cùng topic thì session ID/kind khác nhau.
 - Tất cả card đều InProgress trong snapshot đọc. Completed/Abandoned không được đưa vào danh sách.
-- Sort toàn bộ theo UpdatedAt DESC → ID DESC → kind ASC làm tie-break cuối. kind thứ tự WritingSystem, Grammar, LearningTopic, Listening.
+- Sort toàn bộ theo UpdatedAt DESC → ID DESC → kind ASC làm tie-break cuối. kind thứ tự WritingSystem, Grammar, LearningTopic, Listening, Reading.
 - answeredCount tính từ các child đã có AnsweredAt; không tải options/audio/đáp án lên Today. questionCount là số câu đã phát, unansweredCount = questionCount − answeredCount.
-- scopeName dùng locale profile hiện tại → en → NativeName, kể cả scope đã ẩn. Đây là nhãn hiện tại của scope; nội dung khi GET detail vẫn theo snapshot của lượt.
+- scopeName của Reading dùng title snapshot của lượt. Các kind còn lại dùng locale profile hiện tại → en → NativeName, kể cả scope đã ẩn. Đây là nhãn hiện tại của scope; nội dung khi GET detail vẫn theo snapshot của lượt.
 - Grammar tổng hợp có scopeId/scopeCode/scopeName null. FE có thể đặt nhãn “Ngữ pháp tổng hợp”.
 - hasMoreContinueLearning là dấu hiệu preview còn bị cắt; không phải cursor. Muốn xem thêm, mở lịch sử của module tương ứng với status=InProgress theo tài liệu module.
 - Bấm card luôn GET detail mới nhất rồi dùng version của detail khi POST answer/abandon. Version trong Today chỉ là thông tin preview; tab khác có thể đã hoàn thành lượt sau khi Today tải.
@@ -184,7 +199,7 @@ Lượt snapshot vẫn mở lại khi scope ẩn/language tắt; audio file củ
 ## 5. Ghép FE
 
 1. Lấy profile đang chọn theo LearningProfile flow hiện có rồi gọi một GET Today cho profile đó.
-2. Render phần ôn từ, các card tiếp tục học và bốn khu vực tiến độ từ cùng response. Dùng `profile.targetLanguage` cho nhãn/ngữ cảnh màn hình.
+2. Render phần ôn từ, các card tiếp tục học và năm khu vực tiến độ từ cùng response. Dùng `profile.targetLanguage` cho nhãn/ngữ cảnh màn hình.
 3. Khi bấm ôn từ, mở VocabularyLearning; khi bấm card, mở GET detail theo kind. Nếu detail đã terminal, hiển thị kết quả hoặc trạng thái hiện tại.
 4. Sau review từ, trả lời/bỏ dở/hoàn thành bài hoặc cập nhật progress/preferences, invalidate Today của đúng profile. Refetch khi quay lại màn hình/focus để thấy thay đổi từ tab khác.
 5. Cache/query key có profileId và continueLimit; đổi profile thì hủy request cũ và không gán response cũ cho profile mới. Logout xóa state cá nhân theo auth flow hiện có.
@@ -192,7 +207,7 @@ Lượt snapshot vẫn mở lại khi scope ẩn/language tắt; audio file củ
 Ví dụ nối vào wrapper API đã có (base URL gồm /api/v1, tự attach Bearer và xử lý refresh/ProblemDetails):
 
 ```ts
-type PracticeKind = 'WritingSystem' | 'Grammar' | 'LearningTopic' | 'Listening';
+type PracticeKind = 'WritingSystem' | 'Grammar' | 'LearningTopic' | 'Listening' | 'Reading';
 interface ContinueCard {
   kind: PracticeKind;
   id: string;
@@ -216,6 +231,12 @@ interface PracticeProgress {
   answeredQuestionCount: number; correctAnswerCount: number; incorrectAnswerCount: number;
   accuracyPercentage: number | null; lastPracticedAt: string | null;
 }
+interface ReadingProgress {
+  learningProfileId: string; targetLanguage: string;
+  totalPassageCount: number; practicedPassageCount: number; completedSessionCount: number;
+  answeredQuestionCount: number; correctAnswerCount: number; incorrectAnswerCount: number;
+  accuracyPercentage: number | null; lastPracticedAt: string | null;
+}
 interface TodayOverview {
   profile: LearningProfile; // dùng type LearningProfile hiện có, các ID vẫn là string
   isLanguageEnabled: boolean;
@@ -226,7 +247,7 @@ interface TodayOverview {
   };
   progress: {
     writingSystems: CatalogProgress; grammar: CatalogProgress;
-    learningTopics: PracticeProgress; listening: PracticeProgress;
+    learningTopics: PracticeProgress; listening: PracticeProgress; reading: ReadingProgress;
   };
   continueLearning: ContinueCard[];
   hasMoreContinueLearning: boolean;
@@ -242,6 +263,7 @@ const detailPath = (profileId: string, card: ContinueCard): string => {
     case 'Grammar': return `${prefix}/grammar-practice/sessions/${card.id}`;
     case 'LearningTopic': return `${prefix}/learning-topic-practice/sessions/${card.id}`;
     case 'Listening': return `${prefix}/listening-practice/sessions/${card.id}`;
+    case 'Reading': return `${prefix}/reading-practice/sessions/${card.id}`;
   }
 };
 // GET detailPath(...) theo DTO của module, rồi mới cho trả lời bằng version mới nhất.
@@ -297,7 +319,7 @@ Test boot HTTP thật với auth giả, PostgreSQL thật và SQL interceptor; k
 
 Kiểm tra đối chiếu các summary API gốc, thứ tự/limit global, quyền sở hữu, zero state, tên locale fallback, source ẩn/language tắt, no-store/rate-limit, query budget và resume link. So sánh fingerprint toàn bộ profile/selection/learning histories trước-sau các GET để xác minh không ghi dữ liệu. Test concurrency hoàn thành bài nghe bằng connection khác ngay giữa SQL1 và SQL2, xác minh response cũ nhất quán và request sau thấy cả progress/terminal state đã commit.
 
-Các API tiếp tục học/ghi kết quả theo tài liệu: [từ vựng](vocabulary-learning-api.md), [bảng chữ](writing-system-practice-api.md), [ngữ pháp](grammar-practice-api.md), [chủ đề](learning-topic-practice-api.md), [nghe](listening-practice-api.md).
+Các API tiếp tục học/ghi kết quả theo tài liệu: [từ vựng](vocabulary-learning-api.md), [bảng chữ](writing-system-practice-api.md), [ngữ pháp](grammar-practice-api.md), [chủ đề](learning-topic-practice-api.md), [nghe](listening-practice-api.md), [đọc đoạn văn](reading-practice-api.md).
 
 Kết quả xác minh ngày 2026-12-11 trên PostgreSQL17 biệt lập:
 
