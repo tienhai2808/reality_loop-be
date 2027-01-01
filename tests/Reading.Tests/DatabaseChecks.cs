@@ -132,6 +132,10 @@ internal static class DatabaseChecks
             !await db.ReadingPassageTranslations.AnyAsync(row => row.Id == 9700003) && !await db.ReadingQuestionTranslations.AnyAsync(row => row.Id == 9700004),
             "Generic language cascade removes the whole reading subtree for a newly added language.");
         var questionIds = await db.ReadingQuestions.Where(row => row.ReadingPassageId == root.Id).Select(row => row.Id).ToArrayAsync();
+        await Reject($"DELETE FROM reading_passages WHERE id={root.Id}", PostgresErrorCodes.ForeignKeyViolation);
+        // Latest seed references every passage. Verify its source protection above, then remove
+        // the later modules before testing the reading catalog's own independent cascade.
+        await migrator.MigrateAsync("20261218134315_AddReadingCatalog");
         await db.ReadingPassages.Where(row => row.Id == root.Id).ExecuteDeleteAsync();
         Check.That(!await db.ReadingQuestions.AnyAsync(row => row.ReadingPassageId == root.Id) &&
             !await db.ReadingPassageTranslations.AnyAsync(row => row.ReadingPassageId == root.Id) &&

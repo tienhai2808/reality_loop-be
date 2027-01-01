@@ -1,5 +1,6 @@
 using Domain.Common;
 using Domain.Curriculum;
+using Infrastructure.Persistence.Seeding.Curriculum;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -29,5 +30,6 @@ internal sealed class LearningCourseTranslationConfiguration : IEntityTypeConfig
         builder.Property(x => x.UpdatedAt).HasColumnName("updated_at").HasColumnType("timestamp with time zone").IsRequired();
         builder.HasOne<LearningCourse>().WithMany().HasForeignKey(x => x.LearningCourseId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => new { x.LearningCourseId, x.Locale }).IsUnique().HasDatabaseName("ux_learning_course_translations_parent_locale");
+        builder.HasData(CurriculumSeedData.CourseTranslations);
     }
 }

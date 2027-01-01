@@ -39,5 +39,6 @@ internal sealed class HandwritingPracticeCharacterConfiguration : IEntityTypeCon
             .HasDatabaseName("ux_handwriting_characters_attempt_position");
         // Repeated letters are valid; do not make (attempt_id, template_id) unique.
         builder.HasIndex(x => x.TemplateId).HasDatabaseName("ix_handwriting_characters_template_id");
+        builder.HasAlternateKey(x => new { x.Id, x.AttemptId, x.TemplateId }).HasName("ak_handwriting_characters_result_scope");
     }
 }

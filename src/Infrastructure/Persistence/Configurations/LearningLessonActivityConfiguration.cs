@@ -1,4 +1,5 @@
 using Domain.Curriculum;
+using Infrastructure.Persistence.Seeding.Curriculum;
 using Domain.Grammar;
 using Domain.LearningTopics;
 using Domain.Pronunciation;
@@ -81,5 +82,7 @@ internal sealed class LearningLessonActivityConfiguration : IEntityTypeConfigura
         builder.HasIndex(x => new { x.GrammarPointId, x.LanguageId }).HasFilter("grammar_point_id IS NOT NULL").HasDatabaseName("ix_learning_lesson_activities_grammar");
         builder.HasIndex(x => new { x.LearningTopicId, x.LanguageId }).HasFilter("learning_topic_id IS NOT NULL").HasDatabaseName("ix_learning_lesson_activities_topic");
         builder.HasIndex(x => new { x.ReadingPassageId, x.LanguageId }).HasFilter("reading_passage_id IS NOT NULL").HasDatabaseName("ix_learning_lesson_activities_reading");
+        builder.HasData(CurriculumSeedData.Activities);
+        builder.HasAlternateKey(x => new { x.Id, x.LearningLessonId, x.LanguageId, x.Kind }).HasName("ak_lesson_activities_session_scope");
     }
 }

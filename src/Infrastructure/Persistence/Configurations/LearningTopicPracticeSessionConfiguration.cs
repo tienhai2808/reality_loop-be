@@ -67,5 +67,6 @@ internal sealed class LearningTopicPracticeSessionConfiguration : IEntityTypeCon
             .HasDatabaseName("ix_topic_practice_sessions_profile_topic_history");
         builder.HasIndex(x => new { x.LanguageId, x.TargetLanguage }).HasDatabaseName("ix_topic_practice_sessions_language");
         builder.HasIndex(x => new { x.LearningTopicId, x.LanguageId }).HasDatabaseName("ix_topic_practice_sessions_topic");
+        builder.HasAlternateKey(x => new { x.Id, x.LearningProfileId, x.LearningTopicId }).HasName("ak_learning_topic_session_lesson_scope");
     }
 }

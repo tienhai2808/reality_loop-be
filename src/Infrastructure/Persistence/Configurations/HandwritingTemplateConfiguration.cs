@@ -50,5 +50,6 @@ internal sealed class HandwritingTemplateConfiguration : IEntityTypeConfiguratio
         builder.HasIndex(x => new { x.WritingSystemItemId, x.Revision }).IsUnique()
             .HasDatabaseName("ux_handwriting_templates_item_revision");
         builder.HasData(CatalogSeedData.HandwritingTemplateRows);
+        builder.HasAlternateKey(x => new { x.Id, x.WritingSystemItemId }).HasName("ak_handwriting_templates_id_item");
     }
 }

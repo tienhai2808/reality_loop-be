@@ -5,7 +5,10 @@ artifacts/
 src/Infrastructure/Persistence/Seeding/Audio/manifest.json.tmp
 docs/*
 !docs/curriculum-model.md
+!docs/learning-lessons-model.md
+!docs/learning-lessons-api.md
 !docs/curriculum-api.md
+!docs/curriculum-seed.md
 !docs/ai-setup-api.md
 !docs/ai-setup-architecture.md
 !docs/learning-profiles-api.md

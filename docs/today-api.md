@@ -47,6 +47,7 @@ Authorization: Bearer <accessToken>
 | progress.reading | Thống kê lượt đọc đoạn văn đã Completed |
 | continueLearning | Bài InProgress gần đây nhất từ năm module, đã giới hạn |
 | hasMoreContinueLearning | Còn bài InProgress ngoài preview hay không |
+| nextLesson | Bài curriculum đang học hoặc bài published chưa hoàn thành hiện hành kế tiếp; contract trong [learning-lessons-api.md](learning-lessons-api.md) |
 
 Ví dụ minh họa đầy đủ (ID, count, tên không phải seed ID cố định):
 
@@ -290,7 +291,8 @@ Error theo ProblemDetails có traceId. GET an toàn để refetch; không tạo 
 - SQL1: lọc owner/profile rồi left-join các aggregate đã group về tối đa một row/profile. Không nhân chéo item vocabulary×bảng chữ×grammar; đếm/tổng hợp ở PostgreSQL, không tải histories về app để đếm. Trường hợp không có dữ liệu giữ lại profile và trả0/null.
 - SQL2: mỗi nguồn InProgress lấy TOP(limit+1) trước UNION ALL, sau đó lấy TOP(limit+1) toàn bộ. AnsweredCount và nhãn locale chỉ project cho danh sách cuối, không tải child snapshots. Có row dư thì cắt một row và bật hasMoreContinueLearning.
 - Mỗi branch lọc owner/profile/ngôn ngữ; query dùng các index profile/scope hiện có. Payload tối đa20 card, không dùng OFFSET hoặc query theo vòng lặp card.
-- Hai câu đọc nằm trong một transaction RepeatableRead ngắn, không có ghi hay thời gian chờ tương tác người dùng. Profile/preferences, summary và resume cùng snapshot MVCC dù có request khác commit giữa hai câu đọc.
+- SQL3: lấy nextLesson bằng truy vấn tiến độ/edition trong SQL, ưu tiên phiên active rồi theo thứ tự curriculum.
+- Ba câu đọc nằm trong một transaction RepeatableRead ngắn, không có ghi hay thời gian chờ tương tác người dùng. Profile/preferences, summary, resume và nextLesson cùng snapshot MVCC dù có request khác commit giữa các câu đọc.
 - AsOf là clock cutoff cho due, không phải tham số truy vấn lịch sử DB tại một thời điểm quá khứ. Lần refetch sau sẽ thấy các commit mới.
 - Transaction/read đều awaited tuần tự, không Task.WhenAll trên DbContext. Dùng AsNoTracking; GET không phát ID hay gọi AI/R2.
 
@@ -298,7 +300,7 @@ Budget SQL command (không tính BEGIN/COMMIT/rollback của driver):
 
 | Request | SQL |
 | --- | ---: |
-| Thành công, kể cả profile chưa học/chưa có catalog | 2 |
+| Thành công, kể cả profile chưa học/chưa có catalog | 3 |
 | Profile thiếu/không thuộc user | 1 |
 | Input/auth/rate-limit bị chặn | 0 |
 

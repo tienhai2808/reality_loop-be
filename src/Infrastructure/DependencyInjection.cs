@@ -38,6 +38,8 @@ public static class DependencyInjection
         services.AddScoped<ILearningTopicRepository, LearningTopicRepository>();
         services.AddScoped<IReadingReadRepository, ReadingReadRepository>();
         services.AddScoped<ICurriculumReadRepository, CurriculumReadRepository>();
+        services.AddScoped<ILearningLessonRepository, LearningLessonRepository>();
+        services.AddScoped<ILearningLessonReadRepository, LearningLessonReadRepository>();
         services.AddScoped<IReadingPracticeRepository, ReadingPracticeRepository>();
         services.AddScoped<IReadingPassageProgressRepository, ReadingPassageProgressRepository>();
         services.AddScoped<ITodayReadRepository, TodayReadRepository>();

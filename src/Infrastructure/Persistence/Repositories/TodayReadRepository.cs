@@ -15,7 +15,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence.Repositories;
 
-internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadRepository
+internal sealed class TodayReadRepository(ApplicationDbContext db, ILearningLessonReadRepository lessons) : ITodayReadRepository
 {
     public async Task<TodayOverviewDto?> GetAsync(long userId, long profileId, int continueLimit, DateTimeOffset asOf, CancellationToken ct)
     {
@@ -132,9 +132,10 @@ internal sealed class TodayReadRepository(ApplicationDbContext db) : ITodayReadR
             row.Profile.ExplanationLanguage, continueLimit, ct);
         var hasMore = sessions.Count > continueLimit;
         if (hasMore) sessions.RemoveAt(sessions.Count - 1);
+        var nextLesson = await lessons.GetNextAsync(userId, profileId, null, ct);
         await transaction.CommitAsync(ct);
         return new TodayOverviewDto(LearningProfileDto.From(row.Profile), row.Enabled, asOf, row.Vocabulary,
-            new TodayProgressDto(row.Writing, row.Grammar, row.Topics, row.Listening, row.Reading), sessions, hasMore);
+            new TodayProgressDto(row.Writing, row.Grammar, row.Topics, row.Listening, row.Reading), sessions, hasMore, nextLesson);
     }
 
     private sealed class SessionHead

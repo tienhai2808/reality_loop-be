@@ -17,14 +17,18 @@ internal sealed class CurriculumActivitySourceRow
     public int? TemplateRevision { get; init; }
     public long? TemplateVersion { get; init; }
     public int? QuestionCount { get; init; }
+    public DateTimeOffset UpdatedAt { get; init; }
 }
 
 internal static class CurriculumActivitySources
 {
     public static async Task<IReadOnlyList<CurriculumActivitySourceRow>> GetAsync(ApplicationDbContext db, long[] activityIds,
-        string locale, CancellationToken ct)
+        string locale, CancellationToken ct) => await Query(db,
+            db.LearningLessonActivities.AsNoTracking().Where(activity => activityIds.Contains(activity.Id)), locale).ToListAsync(ct);
+
+    internal static IQueryable<CurriculumActivitySourceRow> Query(ApplicationDbContext db,
+        IQueryable<LearningLessonActivity> activities, string locale, bool withCounts = true)
     {
-        var activities = db.LearningLessonActivities.AsNoTracking().Where(activity => activityIds.Contains(activity.Id));
         var readings = from reading in db.WritingSystemItemReadings.AsNoTracking()
             join item in db.WritingSystemItems.AsNoTracking() on reading.WritingSystemItemId equals item.Id
             where activities.Any(activity => activity.WritingSystemId == item.WritingSystemId && activity.Kind == LearningActivityKind.WritingSystemPractice)
@@ -47,6 +51,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = system.UpdatedAt,
                 Code = system.Code,
                 RelatedCode = null,
                 NativeTitle = system.NativeName,
@@ -57,7 +62,7 @@ internal static class CurriculumActivitySources
                 TemplateId = null,
                 TemplateRevision = null,
                 TemplateVersion = null,
-                QuestionCount = activity.Kind == LearningActivityKind.WritingSystemPractice
+                QuestionCount = withCounts && activity.Kind == LearningActivityKind.WritingSystemPractice
                     ? writingCounts.Where(count => count.WritingSystemId == system.Id).OrderByDescending(count => count.Count).Select(count => (int?)count.Count).FirstOrDefault() ?? 0 : null
             };
         var handwriting =
@@ -71,6 +76,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = template != null && template.UpdatedAt > system.UpdatedAt && template.UpdatedAt > item.UpdatedAt ? template.UpdatedAt : (system.UpdatedAt > item.UpdatedAt ? system.UpdatedAt : item.UpdatedAt),
                 Code = system.Code,
                 RelatedCode = item.Code,
                 NativeTitle = item.Symbol,
@@ -92,6 +98,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = rule.UpdatedAt,
                 Code = rule.Code,
                 RelatedCode = null,
                 NativeTitle = rule.NativeName,
@@ -115,6 +122,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = entry.UpdatedAt > sense.UpdatedAt ? entry.UpdatedAt : sense.UpdatedAt,
                 Code = entry.Code,
                 RelatedCode = sense.Code,
                 NativeTitle = entry.Term,
@@ -136,6 +144,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = point.UpdatedAt,
                 Code = point.Code,
                 RelatedCode = null,
                 NativeTitle = point.NativeName,
@@ -146,7 +155,7 @@ internal static class CurriculumActivitySources
                 TemplateId = null,
                 TemplateRevision = null,
                 TemplateVersion = null,
-                QuestionCount = activity.Kind == LearningActivityKind.GrammarPractice ? db.GrammarExercises.Count(exercise => exercise.GrammarPointId == point.Id && exercise.IsPublished &&
+                QuestionCount = withCounts && activity.Kind == LearningActivityKind.GrammarPractice ? db.GrammarExercises.Count(exercise => exercise.GrammarPointId == point.Id && exercise.IsPublished &&
                     db.GrammarExerciseTranslations.Any(translation => translation.GrammarExerciseId == exercise.Id && (translation.Locale == locale || translation.Locale == "en"))) : null
             };
         var topics =
@@ -159,6 +168,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = topic.UpdatedAt,
                 Code = topic.Code,
                 RelatedCode = null,
                 NativeTitle = topic.NativeName,
@@ -169,8 +179,8 @@ internal static class CurriculumActivitySources
                 TemplateId = null,
                 TemplateRevision = null,
                 TemplateVersion = null,
-                QuestionCount = activity.Kind == LearningActivityKind.ListeningPractice ? listening.Count(source => source.Item.LearningTopicId == topic.Id)
-                    : activity.Kind == LearningActivityKind.LearningTopicPractice ? db.LearningTopicItems.Count(item => item.LearningTopicId == topic.Id &&
+                QuestionCount = withCounts && activity.Kind == LearningActivityKind.ListeningPractice ? listening.Count(source => source.Item.LearningTopicId == topic.Id)
+                    : withCounts && activity.Kind == LearningActivityKind.LearningTopicPractice ? db.LearningTopicItems.Count(item => item.LearningTopicId == topic.Id &&
                         db.VocabularyEntries.Any(entry => entry.Id == item.VocabularyEntryId && entry.LanguageId == topic.LanguageId && entry.IsPublished)) : null
             };
         var passages =
@@ -182,6 +192,7 @@ internal static class CurriculumActivitySources
             select new CurriculumActivitySourceRow
             {
                 ActivityId = activity.Id,
+                UpdatedAt = passage.UpdatedAt,
                 Code = passage.Code,
                 RelatedCode = null,
                 NativeTitle = passage.Title,
@@ -192,8 +203,8 @@ internal static class CurriculumActivitySources
                 TemplateId = null,
                 TemplateRevision = null,
                 TemplateVersion = null,
-                QuestionCount = activity.Kind == LearningActivityKind.ReadingPractice ? readingQuestions.Count(source => source.Question.ReadingPassageId == passage.Id) : null
+                QuestionCount = withCounts && activity.Kind == LearningActivityKind.ReadingPractice ? readingQuestions.Count(source => source.Question.ReadingPassageId == passage.Id) : null
             };
-        return await writing.Concat(handwriting).Concat(pronunciation).Concat(vocabulary).Concat(grammar).Concat(topics).Concat(passages).ToListAsync(ct);
+        return writing.Concat(handwriting).Concat(pronunciation).Concat(vocabulary).Concat(grammar).Concat(topics).Concat(passages);
     }
 }

@@ -1,3 +1,12 @@
+using Application.LearningLessons.Queries.GetNextLearningLesson;
+using Application.LearningLessons.Queries.GetLearningLessonSessions;
+using Application.LearningLessons.Queries.GetLearningLessonSession;
+using Application.LearningLessons.Queries.GetLearningLessonProgressSummary;
+using Application.LearningLessons.Queries.GetLearningLessonProgressDetail;
+using Application.LearningLessons.Queries.GetLearningLessonProgress;
+using Application.LearningLessons.Commands.StartLearningLesson;
+using Application.LearningLessons.Commands.CompleteLearningLessonActivity;
+using Application.LearningLessons.Commands.AbandonLearningLessonSession;
 using Application.Curriculum.Queries.GetLearningCourses;
 using Application.Curriculum.Queries.GetLearningCourse;
 using Application.Curriculum.Queries.GetLearningUnits;
@@ -187,6 +196,15 @@ public static class DependencyInjection
         services.AddScoped<GetReadingPassageProgressQueryHandler>();
         services.AddScoped<GetReadingPassageProgressPageQueryHandler>();
         services.AddScoped<GetReadingPassageProgressSummaryQueryHandler>();
+        services.AddScoped<AbandonLearningLessonSessionCommandHandler>();
+        services.AddScoped<CompleteLearningLessonActivityCommandHandler>();
+        services.AddScoped<StartLearningLessonCommandHandler>();
+        services.AddScoped<GetLearningLessonProgressQueryHandler>();
+        services.AddScoped<GetLearningLessonProgressDetailQueryHandler>();
+        services.AddScoped<GetLearningLessonProgressSummaryQueryHandler>();
+        services.AddScoped<GetLearningLessonSessionQueryHandler>();
+        services.AddScoped<GetLearningLessonSessionsQueryHandler>();
+        services.AddScoped<GetNextLearningLessonQueryHandler>();
         services.AddScoped<GetLearningCoursesQueryHandler>();
         services.AddScoped<GetLearningCourseQueryHandler>();
         services.AddScoped<GetLearningUnitsQueryHandler>();

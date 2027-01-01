@@ -1,0 +1,3222 @@
+[
+  {
+    "languageCode": "ja",
+    "code": "intro",
+    "title": {
+      "native": "日本語の第一歩",
+      "vi": "Tiếng Nhật nhập môn",
+      "en": "First steps in Japanese"
+    },
+    "description": {
+      "native": "文字と音から始め、挨拶、数字、日時、家族、買い物、移動、仕事の基礎を学びます。既存の学習教材と練習を順番に進める入門コースです。",
+      "vi": "Bắt đầu từ chữ viết và phát âm, rồi học chào hỏi, số, thời gian, gia đình, mua sắm, đi lại và công việc qua nội dung cùng bài luyện hiện có.",
+      "en": "Start with script and sounds, then explore greetings, numbers, time, family, shopping, transport and work using the existing study materials and practice activities."
+    },
+    "units": [
+      {
+        "key": 1,
+        "code": "script-and-sounds",
+        "title": {
+          "native": "文字と音",
+          "vi": "Chữ viết và âm thanh",
+          "en": "Script and sounds"
+        },
+        "description": {
+          "native": "仮名の形、読み方、書き順と基本の音を学びます。",
+          "vi": "Nhận biết, luyện đọc và tập viết kana; phân biệt các đặc điểm phát âm cơ bản.",
+          "en": "Recognize, read and write kana, then distinguish basic sound patterns."
+        },
+        "lessons": [
+          {
+            "key": 1,
+            "code": "hiragana-basics",
+            "title": {
+              "native": "ひらがなの基礎",
+              "vi": "Làm quen Hiragana",
+              "en": "Hiragana basics"
+            },
+            "objective": {
+              "native": "ひらがなを見分け、あいうえおの書き順を練習します。",
+              "vi": "Nhận biết Hiragana và luyện thứ tự nét của あ・い・う・え・お.",
+              "en": "Recognize Hiragana and practise the stroke order of あ, い, う, え and お."
+            },
+            "activities": [
+              {
+                "kind": "WritingSystemStudy",
+                "sourceCode": "hiragana",
+                "key": 1,
+                "code": "study-hiragana"
+              },
+              {
+                "kind": "WritingSystemPractice",
+                "sourceCode": "hiragana",
+                "key": 2,
+                "code": "recognize-hiragana"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "hiragana",
+                "relatedCode": "kana-r0-c0",
+                "key": 3,
+                "code": "write-hiragana-kana-r0-c0"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "hiragana",
+                "relatedCode": "kana-r0-c1",
+                "key": 4,
+                "code": "write-hiragana-kana-r0-c1"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "hiragana",
+                "relatedCode": "kana-r0-c2",
+                "key": 5,
+                "code": "write-hiragana-kana-r0-c2"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "hiragana",
+                "relatedCode": "kana-r0-c3",
+                "key": 6,
+                "code": "write-hiragana-kana-r0-c3"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "hiragana",
+                "relatedCode": "kana-r0-c4",
+                "key": 7,
+                "code": "write-hiragana-kana-r0-c4"
+              }
+            ]
+          },
+          {
+            "key": 2,
+            "code": "kana-sound-changes",
+            "title": {
+              "native": "濁音と拗音",
+              "vi": "Âm đục và âm ghép",
+              "en": "Voiced and contracted sounds"
+            },
+            "objective": {
+              "native": "濁点・半濁点と小さいゃゅょによる音の違いを学びます。",
+              "vi": "Phân biệt dấu đục, bán đục và âm ghép với ゃ・ゅ・ょ nhỏ.",
+              "en": "Distinguish voiced and p sounds and combinations with small ゃ, ゅ and ょ."
+            },
+            "activities": [
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "dakuten-handakuten",
+                "key": 1,
+                "code": "pronounce-dakuten-handakuten"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "contracted-sounds",
+                "key": 2,
+                "code": "pronounce-contracted-sounds"
+              }
+            ]
+          },
+          {
+            "key": 3,
+            "code": "katakana-basics",
+            "title": {
+              "native": "カタカナの基礎",
+              "vi": "Làm quen Katakana",
+              "en": "Katakana basics"
+            },
+            "objective": {
+              "native": "カタカナを見分け、アイウエオを書き、外来語の音を確認します。",
+              "vi": "Nhận biết Katakana, tập viết ア・イ・ウ・エ・オ và xem cách ghi âm từ mượn.",
+              "en": "Recognize Katakana, write ア, イ, ウ, エ and オ, and explore loanword sounds."
+            },
+            "activities": [
+              {
+                "kind": "WritingSystemStudy",
+                "sourceCode": "katakana",
+                "key": 1,
+                "code": "study-katakana"
+              },
+              {
+                "kind": "WritingSystemPractice",
+                "sourceCode": "katakana",
+                "key": 2,
+                "code": "recognize-katakana"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "katakana",
+                "relatedCode": "kana-r0-c0",
+                "key": 3,
+                "code": "write-katakana-kana-r0-c0"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "katakana",
+                "relatedCode": "kana-r0-c1",
+                "key": 4,
+                "code": "write-katakana-kana-r0-c1"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "katakana",
+                "relatedCode": "kana-r0-c2",
+                "key": 5,
+                "code": "write-katakana-kana-r0-c2"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "katakana",
+                "relatedCode": "kana-r0-c3",
+                "key": 6,
+                "code": "write-katakana-kana-r0-c3"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "katakana",
+                "relatedCode": "kana-r0-c4",
+                "key": 7,
+                "code": "write-katakana-kana-r0-c4"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "loanword-combinations",
+                "key": 8,
+                "code": "pronounce-loanword-combinations"
+              }
+            ]
+          },
+          {
+            "key": 4,
+            "code": "rhythm-and-length",
+            "title": {
+              "native": "拍と音の長さ",
+              "vi": "Nhịp và độ dài âm",
+              "en": "Rhythm and sound length"
+            },
+            "objective": {
+              "native": "拍を意識し、長音・促音・んの違いを確認します。",
+              "vi": "Nhận biết nhịp mora, nguyên âm dài, âm ngắt và âm ん qua ví dụ.",
+              "en": "Recognize mora timing, long vowels, geminate consonants and ん in examples."
+            },
+            "activities": [
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "mora-timing",
+                "key": 1,
+                "code": "pronounce-mora-timing"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "long-vowels",
+                "key": 2,
+                "code": "pronounce-long-vowels"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "geminate-consonants",
+                "key": 3,
+                "code": "pronounce-geminate-consonants"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "syllabic-n",
+                "key": 4,
+                "code": "pronounce-syllabic-n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 2,
+        "code": "introductions",
+        "title": {
+          "native": "挨拶と自己紹介",
+          "vi": "Chào hỏi và giới thiệu",
+          "en": "Greetings and introductions"
+        },
+        "description": {
+          "native": "挨拶から自己紹介と簡単な質問へ進みます。",
+          "vi": "Học chào hỏi, giới thiệu bản thân và đặt câu hỏi đơn giản.",
+          "en": "Move from greetings to introducing yourself and asking simple questions."
+        },
+        "lessons": [
+          {
+            "key": 5,
+            "code": "greetings",
+            "title": {
+              "native": "毎日の挨拶",
+              "vi": "Chào hỏi hằng ngày",
+              "en": "Everyday greetings"
+            },
+            "objective": {
+              "native": "時間帯に合う挨拶と、お礼・お詫びの言葉を選びます。",
+              "vi": "Chọn lời chào theo thời điểm, lời cảm ơn và xin lỗi cơ bản.",
+              "en": "Choose greetings for different times of day and basic thanks and apologies."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ohayou",
+                "relatedCode": "ohayou",
+                "key": 1,
+                "code": "vocabulary-ohayou-ohayou"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "konnichiwa",
+                "relatedCode": "konnichiwa",
+                "key": 2,
+                "code": "vocabulary-konnichiwa-konnichiwa"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "konbanwa",
+                "relatedCode": "konbanwa",
+                "key": 3,
+                "code": "vocabulary-konbanwa-konbanwa"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "arigatou",
+                "relatedCode": "arigatou",
+                "key": 4,
+                "code": "vocabulary-arigatou-arigatou"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "sumimasen",
+                "relatedCode": "sumimasen",
+                "key": 5,
+                "code": "vocabulary-sumimasen-sumimasen"
+              }
+            ]
+          },
+          {
+            "key": 6,
+            "code": "introduce-yourself",
+            "title": {
+              "native": "私は学生です",
+              "vi": "Giới thiệu bản thân",
+              "en": "Introduce yourself"
+            },
+            "objective": {
+              "native": "ですを使って身分を述べ、学生の自己紹介文を読みます。",
+              "vi": "Dùng câu danh từ với です để giới thiệu và đọc đoạn tự giới thiệu của sinh viên.",
+              "en": "Use noun sentences with です to introduce yourself and read a student introduction."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "watashi",
+                "relatedCode": "watashi",
+                "key": 1,
+                "code": "vocabulary-watashi-watashi"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "gakusei",
+                "relatedCode": "student",
+                "key": 2,
+                "code": "vocabulary-gakusei-student"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "sensei",
+                "relatedCode": "teacher",
+                "key": 3,
+                "code": "vocabulary-sensei-teacher"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "noun-copula",
+                "key": 4,
+                "code": "grammar-noun-copula"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "noun-copula",
+                "key": 5,
+                "code": "grammar-practice-noun-copula"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "noun-negation",
+                "key": 6,
+                "code": "grammar-noun-negation"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "noun-negation",
+                "key": 7,
+                "code": "grammar-practice-noun-negation"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "introductions-student",
+                "key": 8,
+                "code": "read-introductions-student"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "introductions-student",
+                "key": 9,
+                "code": "comprehension-introductions-student"
+              }
+            ]
+          },
+          {
+            "key": 7,
+            "code": "simple-questions",
+            "title": {
+              "native": "質問してみよう",
+              "vi": "Đặt câu hỏi đơn giản",
+              "en": "Ask simple questions"
+            },
+            "objective": {
+              "native": "かで質問し、指示詞と助詞の読み方を確認します。",
+              "vi": "Đặt câu hỏi với か, nhận biết từ chỉ định và cách đọc trợ từ.",
+              "en": "Ask questions with か and recognize demonstratives and particle readings."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "dare",
+                "relatedCode": "dare",
+                "key": 1,
+                "code": "vocabulary-dare-dare"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "nani",
+                "relatedCode": "nani",
+                "key": 2,
+                "code": "vocabulary-nani-nani"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kore",
+                "relatedCode": "kore",
+                "key": 3,
+                "code": "vocabulary-kore-kore"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "sore",
+                "relatedCode": "sore",
+                "key": 4,
+                "code": "vocabulary-sore-sore"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "particle-readings",
+                "key": 5,
+                "code": "pronounce-particle-readings"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "question-ka",
+                "key": 6,
+                "code": "grammar-question-ka"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "question-ka",
+                "key": 7,
+                "code": "grammar-practice-question-ka"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "demonstratives",
+                "key": 8,
+                "code": "grammar-demonstratives"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "demonstratives",
+                "key": 9,
+                "code": "grammar-practice-demonstratives"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 3,
+        "code": "numbers-and-contact",
+        "title": {
+          "native": "数字と個人情報",
+          "vi": "Số đếm và thông tin cá nhân",
+          "en": "Numbers and personal details"
+        },
+        "description": {
+          "native": "数字を使って年齢や電話番号を伝える練習をします。",
+          "vi": "Dùng số để đọc tuổi và trao đổi số điện thoại.",
+          "en": "Use numbers to read ages and exchange phone numbers."
+        },
+        "lessons": [
+          {
+            "key": 8,
+            "code": "numbers",
+            "title": {
+              "native": "数を読む",
+              "vi": "Đọc số đếm",
+              "en": "Read numbers"
+            },
+            "objective": {
+              "native": "基本の数と桁の組み合わせ方を学び、数字を見て・聞いて練習します。",
+              "vi": "Đọc số cơ bản, xem quy tắc ghép hàng và luyện nhận biết qua chữ, âm thanh.",
+              "en": "Read basic numbers, study place-value combinations and practise written and listening recognition."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "numbers",
+                "key": 1,
+                "code": "topic-numbers"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "numbers",
+                "key": 2,
+                "code": "topic-practice-numbers"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "numbers",
+                "key": 3,
+                "code": "listen-numbers"
+              }
+            ]
+          },
+          {
+            "key": 9,
+            "code": "age",
+            "title": {
+              "native": "年齢を伝える",
+              "vi": "Nói tuổi",
+              "en": "Give your age"
+            },
+            "objective": {
+              "native": "歳の読み方と例外を調べ、年齢の質問に慣れます。",
+              "vi": "Tra cách đọc tuổi với 歳, các ngoại lệ và mẫu hỏi tuổi.",
+              "en": "Look up age readings with 歳, irregular forms and age questions."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "age",
+                "key": 1,
+                "code": "topic-age"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "age",
+                "key": 2,
+                "code": "topic-practice-age"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "age",
+                "key": 3,
+                "code": "listen-age"
+              }
+            ]
+          },
+          {
+            "key": 10,
+            "code": "phone-numbers",
+            "title": {
+              "native": "電話番号を読む",
+              "vi": "Đọc số điện thoại",
+              "en": "Read phone numbers"
+            },
+            "objective": {
+              "native": "先頭のゼロを残し、電話番号を区切って読みます。",
+              "vi": "Giữ số 0 đầu, đọc từng chữ số và ngắt nhóm số điện thoại.",
+              "en": "Keep leading zeroes and read phone numbers digit by digit in groups."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "denwa",
+                "relatedCode": "denwa",
+                "key": 1,
+                "code": "vocabulary-denwa-denwa"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "keitai",
+                "relatedCode": "keitai",
+                "key": 2,
+                "code": "vocabulary-keitai-keitai"
+              },
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "phone-numbers",
+                "key": 3,
+                "code": "topic-phone-numbers"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "phone-numbers",
+                "key": 4,
+                "code": "topic-practice-phone-numbers"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "phone-numbers",
+                "key": 5,
+                "code": "listen-phone-numbers"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 4,
+        "code": "time-and-routine",
+        "title": {
+          "native": "日時と毎日の生活",
+          "vi": "Thời gian và sinh hoạt",
+          "en": "Time and daily routines"
+        },
+        "description": {
+          "native": "日付・時刻を確認し、毎日の行動を丁寧な形で表します。",
+          "vi": "Học ngày giờ và diễn đạt hoạt động hằng ngày bằng dạng lịch sự.",
+          "en": "Study dates and times and describe everyday actions with polite verb forms."
+        },
+        "lessons": [
+          {
+            "key": 11,
+            "code": "calendar",
+            "title": {
+              "native": "曜日と日付",
+              "vi": "Thứ và ngày tháng",
+              "en": "Weekdays and dates"
+            },
+            "objective": {
+              "native": "曜日・月・日付と、その特別な読み方を調べます。",
+              "vi": "Nhận biết đủ thứ, tháng, ngày trong tháng và các cách đọc đặc biệt.",
+              "en": "Recognize weekdays, months and calendar dates with their irregular readings."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "calendar",
+                "key": 1,
+                "code": "topic-calendar"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "calendar",
+                "key": 2,
+                "code": "topic-practice-calendar"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "calendar",
+                "key": 3,
+                "code": "listen-calendar"
+              }
+            ]
+          },
+          {
+            "key": 12,
+            "code": "clock-time",
+            "title": {
+              "native": "何時ですか",
+              "vi": "Hỏi và nói giờ",
+              "en": "Ask and tell the time"
+            },
+            "objective": {
+              "native": "時・分と午前・午後を使い、行動の時刻をにで示します。",
+              "vi": "Đọc giờ phút, phân biệt sáng/chiều và dùng に cho thời điểm hành động.",
+              "en": "Read hours and minutes, distinguish AM/PM and mark action times with に."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "clock-time",
+                "key": 1,
+                "code": "topic-clock-time"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "clock-time",
+                "key": 2,
+                "code": "topic-practice-clock-time"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "clock-time",
+                "key": 3,
+                "code": "listen-clock-time"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "time-ni",
+                "key": 4,
+                "code": "grammar-time-ni"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "time-ni",
+                "key": 5,
+                "code": "grammar-practice-time-ni"
+              }
+            ]
+          },
+          {
+            "key": 13,
+            "code": "daily-routine",
+            "title": {
+              "native": "毎日の予定",
+              "vi": "Sinh hoạt hằng ngày",
+              "en": "Daily routines"
+            },
+            "objective": {
+              "native": "ます・ませんを使い、平日と日曜日の過ごし方を読み取ります。",
+              "vi": "Dùng ます・ません và đọc hiểu lịch sinh hoạt ngày thường, Chủ nhật.",
+              "en": "Use ます and ません and understand weekday and Sunday routines."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "okiru",
+                "relatedCode": "okiru",
+                "key": 1,
+                "code": "vocabulary-okiru-okiru"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "neru",
+                "relatedCode": "neru",
+                "key": 2,
+                "code": "vocabulary-neru-neru"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "mainichi",
+                "relatedCode": "mainichi",
+                "key": 3,
+                "code": "vocabulary-mainichi-mainichi"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "polite-verbs",
+                "key": 4,
+                "code": "grammar-polite-verbs"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "polite-verbs",
+                "key": 5,
+                "code": "grammar-practice-polite-verbs"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "polite-verb-negation",
+                "key": 6,
+                "code": "grammar-polite-verb-negation"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "polite-verb-negation",
+                "key": 7,
+                "code": "grammar-practice-polite-verb-negation"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "routine-weekday",
+                "key": 8,
+                "code": "read-routine-weekday"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "routine-weekday",
+                "key": 9,
+                "code": "comprehension-routine-weekday"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "routine-sunday",
+                "key": 10,
+                "code": "read-routine-sunday"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "routine-sunday",
+                "key": 11,
+                "code": "comprehension-routine-sunday"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 5,
+        "code": "family-and-home",
+        "title": {
+          "native": "家族と住まい",
+          "vi": "Gia đình và nhà ở",
+          "en": "Family and home"
+        },
+        "description": {
+          "native": "家族を紹介し、人や物がある場所を説明します。",
+          "vi": "Giới thiệu gia đình, mô tả nơi ở và vị trí người, đồ vật.",
+          "en": "Introduce family members and describe homes and the location of people and objects."
+        },
+        "lessons": [
+          {
+            "key": 14,
+            "code": "family",
+            "title": {
+              "native": "私の家族",
+              "vi": "Gia đình của tôi",
+              "en": "My family"
+            },
+            "objective": {
+              "native": "のを使って家族との関係を示し、家族紹介を読みます。",
+              "vi": "Dùng の để diễn đạt quan hệ và đọc đoạn giới thiệu gia đình.",
+              "en": "Use の to express relationships and read a family introduction."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kazoku",
+                "relatedCode": "family",
+                "key": 1,
+                "code": "vocabulary-kazoku-family"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "chichi",
+                "relatedCode": "chichi",
+                "key": 2,
+                "code": "vocabulary-chichi-chichi"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "haha",
+                "relatedCode": "haha",
+                "key": 3,
+                "code": "vocabulary-haha-haha"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ani",
+                "relatedCode": "ani",
+                "key": 4,
+                "code": "vocabulary-ani-ani"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ane",
+                "relatedCode": "ane",
+                "key": 5,
+                "code": "vocabulary-ane-ane"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "noun-modifier-no",
+                "key": 6,
+                "code": "grammar-noun-modifier-no"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "noun-modifier-no",
+                "key": 7,
+                "code": "grammar-practice-noun-modifier-no"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "introductions-family",
+                "key": 8,
+                "code": "read-introductions-family"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "introductions-family",
+                "key": 9,
+                "code": "comprehension-introductions-family"
+              }
+            ]
+          },
+          {
+            "key": 15,
+            "code": "home-and-location",
+            "title": {
+              "native": "部屋にあります",
+              "vi": "Nhà ở và vị trí",
+              "en": "Home and location"
+            },
+            "objective": {
+              "native": "あります・いますを使い、物と人の場所を区別して表します。",
+              "vi": "Phân biệt あります・います khi nói vị trí đồ vật và người.",
+              "en": "Distinguish あります and います when locating objects and people."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ie",
+                "relatedCode": "home",
+                "key": 1,
+                "code": "vocabulary-ie-home"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "heya",
+                "relatedCode": "room",
+                "key": 2,
+                "code": "vocabulary-heya-room"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "tsukue",
+                "relatedCode": "tsukue",
+                "key": 3,
+                "code": "vocabulary-tsukue-tsukue"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "isu",
+                "relatedCode": "isu",
+                "key": 4,
+                "code": "vocabulary-isu-isu"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "existence-arimasu",
+                "key": 5,
+                "code": "grammar-existence-arimasu"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "existence-arimasu",
+                "key": 6,
+                "code": "grammar-practice-existence-arimasu"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "existence-imasu",
+                "key": 7,
+                "code": "grammar-existence-imasu"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "existence-imasu",
+                "key": 8,
+                "code": "grammar-practice-existence-imasu"
+              }
+            ]
+          },
+          {
+            "key": 16,
+            "code": "describing-things",
+            "title": {
+              "native": "どんな部屋ですか",
+              "vi": "Miêu tả sự vật",
+              "en": "Describe things"
+            },
+            "objective": {
+              "native": "い形容詞とな形容詞で身近な物や部屋を描写します。",
+              "vi": "Dùng tính từ い và な để miêu tả đồ vật và phòng ở.",
+              "en": "Use i-adjectives and na-adjectives to describe familiar objects and rooms."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ookii",
+                "relatedCode": "big",
+                "key": 1,
+                "code": "vocabulary-ookii-big"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "chiisai",
+                "relatedCode": "small",
+                "key": 2,
+                "code": "vocabulary-chiisai-small"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kirei",
+                "relatedCode": "kirei",
+                "key": 3,
+                "code": "vocabulary-kirei-kirei"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "shizuka",
+                "relatedCode": "shizuka",
+                "key": 4,
+                "code": "vocabulary-shizuka-shizuka"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "i-adjectives",
+                "key": 5,
+                "code": "grammar-i-adjectives"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "i-adjectives",
+                "key": 6,
+                "code": "grammar-practice-i-adjectives"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "na-adjectives",
+                "key": 7,
+                "code": "grammar-na-adjectives"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "na-adjectives",
+                "key": 8,
+                "code": "grammar-practice-na-adjectives"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "adjective-noun",
+                "key": 9,
+                "code": "grammar-adjective-noun"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "adjective-noun",
+                "key": 10,
+                "code": "grammar-practice-adjective-noun"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 6,
+        "code": "food-and-shopping",
+        "title": {
+          "native": "食事と買い物",
+          "vi": "Ăn uống và mua sắm",
+          "en": "Food and shopping"
+        },
+        "description": {
+          "native": "食べ物・数量・値段を学び、店での短い文章を読みます。",
+          "vi": "Học thức ăn, cách đếm, giá tiền và đọc tình huống mua hàng.",
+          "en": "Study food, quantities and prices and read short shopping situations."
+        },
+        "lessons": [
+          {
+            "key": 17,
+            "code": "food-and-drink",
+            "title": {
+              "native": "食べ物と飲み物",
+              "vi": "Đồ ăn và đồ uống",
+              "en": "Food and drink"
+            },
+            "objective": {
+              "native": "食べる物・飲む物ををで示し、喫茶店の注文を読みます。",
+              "vi": "Dùng を cho đối tượng ăn uống và đọc tình huống gọi món ở quán cà phê.",
+              "en": "Mark food and drink objects with を and read about a café order."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "mizu",
+                "relatedCode": "water",
+                "key": 1,
+                "code": "vocabulary-mizu-water"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ocha",
+                "relatedCode": "tea",
+                "key": 2,
+                "code": "vocabulary-ocha-tea"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "koohii",
+                "relatedCode": "koohii",
+                "key": 3,
+                "code": "vocabulary-koohii-koohii"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "pan",
+                "relatedCode": "bread",
+                "key": 4,
+                "code": "vocabulary-pan-bread"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "taberu",
+                "relatedCode": "eat",
+                "key": 5,
+                "code": "vocabulary-taberu-eat"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "nomu",
+                "relatedCode": "drink",
+                "key": 6,
+                "code": "vocabulary-nomu-drink"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "object-o",
+                "key": 7,
+                "code": "grammar-object-o"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "object-o",
+                "key": 8,
+                "code": "grammar-practice-object-o"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "shopping-cafe",
+                "key": 9,
+                "code": "read-shopping-cafe"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "shopping-cafe",
+                "key": 10,
+                "code": "comprehension-shopping-cafe"
+              }
+            ]
+          },
+          {
+            "key": 18,
+            "code": "counting",
+            "title": {
+              "native": "いくつありますか",
+              "vi": "Hỏi số lượng",
+              "en": "Ask about quantities"
+            },
+            "objective": {
+              "native": "数える物に合う助数詞と、よく使う読み方を選びます。",
+              "vi": "Chọn nhóm đếm phù hợp và nhận biết các cách đọc lượng từ thường dùng.",
+              "en": "Choose suitable counters and recognize common counter readings."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "counting",
+                "key": 1,
+                "code": "topic-counting"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "counting",
+                "key": 2,
+                "code": "topic-practice-counting"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "counting",
+                "key": 3,
+                "code": "listen-counting"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "quantity-counters",
+                "key": 4,
+                "code": "grammar-quantity-counters"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "quantity-counters",
+                "key": 5,
+                "code": "grammar-practice-quantity-counters"
+              }
+            ]
+          },
+          {
+            "key": 19,
+            "code": "prices-and-payment",
+            "title": {
+              "native": "いくらですか",
+              "vi": "Giá cả và thanh toán",
+              "en": "Prices and payment"
+            },
+            "objective": {
+              "native": "円の値段と支払いの表現を学び、果物の買い物を読みます。",
+              "vi": "Đọc giá bằng yên, nhận biết mẫu thanh toán và đọc bài mua trái cây.",
+              "en": "Read yen prices, recognize payment phrases and read about buying fruit."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "okane",
+                "relatedCode": "okane",
+                "key": 1,
+                "code": "vocabulary-okane-okane"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "nedan",
+                "relatedCode": "nedan",
+                "key": 2,
+                "code": "vocabulary-nedan-nedan"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kau",
+                "relatedCode": "kau",
+                "key": 3,
+                "code": "vocabulary-kau-kau"
+              },
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "money-and-prices",
+                "key": 4,
+                "code": "topic-money-and-prices"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "money-and-prices",
+                "key": 5,
+                "code": "topic-practice-money-and-prices"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "money-and-prices",
+                "key": 6,
+                "code": "listen-money-and-prices"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "shopping-fruit",
+                "key": 7,
+                "code": "read-shopping-fruit"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "shopping-fruit",
+                "key": 8,
+                "code": "comprehension-shopping-fruit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 7,
+        "code": "travel",
+        "title": {
+          "native": "移動とお出かけ",
+          "vi": "Đi lại và chuyến đi",
+          "en": "Transport and outings"
+        },
+        "description": {
+          "native": "行き先・交通手段・時間を使って短い移動の話を理解します。",
+          "vi": "Học đích đến, phương tiện, mốc thời gian và đọc về chuyến đi.",
+          "en": "Study destinations, transport and time boundaries and read about journeys."
+        },
+        "lessons": [
+          {
+            "key": 20,
+            "code": "destinations",
+            "title": {
+              "native": "どこへ行きますか",
+              "vi": "Đi đến đâu",
+              "en": "Where are you going?"
+            },
+            "objective": {
+              "native": "に・へとでを使い、行き先と交通手段を表します。",
+              "vi": "Dùng に・へ cho đích đến và で cho phương tiện di chuyển.",
+              "en": "Use に and へ for destinations and で for means of transport."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "eki",
+                "relatedCode": "station",
+                "key": 1,
+                "code": "vocabulary-eki-station"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "densha",
+                "relatedCode": "train",
+                "key": 2,
+                "code": "vocabulary-densha-train"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "basu",
+                "relatedCode": "basu",
+                "key": 3,
+                "code": "vocabulary-basu-basu"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "gakkou",
+                "relatedCode": "school",
+                "key": 4,
+                "code": "vocabulary-gakkou-school"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "destination-ni-e",
+                "key": 5,
+                "code": "grammar-destination-ni-e"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "destination-ni-e",
+                "key": 6,
+                "code": "grammar-practice-destination-ni-e"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "transport-de",
+                "key": 7,
+                "code": "grammar-transport-de"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "transport-de",
+                "key": 8,
+                "code": "grammar-practice-transport-de"
+              }
+            ]
+          },
+          {
+            "key": 21,
+            "code": "bus-to-school",
+            "title": {
+              "native": "バスで学校へ",
+              "vi": "Đi xe buýt đến trường",
+              "en": "Take the bus to school"
+            },
+            "objective": {
+              "native": "から・までで時間の範囲を示し、通学の情報を読み取ります。",
+              "vi": "Dùng から・まで cho mốc đầu cuối và đọc thông tin đi học bằng xe buýt.",
+              "en": "Use から and まで for time boundaries and read bus-to-school information."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kippu",
+                "relatedCode": "kippu",
+                "key": 1,
+                "code": "vocabulary-kippu-kippu"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "matsu",
+                "relatedCode": "matsu",
+                "key": 2,
+                "code": "vocabulary-matsu-matsu"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "from-until",
+                "key": 3,
+                "code": "grammar-from-until"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "from-until",
+                "key": 4,
+                "code": "grammar-practice-from-until"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "travel-bus-to-school",
+                "key": 5,
+                "code": "read-travel-bus-to-school"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "travel-bus-to-school",
+                "key": 6,
+                "code": "comprehension-travel-bus-to-school"
+              }
+            ]
+          },
+          {
+            "key": 22,
+            "code": "day-trip",
+            "title": {
+              "native": "電車で日帰り旅行",
+              "vi": "Chuyến đi trong ngày",
+              "en": "A day trip"
+            },
+            "objective": {
+              "native": "友達と出かける表現を学び、電車の旅行文を理解します。",
+              "vi": "Dùng と để nói đi cùng ai và đọc hiểu chuyến đi tàu trong ngày.",
+              "en": "Use と for companions and understand a train day trip."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "tomodachi",
+                "relatedCode": "friend",
+                "key": 1,
+                "code": "vocabulary-tomodachi-friend"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kaeru",
+                "relatedCode": "kaeru",
+                "key": 2,
+                "code": "vocabulary-kaeru-kaeru"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "companion-to",
+                "key": 3,
+                "code": "grammar-companion-to"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "companion-to",
+                "key": 4,
+                "code": "grammar-practice-companion-to"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "travel-train-day-trip",
+                "key": 5,
+                "code": "read-travel-train-day-trip"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "travel-train-day-trip",
+                "key": 6,
+                "code": "comprehension-travel-train-day-trip"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 8,
+        "code": "work-and-review",
+        "title": {
+          "native": "仕事と振り返り",
+          "vi": "Công việc và ôn tập",
+          "en": "Work and review"
+        },
+        "description": {
+          "native": "仕事の話、過去の行動、簡単な依頼を学びます。",
+          "vi": "Đọc tình huống công việc, kể hoạt động đã qua và làm quen yêu cầu đơn giản.",
+          "en": "Read work situations, describe past actions and learn simple requests."
+        },
+        "lessons": [
+          {
+            "key": 23,
+            "code": "workday",
+            "title": {
+              "native": "花屋の仕事",
+              "vi": "Một ngày làm việc",
+              "en": "A working day"
+            },
+            "objective": {
+              "native": "仕事の言葉を学び、花屋での一日の流れを読み取ります。",
+              "vi": "Học từ về công việc và đọc trình tự một ngày ở cửa hàng hoa.",
+              "en": "Learn work vocabulary and follow a day at a flower shop."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "shigoto",
+                "relatedCode": "shigoto",
+                "key": 1,
+                "code": "vocabulary-shigoto-shigoto"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "hataraku",
+                "relatedCode": "hataraku",
+                "key": 2,
+                "code": "vocabulary-hataraku-hataraku"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "mise",
+                "relatedCode": "shop",
+                "key": 3,
+                "code": "vocabulary-mise-shop"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "action-location-de",
+                "key": 4,
+                "code": "grammar-action-location-de"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "action-location-de",
+                "key": 5,
+                "code": "grammar-practice-action-location-de"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "frequency",
+                "key": 6,
+                "code": "grammar-frequency"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "frequency",
+                "key": 7,
+                "code": "grammar-practice-frequency"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "work-flower-shop",
+                "key": 8,
+                "code": "read-work-flower-shop"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "work-flower-shop",
+                "key": 9,
+                "code": "comprehension-work-flower-shop"
+              }
+            ]
+          },
+          {
+            "key": 24,
+            "code": "past-actions",
+            "title": {
+              "native": "昨日したこと",
+              "vi": "Kể việc đã làm",
+              "en": "Talk about past actions"
+            },
+            "objective": {
+              "native": "ました・ませんでしたで過去の行動を表します。",
+              "vi": "Dùng ました・ませんでした để diễn đạt hành động đã qua.",
+              "en": "Use ました and ませんでした to describe past actions."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kinou",
+                "relatedCode": "yesterday",
+                "key": 1,
+                "code": "vocabulary-kinou-yesterday"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "yasumu",
+                "relatedCode": "yasumu",
+                "key": 2,
+                "code": "vocabulary-yasumu-yasumu"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "yomu",
+                "relatedCode": "read",
+                "key": 3,
+                "code": "vocabulary-yomu-read"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "polite-verb-past",
+                "key": 4,
+                "code": "grammar-polite-verb-past"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "polite-verb-past",
+                "key": 5,
+                "code": "grammar-practice-polite-verb-past"
+              }
+            ]
+          },
+          {
+            "key": 25,
+            "code": "requests-and-review",
+            "title": {
+              "native": "手伝ってください",
+              "vi": "Yêu cầu và ôn tập",
+              "en": "Requests and review"
+            },
+            "objective": {
+              "native": "て形とてくださいを学び、喫茶店の仕事の文章を読みます。",
+              "vi": "Làm quen thể て, yêu cầu với てください và đọc về ca làm quán cà phê.",
+              "en": "Learn the te-form and requests with てください and read about a café shift."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "kaku",
+                "relatedCode": "write",
+                "key": 1,
+                "code": "vocabulary-kaku-write"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "oshieru",
+                "relatedCode": "oshieru",
+                "key": 2,
+                "code": "vocabulary-oshieru-oshieru"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "verb-te-form",
+                "key": 3,
+                "code": "grammar-verb-te-form"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "verb-te-form",
+                "key": 4,
+                "code": "grammar-practice-verb-te-form"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "requests-te-kudasai",
+                "key": 5,
+                "code": "grammar-requests-te-kudasai"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "requests-te-kudasai",
+                "key": 6,
+                "code": "grammar-practice-requests-te-kudasai"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "work-cafe-shift",
+                "key": 7,
+                "code": "read-work-cafe-shift"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "work-cafe-shift",
+                "key": 8,
+                "code": "comprehension-work-cafe-shift"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "languageCode": "de",
+    "code": "intro",
+    "title": {
+      "native": "Erste Schritte auf Deutsch",
+      "vi": "Tiếng Đức nhập môn",
+      "en": "First steps in German"
+    },
+    "description": {
+      "native": "Mit Schrift und Lauten beginnen und Grundlagen für Begrüßung, Zahlen, Zeit, Familie, Einkaufen, Reisen und Arbeit lernen. Der Kurs führt durch vorhandene Lerntexte und Übungen.",
+      "vi": "Bắt đầu từ chữ viết và phát âm, rồi học chào hỏi, số, thời gian, gia đình, mua sắm, đi lại và công việc qua nội dung cùng bài luyện hiện có.",
+      "en": "Start with script and sounds, then explore greetings, numbers, time, family, shopping, transport and work using the existing study materials and practice activities."
+    },
+    "units": [
+      {
+        "key": 1,
+        "code": "script-and-sounds",
+        "title": {
+          "native": "Schrift und Laute",
+          "vi": "Chữ viết và âm thanh",
+          "en": "Script and sounds"
+        },
+        "description": {
+          "native": "Buchstabenformen, Buchstabennamen und wichtige Lautmuster kennenlernen.",
+          "vi": "Phân biệt dạng chữ, tên chữ cái và các nhóm âm cơ bản trong từ.",
+          "en": "Distinguish letter forms, letter names and basic sound patterns in words."
+        },
+        "lessons": [
+          {
+            "key": 1,
+            "code": "alphabet-basics",
+            "title": {
+              "native": "Das deutsche Alphabet",
+              "vi": "Bảng chữ cái tiếng Đức",
+              "en": "The German alphabet"
+            },
+            "objective": {
+              "native": "Groß- und Kleinbuchstaben erkennen und A, a, B und b schreiben.",
+              "vi": "Nhận biết chữ hoa/thường và tập viết A, a, B, b.",
+              "en": "Recognize upper and lower case and practise writing A, a, B and b."
+            },
+            "activities": [
+              {
+                "kind": "WritingSystemStudy",
+                "sourceCode": "latin",
+                "key": 1,
+                "code": "study-latin"
+              },
+              {
+                "kind": "WritingSystemPractice",
+                "sourceCode": "latin",
+                "key": 2,
+                "code": "recognize-latin"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "latin",
+                "relatedCode": "upper-a",
+                "key": 3,
+                "code": "write-latin-upper-a"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "latin",
+                "relatedCode": "lower-a",
+                "key": 4,
+                "code": "write-latin-lower-a"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "latin",
+                "relatedCode": "upper-b",
+                "key": 5,
+                "code": "write-latin-upper-b"
+              },
+              {
+                "kind": "HandwritingPractice",
+                "sourceCode": "latin",
+                "relatedCode": "lower-b",
+                "key": 6,
+                "code": "write-latin-lower-b"
+              }
+            ]
+          },
+          {
+            "key": 2,
+            "code": "vowels",
+            "title": {
+              "native": "Vokale und Umlaute",
+              "vi": "Nguyên âm và umlaut",
+              "en": "Vowels and umlauts"
+            },
+            "objective": {
+              "native": "Lange und kurze Vokale, Umlaute sowie ei, ie, au, eu und äu unterscheiden.",
+              "vi": "Phân biệt nguyên âm dài/ngắn, umlaut và các nhóm ei, ie, au, eu, äu.",
+              "en": "Distinguish long and short vowels, umlauts and the groups ei, ie, au, eu and äu."
+            },
+            "activities": [
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "vowel-length",
+                "key": 1,
+                "code": "pronounce-vowel-length"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "umlauts",
+                "key": 2,
+                "code": "pronounce-umlauts"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "ei-and-ie",
+                "key": 3,
+                "code": "pronounce-ei-and-ie"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "diphthongs",
+                "key": 4,
+                "code": "pronounce-diphthongs"
+              }
+            ]
+          },
+          {
+            "key": 3,
+            "code": "consonants",
+            "title": {
+              "native": "Konsonanten und Wortakzent",
+              "vi": "Phụ âm và trọng âm",
+              "en": "Consonants and stress"
+            },
+            "objective": {
+              "native": "Häufige Konsonantengruppen, Auslautverhärtung und Wortakzent an Beispielen erkennen.",
+              "vi": "Nhận biết ch, sch, sp, st, s/ss/ß, phụ âm cuối và trọng âm qua ví dụ.",
+              "en": "Recognize ch, sch, sp, st, s/ss/ß, final consonant devoicing and word stress in examples."
+            },
+            "activities": [
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "ich-ach",
+                "key": 1,
+                "code": "pronounce-ich-ach"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "sch-sp-st",
+                "key": 2,
+                "code": "pronounce-sch-sp-st"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "s-ss-eszett",
+                "key": 3,
+                "code": "pronounce-s-ss-eszett"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "final-devoicing",
+                "key": 4,
+                "code": "pronounce-final-devoicing"
+              },
+              {
+                "kind": "PronunciationStudy",
+                "sourceCode": "word-stress",
+                "key": 5,
+                "code": "pronounce-word-stress"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 2,
+        "code": "introductions",
+        "title": {
+          "native": "Begrüßung und Vorstellung",
+          "vi": "Chào hỏi và giới thiệu",
+          "en": "Greetings and introductions"
+        },
+        "description": {
+          "native": "Begrüßen, sich vorstellen und einfache Fragen stellen.",
+          "vi": "Học chào hỏi, giới thiệu và hỏi thông tin đơn giản.",
+          "en": "Learn greetings, introductions and simple information questions."
+        },
+        "lessons": [
+          {
+            "key": 4,
+            "code": "greetings",
+            "title": {
+              "native": "Hallo und guten Tag",
+              "vi": "Chào hỏi hằng ngày",
+              "en": "Everyday greetings"
+            },
+            "objective": {
+              "native": "Passende Grüße, Dank und Entschuldigung auswählen und du von Sie unterscheiden.",
+              "vi": "Chọn lời chào, cảm ơn, xin lỗi; phân biệt xưng hô du và Sie.",
+              "en": "Choose greetings, thanks and apologies and distinguish du and Sie."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "hello",
+                "relatedCode": "hello",
+                "key": 1,
+                "code": "vocabulary-hello-hello"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "morning",
+                "relatedCode": "morning",
+                "key": 2,
+                "code": "vocabulary-morning-morning"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "day-greeting",
+                "relatedCode": "day-greeting",
+                "key": 3,
+                "code": "vocabulary-day-greeting-day-greeting"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "thanks",
+                "relatedCode": "thanks",
+                "key": 4,
+                "code": "vocabulary-thanks-thanks"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "sorry",
+                "relatedCode": "sorry",
+                "key": 5,
+                "code": "vocabulary-sorry-sorry"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "formal-address",
+                "key": 6,
+                "code": "grammar-formal-address"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "formal-address",
+                "key": 7,
+                "code": "grammar-practice-formal-address"
+              }
+            ]
+          },
+          {
+            "key": 5,
+            "code": "introduce-yourself",
+            "title": {
+              "native": "Ich bin Student",
+              "vi": "Giới thiệu bản thân",
+              "en": "Introduce yourself"
+            },
+            "objective": {
+              "native": "Personalpronomen und sein verwenden und eine studentische Vorstellung lesen.",
+              "vi": "Dùng đại từ nhân xưng, sein và đọc đoạn giới thiệu của sinh viên.",
+              "en": "Use personal pronouns and sein and read a student introduction."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "i",
+                "relatedCode": "i",
+                "key": 1,
+                "code": "vocabulary-i-i"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "name",
+                "relatedCode": "name",
+                "key": 2,
+                "code": "vocabulary-name-name"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "student",
+                "relatedCode": "student",
+                "key": 3,
+                "code": "vocabulary-student-student"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "personal-pronouns",
+                "key": 4,
+                "code": "grammar-personal-pronouns"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "personal-pronouns",
+                "key": 5,
+                "code": "grammar-practice-personal-pronouns"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "sein-present",
+                "key": 6,
+                "code": "grammar-sein-present"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "sein-present",
+                "key": 7,
+                "code": "grammar-practice-sein-present"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "introductions-student",
+                "key": 8,
+                "code": "read-introductions-student"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "introductions-student",
+                "key": 9,
+                "code": "comprehension-introductions-student"
+              }
+            ]
+          },
+          {
+            "key": 6,
+            "code": "simple-questions",
+            "title": {
+              "native": "Wer, wo und wie?",
+              "vi": "Đặt câu hỏi đơn giản",
+              "en": "Ask simple questions"
+            },
+            "objective": {
+              "native": "Einfache Aussagen, Ja-Nein-Fragen und W-Fragen nach ihrem Satzbau unterscheiden.",
+              "vi": "Phân biệt vị trí động từ trong câu trần thuật, câu hỏi có/không và câu hỏi W.",
+              "en": "Distinguish verb position in statements, yes/no questions and W-questions."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "who",
+                "relatedCode": "who",
+                "key": 1,
+                "code": "vocabulary-who-who"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "where",
+                "relatedCode": "where",
+                "key": 2,
+                "code": "vocabulary-where-where"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "how",
+                "relatedCode": "how",
+                "key": 3,
+                "code": "vocabulary-how-how"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "statement-v2",
+                "key": 4,
+                "code": "grammar-statement-v2"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "statement-v2",
+                "key": 5,
+                "code": "grammar-practice-statement-v2"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "yes-no-questions",
+                "key": 6,
+                "code": "grammar-yes-no-questions"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "yes-no-questions",
+                "key": 7,
+                "code": "grammar-practice-yes-no-questions"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "w-questions",
+                "key": 8,
+                "code": "grammar-w-questions"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "w-questions",
+                "key": 9,
+                "code": "grammar-practice-w-questions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 3,
+        "code": "numbers-and-contact",
+        "title": {
+          "native": "Zahlen und persönliche Angaben",
+          "vi": "Số đếm và thông tin cá nhân",
+          "en": "Numbers and personal details"
+        },
+        "description": {
+          "native": "Zahlen lesen und Alter sowie Telefonnummern verstehen.",
+          "vi": "Đọc số, tuổi và số điện thoại.",
+          "en": "Read numbers, ages and phone numbers."
+        },
+        "lessons": [
+          {
+            "key": 7,
+            "code": "numbers",
+            "title": {
+              "native": "Zahlen lesen",
+              "vi": "Đọc số đếm",
+              "en": "Read numbers"
+            },
+            "objective": {
+              "native": "Grundzahlen und ihre Zusammensetzung lesen und beim Hören erkennen.",
+              "vi": "Đọc số cơ bản, quy tắc ghép số và luyện nhận biết qua âm thanh.",
+              "en": "Read basic numbers and their combinations and recognize them by listening."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "numbers",
+                "key": 1,
+                "code": "topic-numbers"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "numbers",
+                "key": 2,
+                "code": "topic-practice-numbers"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "numbers",
+                "key": 3,
+                "code": "listen-numbers"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "numbers",
+                "key": 4,
+                "code": "grammar-numbers"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "numbers",
+                "key": 5,
+                "code": "grammar-practice-numbers"
+              }
+            ]
+          },
+          {
+            "key": 8,
+            "code": "age",
+            "title": {
+              "native": "Wie alt bist du?",
+              "vi": "Hỏi và nói tuổi",
+              "en": "Ask and give your age"
+            },
+            "objective": {
+              "native": "Alter mit Jahr oder Jahre alt ausdrücken und Altersfragen erkennen.",
+              "vi": "Đọc tuổi với Jahr/Jahre alt và nhận biết câu hỏi tuổi.",
+              "en": "Read ages with Jahr or Jahre alt and recognize age questions."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "age",
+                "key": 1,
+                "code": "topic-age"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "age",
+                "key": 2,
+                "code": "topic-practice-age"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "age",
+                "key": 3,
+                "code": "listen-age"
+              }
+            ]
+          },
+          {
+            "key": 9,
+            "code": "phone-numbers",
+            "title": {
+              "native": "Die Telefonnummer",
+              "vi": "Số điện thoại",
+              "en": "Phone numbers"
+            },
+            "objective": {
+              "native": "Telefonnummern mit führenden Nullen ziffernweise und in Gruppen lesen.",
+              "vi": "Đọc từng chữ số, giữ số 0 đầu và ngắt nhóm số điện thoại.",
+              "en": "Read phone numbers digit by digit, preserving leading zeroes and grouping."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "phone",
+                "relatedCode": "phone",
+                "key": 1,
+                "code": "vocabulary-phone-phone"
+              },
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "phone-numbers",
+                "key": 2,
+                "code": "topic-phone-numbers"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "phone-numbers",
+                "key": 3,
+                "code": "topic-practice-phone-numbers"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "phone-numbers",
+                "key": 4,
+                "code": "listen-phone-numbers"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 4,
+        "code": "time-and-routine",
+        "title": {
+          "native": "Zeit und Alltag",
+          "vi": "Thời gian và sinh hoạt",
+          "en": "Time and daily routines"
+        },
+        "description": {
+          "native": "Datum, Uhrzeit und regelmäßige Handlungen im Alltag beschreiben.",
+          "vi": "Học ngày, giờ và diễn đạt sinh hoạt thường ngày.",
+          "en": "Learn dates and times and describe everyday routines."
+        },
+        "lessons": [
+          {
+            "key": 10,
+            "code": "calendar",
+            "title": {
+              "native": "Wochentage und Datum",
+              "vi": "Thứ và ngày tháng",
+              "en": "Weekdays and dates"
+            },
+            "objective": {
+              "native": "Wochentage, Monate und Datumsangaben erkennen und Zeitpräpositionen kennenlernen.",
+              "vi": "Nhận biết thứ, tháng, ngày và làm quen giới từ chỉ thời gian.",
+              "en": "Recognize weekdays, months and dates and learn time prepositions."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "calendar",
+                "key": 1,
+                "code": "topic-calendar"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "calendar",
+                "key": 2,
+                "code": "topic-practice-calendar"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "calendar",
+                "key": 3,
+                "code": "listen-calendar"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "time-prepositions",
+                "key": 4,
+                "code": "grammar-time-prepositions"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "time-prepositions",
+                "key": 5,
+                "code": "grammar-practice-time-prepositions"
+              }
+            ]
+          },
+          {
+            "key": 11,
+            "code": "clock-time",
+            "title": {
+              "native": "Wie spät ist es?",
+              "vi": "Hỏi và nói giờ",
+              "en": "Ask and tell the time"
+            },
+            "objective": {
+              "native": "Offizielle und gebräuchliche Uhrzeiten einschließlich halb, vor und nach verstehen.",
+              "vi": "Đọc giờ chính thức và cách nói với halb, vor, nach.",
+              "en": "Read official times and everyday forms with halb, vor and nach."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "clock-time",
+                "key": 1,
+                "code": "topic-clock-time"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "clock-time",
+                "key": 2,
+                "code": "topic-practice-clock-time"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "clock-time",
+                "key": 3,
+                "code": "listen-clock-time"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "clock-time",
+                "key": 4,
+                "code": "grammar-clock-time"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "clock-time",
+                "key": 5,
+                "code": "grammar-practice-clock-time"
+              }
+            ]
+          },
+          {
+            "key": 12,
+            "code": "daily-routine",
+            "title": {
+              "native": "Mein Tagesablauf",
+              "vi": "Sinh hoạt hằng ngày",
+              "en": "Daily routines"
+            },
+            "objective": {
+              "native": "Regelmäßige und trennbare Verben im Präsens erkennen und zwei Tagesabläufe lesen.",
+              "vi": "Nhận biết động từ thường, động từ tách ở hiện tại và đọc hai lịch sinh hoạt.",
+              "en": "Recognize regular and separable present-tense verbs and read two daily routines."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "learn",
+                "relatedCode": "learn",
+                "key": 1,
+                "code": "vocabulary-learn-learn"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "sleep",
+                "relatedCode": "sleep",
+                "key": 2,
+                "code": "vocabulary-sleep-sleep"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "work-verb",
+                "relatedCode": "work-verb",
+                "key": 3,
+                "code": "vocabulary-work-verb-work-verb"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "regular-present",
+                "key": 4,
+                "code": "grammar-regular-present"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "regular-present",
+                "key": 5,
+                "code": "grammar-practice-regular-present"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "separable-verbs",
+                "key": 6,
+                "code": "grammar-separable-verbs"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "separable-verbs",
+                "key": 7,
+                "code": "grammar-practice-separable-verbs"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "routine-weekday",
+                "key": 8,
+                "code": "read-routine-weekday"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "routine-weekday",
+                "key": 9,
+                "code": "comprehension-routine-weekday"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "routine-sunday",
+                "key": 10,
+                "code": "read-routine-sunday"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "routine-sunday",
+                "key": 11,
+                "code": "comprehension-routine-sunday"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 5,
+        "code": "family-and-home",
+        "title": {
+          "native": "Familie und Wohnen",
+          "vi": "Gia đình và nhà ở",
+          "en": "Family and home"
+        },
+        "description": {
+          "native": "Familienmitglieder und Gegenstände mit Artikeln und Besitzangaben benennen.",
+          "vi": "Giới thiệu gia đình, đồ vật và làm quen mạo từ, sở hữu.",
+          "en": "Introduce family members and objects using articles and possessives."
+        },
+        "lessons": [
+          {
+            "key": 13,
+            "code": "family",
+            "title": {
+              "native": "Meine Familie",
+              "vi": "Gia đình của tôi",
+              "en": "My family"
+            },
+            "objective": {
+              "native": "Familienwörter, haben und Besitzangaben verwenden und eine Familienvorstellung lesen.",
+              "vi": "Học từ gia đình, haben, sở hữu và đọc đoạn giới thiệu gia đình.",
+              "en": "Learn family words, haben and possessives and read a family introduction."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "family",
+                "relatedCode": "family",
+                "key": 1,
+                "code": "vocabulary-family-family"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "mother",
+                "relatedCode": "mother",
+                "key": 2,
+                "code": "vocabulary-mother-mother"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "father",
+                "relatedCode": "father",
+                "key": 3,
+                "code": "vocabulary-father-father"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "brother",
+                "relatedCode": "brother",
+                "key": 4,
+                "code": "vocabulary-brother-brother"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "sister",
+                "relatedCode": "sister",
+                "key": 5,
+                "code": "vocabulary-sister-sister"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "haben-present",
+                "key": 6,
+                "code": "grammar-haben-present"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "haben-present",
+                "key": 7,
+                "code": "grammar-practice-haben-present"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "possessives",
+                "key": 8,
+                "code": "grammar-possessives"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "possessives",
+                "key": 9,
+                "code": "grammar-practice-possessives"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "introductions-family",
+                "key": 10,
+                "code": "read-introductions-family"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "introductions-family",
+                "key": 11,
+                "code": "comprehension-introductions-family"
+              }
+            ]
+          },
+          {
+            "key": 14,
+            "code": "home-and-articles",
+            "title": {
+              "native": "Das ist ein Zimmer",
+              "vi": "Nhà ở và mạo từ",
+              "en": "Home and articles"
+            },
+            "objective": {
+              "native": "Wohnräume mit bestimmtem oder unbestimmtem Artikel benennen und Nomengroßschreibung beachten.",
+              "vi": "Gọi tên phòng, đồ vật với mạo từ xác định/không xác định; chú ý viết hoa danh từ.",
+              "en": "Name rooms and objects with definite or indefinite articles and observe noun capitalization."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "house",
+                "relatedCode": "house",
+                "key": 1,
+                "code": "vocabulary-house-house"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "room",
+                "relatedCode": "room",
+                "key": 2,
+                "code": "vocabulary-room-room"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "table",
+                "relatedCode": "table",
+                "key": 3,
+                "code": "vocabulary-table-table"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "chair",
+                "relatedCode": "chair",
+                "key": 4,
+                "code": "vocabulary-chair-chair"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "noun-capitals",
+                "key": 5,
+                "code": "grammar-noun-capitals"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "noun-capitals",
+                "key": 6,
+                "code": "grammar-practice-noun-capitals"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "definite-articles",
+                "key": 7,
+                "code": "grammar-definite-articles"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "definite-articles",
+                "key": 8,
+                "code": "grammar-practice-definite-articles"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "indefinite-articles",
+                "key": 9,
+                "code": "grammar-indefinite-articles"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "indefinite-articles",
+                "key": 10,
+                "code": "grammar-practice-indefinite-articles"
+              }
+            ]
+          },
+          {
+            "key": 15,
+            "code": "descriptions-and-negation",
+            "title": {
+              "native": "Das Zimmer ist nicht groß",
+              "vi": "Miêu tả và phủ định",
+              "en": "Descriptions and negation"
+            },
+            "objective": {
+              "native": "Gegenstände mit Adjektiven beschreiben und kein von nicht unterscheiden.",
+              "vi": "Miêu tả đồ vật bằng tính từ và phân biệt phủ định kein, nicht.",
+              "en": "Describe objects with adjectives and distinguish kein and nicht."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "large",
+                "relatedCode": "large",
+                "key": 1,
+                "code": "vocabulary-large-large"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "small",
+                "relatedCode": "small",
+                "key": 2,
+                "code": "vocabulary-small-small"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "new",
+                "relatedCode": "new",
+                "key": 3,
+                "code": "vocabulary-new-new"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "old",
+                "relatedCode": "old",
+                "key": 4,
+                "code": "vocabulary-old-old"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "predicate-adjectives",
+                "key": 5,
+                "code": "grammar-predicate-adjectives"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "predicate-adjectives",
+                "key": 6,
+                "code": "grammar-practice-predicate-adjectives"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "negation-kein",
+                "key": 7,
+                "code": "grammar-negation-kein"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "negation-kein",
+                "key": 8,
+                "code": "grammar-practice-negation-kein"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "negation-nicht",
+                "key": 9,
+                "code": "grammar-negation-nicht"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "negation-nicht",
+                "key": 10,
+                "code": "grammar-practice-negation-nicht"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 6,
+        "code": "food-and-shopping",
+        "title": {
+          "native": "Essen und Einkaufen",
+          "vi": "Ăn uống và mua sắm",
+          "en": "Food and shopping"
+        },
+        "description": {
+          "native": "Lebensmittel, Mengen, Preise und höfliche Bestellungen kennenlernen.",
+          "vi": "Học thức ăn, số lượng, giá tiền và gọi món lịch sự.",
+          "en": "Study food, quantities, prices and polite ordering."
+        },
+        "lessons": [
+          {
+            "key": 16,
+            "code": "food-and-drink",
+            "title": {
+              "native": "Im Café",
+              "vi": "Ở quán cà phê",
+              "en": "At the café"
+            },
+            "objective": {
+              "native": "Speisen und Getränke benennen, höflich bestellen und eine Cafébestellung lesen.",
+              "vi": "Gọi tên đồ ăn, đồ uống, yêu cầu lịch sự và đọc bài gọi món ở quán.",
+              "en": "Name food and drinks, make polite requests and read about a café order."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "water",
+                "relatedCode": "water",
+                "key": 1,
+                "code": "vocabulary-water-water"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "coffee",
+                "relatedCode": "coffee",
+                "key": 2,
+                "code": "vocabulary-coffee-coffee"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "tea",
+                "relatedCode": "tea",
+                "key": 3,
+                "code": "vocabulary-tea-tea"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "bread",
+                "relatedCode": "bread",
+                "key": 4,
+                "code": "vocabulary-bread-bread"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "eat",
+                "relatedCode": "eat",
+                "key": 5,
+                "code": "vocabulary-eat-eat"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "drink",
+                "relatedCode": "drink",
+                "key": 6,
+                "code": "vocabulary-drink-drink"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "polite-requests",
+                "key": 7,
+                "code": "grammar-polite-requests"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "polite-requests",
+                "key": 8,
+                "code": "grammar-practice-polite-requests"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "shopping-cafe",
+                "key": 9,
+                "code": "read-shopping-cafe"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "shopping-cafe",
+                "key": 10,
+                "code": "comprehension-shopping-cafe"
+              }
+            ]
+          },
+          {
+            "key": 17,
+            "code": "counting",
+            "title": {
+              "native": "Wie viele?",
+              "vi": "Hỏi số lượng",
+              "en": "Ask about quantities"
+            },
+            "objective": {
+              "native": "Häufige Zähleinheiten und Pluralformen beim Zählen erkennen.",
+              "vi": "Nhận biết đơn vị đếm thông dụng và dạng số nhiều khi đếm.",
+              "en": "Recognize common counting units and noun plurals when counting."
+            },
+            "activities": [
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "counting",
+                "key": 1,
+                "code": "topic-counting"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "counting",
+                "key": 2,
+                "code": "topic-practice-counting"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "counting",
+                "key": 3,
+                "code": "listen-counting"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "plural-nouns",
+                "key": 4,
+                "code": "grammar-plural-nouns"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "plural-nouns",
+                "key": 5,
+                "code": "grammar-practice-plural-nouns"
+              }
+            ]
+          },
+          {
+            "key": 18,
+            "code": "prices-and-payment",
+            "title": {
+              "native": "Was kostet das?",
+              "vi": "Giá cả và thanh toán",
+              "en": "Prices and payment"
+            },
+            "objective": {
+              "native": "Europreise und Zahlungsangaben verstehen und einen Obsteinkauf lesen.",
+              "vi": "Đọc giá bằng euro, mẫu thanh toán và bài mua trái cây.",
+              "en": "Read euro prices and payment phrases and understand a fruit-shopping passage."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "money",
+                "relatedCode": "money",
+                "key": 1,
+                "code": "vocabulary-money-money"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "price",
+                "relatedCode": "price",
+                "key": 2,
+                "code": "vocabulary-price-price"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "buy",
+                "relatedCode": "buy",
+                "key": 3,
+                "code": "vocabulary-buy-buy"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "pay",
+                "relatedCode": "pay",
+                "key": 4,
+                "code": "vocabulary-pay-pay"
+              },
+              {
+                "kind": "LearningTopicStudy",
+                "sourceCode": "money-and-prices",
+                "key": 5,
+                "code": "topic-money-and-prices"
+              },
+              {
+                "kind": "LearningTopicPractice",
+                "sourceCode": "money-and-prices",
+                "key": 6,
+                "code": "topic-practice-money-and-prices"
+              },
+              {
+                "kind": "ListeningPractice",
+                "sourceCode": "money-and-prices",
+                "key": 7,
+                "code": "listen-money-and-prices"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "shopping-fruit",
+                "key": 8,
+                "code": "read-shopping-fruit"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "shopping-fruit",
+                "key": 9,
+                "code": "comprehension-shopping-fruit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 7,
+        "code": "travel",
+        "title": {
+          "native": "Unterwegs",
+          "vi": "Đi lại và chuyến đi",
+          "en": "Transport and outings"
+        },
+        "description": {
+          "native": "Verkehrsmittel, Orte und kurze Reisebeschreibungen verstehen.",
+          "vi": "Học phương tiện, địa điểm và đọc các chuyến đi ngắn.",
+          "en": "Study transport and places and read short journey descriptions."
+        },
+        "lessons": [
+          {
+            "key": 19,
+            "code": "destinations",
+            "title": {
+              "native": "Zum Bahnhof",
+              "vi": "Đến nhà ga",
+              "en": "To the station"
+            },
+            "objective": {
+              "native": "Verkehrsmittel benennen und einfache Ortsangaben mit Präpositionen verstehen.",
+              "vi": "Gọi tên phương tiện và nhận biết chỉ dẫn nơi chốn với giới từ.",
+              "en": "Name means of transport and recognize simple location phrases with prepositions."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "station",
+                "relatedCode": "station",
+                "key": 1,
+                "code": "vocabulary-station-station"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "train",
+                "relatedCode": "train",
+                "key": 2,
+                "code": "vocabulary-train-train"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "bus",
+                "relatedCode": "bus",
+                "key": 3,
+                "code": "vocabulary-bus-bus"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ticket",
+                "relatedCode": "ticket",
+                "key": 4,
+                "code": "vocabulary-ticket-ticket"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "dative-prepositions",
+                "key": 5,
+                "code": "grammar-dative-prepositions"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "dative-prepositions",
+                "key": 6,
+                "code": "grammar-practice-dative-prepositions"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "local-in-an-auf",
+                "key": 7,
+                "code": "grammar-local-in-an-auf"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "local-in-an-auf",
+                "key": 8,
+                "code": "grammar-practice-local-in-an-auf"
+              }
+            ]
+          },
+          {
+            "key": 20,
+            "code": "bus-to-school",
+            "title": {
+              "native": "Mit dem Bus zur Schule",
+              "vi": "Đi xe buýt đến trường",
+              "en": "Take the bus to school"
+            },
+            "objective": {
+              "native": "Zeitangaben im Satz erkennen und Informationen aus einer Busfahrt entnehmen.",
+              "vi": "Nhận biết vị trí cụm thời gian và đọc thông tin chuyến xe buýt đi học.",
+              "en": "Recognize time expressions in sentences and extract bus-to-school information."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "school",
+                "relatedCode": "school",
+                "key": 1,
+                "code": "vocabulary-school-school"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "drive",
+                "relatedCode": "drive",
+                "key": 2,
+                "code": "vocabulary-drive-drive"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "take",
+                "relatedCode": "take",
+                "key": 3,
+                "code": "vocabulary-take-take"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "word-order-time",
+                "key": 4,
+                "code": "grammar-word-order-time"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "word-order-time",
+                "key": 5,
+                "code": "grammar-practice-word-order-time"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "travel-bus-to-school",
+                "key": 6,
+                "code": "read-travel-bus-to-school"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "travel-bus-to-school",
+                "key": 7,
+                "code": "comprehension-travel-bus-to-school"
+              }
+            ]
+          },
+          {
+            "key": 21,
+            "code": "day-trip",
+            "title": {
+              "native": "Ein Tagesausflug",
+              "vi": "Chuyến đi trong ngày",
+              "en": "A day trip"
+            },
+            "objective": {
+              "native": "Möglichkeiten mit können beschreiben und einen Tagesausflug mit dem Zug verstehen.",
+              "vi": "Làm quen können để nói khả năng và đọc chuyến đi tàu trong ngày.",
+              "en": "Use können for possibilities and read about a train day trip."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "city",
+                "relatedCode": "city",
+                "key": 1,
+                "code": "vocabulary-city-city"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "go",
+                "relatedCode": "go",
+                "key": 2,
+                "code": "vocabulary-go-go"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "come",
+                "relatedCode": "come",
+                "key": 3,
+                "code": "vocabulary-come-come"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "modal-can",
+                "key": 4,
+                "code": "grammar-modal-can"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "modal-can",
+                "key": 5,
+                "code": "grammar-practice-modal-can"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "travel-train-day-trip",
+                "key": 6,
+                "code": "read-travel-train-day-trip"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "travel-train-day-trip",
+                "key": 7,
+                "code": "comprehension-travel-train-day-trip"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": 8,
+        "code": "work-and-review",
+        "title": {
+          "native": "Arbeit und Wiederholung",
+          "vi": "Công việc và ôn tập",
+          "en": "Work and review"
+        },
+        "description": {
+          "native": "Arbeitssituationen, vergangene Handlungen und einfache Anweisungen kennenlernen.",
+          "vi": "Đọc tình huống công việc, làm quen quá khứ và yêu cầu đơn giản.",
+          "en": "Read work situations and learn basic past actions and instructions."
+        },
+        "lessons": [
+          {
+            "key": 22,
+            "code": "workday",
+            "title": {
+              "native": "Ein Tag im Blumenladen",
+              "vi": "Một ngày làm việc",
+              "en": "A working day"
+            },
+            "objective": {
+              "native": "Arbeitswörter lernen, Akkusativobjekte erkennen und einen Arbeitstag lesen.",
+              "vi": "Học từ công việc, nhận biết tân ngữ Akkusativ và đọc một ngày làm việc.",
+              "en": "Learn work words, recognize accusative objects and read about a working day."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "work",
+                "relatedCode": "work",
+                "key": 1,
+                "code": "vocabulary-work-work"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "company",
+                "relatedCode": "company",
+                "key": 2,
+                "code": "vocabulary-company-company"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "shop",
+                "relatedCode": "shop",
+                "key": 3,
+                "code": "vocabulary-shop-shop"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "accusative",
+                "key": 4,
+                "code": "grammar-accusative"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "accusative",
+                "key": 5,
+                "code": "grammar-practice-accusative"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "work-flower-shop",
+                "key": 6,
+                "code": "read-work-flower-shop"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "work-flower-shop",
+                "key": 7,
+                "code": "comprehension-work-flower-shop"
+              }
+            ]
+          },
+          {
+            "key": 23,
+            "code": "past-actions",
+            "title": {
+              "native": "Was hast du gemacht?",
+              "vi": "Kể việc đã làm",
+              "en": "Talk about past actions"
+            },
+            "objective": {
+              "native": "Das Perfekt mit haben und häufigen Partizipien an Beispielen erkennen.",
+              "vi": "Nhận biết Perfekt với haben và phân từ quá khứ thông dụng qua ví dụ.",
+              "en": "Recognize the perfect tense with haben and common past participles in examples."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "yesterday",
+                "relatedCode": "yesterday",
+                "key": 1,
+                "code": "vocabulary-yesterday-yesterday"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "make",
+                "relatedCode": "make",
+                "key": 2,
+                "code": "vocabulary-make-make"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "read",
+                "relatedCode": "read",
+                "key": 3,
+                "code": "vocabulary-read-read"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "past-participles",
+                "key": 4,
+                "code": "grammar-past-participles"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "past-participles",
+                "key": 5,
+                "code": "grammar-practice-past-participles"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "perfekt-haben",
+                "key": 6,
+                "code": "grammar-perfekt-haben"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "perfekt-haben",
+                "key": 7,
+                "code": "grammar-practice-perfekt-haben"
+              }
+            ]
+          },
+          {
+            "key": 24,
+            "code": "requests-and-review",
+            "title": {
+              "native": "Bitte helfen Sie",
+              "vi": "Yêu cầu và ôn tập",
+              "en": "Requests and review"
+            },
+            "objective": {
+              "native": "Einfache Aufforderungen erkennen und die Aufgaben einer Caféschicht lesen.",
+              "vi": "Nhận biết yêu cầu đơn giản và đọc các nhiệm vụ trong một ca làm quán cà phê.",
+              "en": "Recognize simple instructions and read about tasks during a café shift."
+            },
+            "activities": [
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "help",
+                "relatedCode": "help",
+                "key": 1,
+                "code": "vocabulary-help-help"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "ask",
+                "relatedCode": "ask",
+                "key": 2,
+                "code": "vocabulary-ask-ask"
+              },
+              {
+                "kind": "VocabularyStudy",
+                "sourceCode": "answer",
+                "relatedCode": "answer",
+                "key": 3,
+                "code": "vocabulary-answer-answer"
+              },
+              {
+                "kind": "GrammarStudy",
+                "sourceCode": "imperative",
+                "key": 4,
+                "code": "grammar-imperative"
+              },
+              {
+                "kind": "GrammarPractice",
+                "sourceCode": "imperative",
+                "key": 5,
+                "code": "grammar-practice-imperative"
+              },
+              {
+                "kind": "ReadingStudy",
+                "sourceCode": "work-cafe-shift",
+                "key": 6,
+                "code": "read-work-cafe-shift"
+              },
+              {
+                "kind": "ReadingPractice",
+                "sourceCode": "work-cafe-shift",
+                "key": 7,
+                "code": "comprehension-work-cafe-shift"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

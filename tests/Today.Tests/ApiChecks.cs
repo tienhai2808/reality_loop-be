@@ -69,7 +69,7 @@ internal static class ApiChecks
         await Reject(Root, 404, 1, "b");
         await Reject(Root.Replace("7001", "8001"), 404, 1);
         var fingerprint = await Fingerprint(database);
-        var (today, key) = await Get<TodayOverviewDto>(Root, budget: 2);
+        var (today, key) = await Get<TodayOverviewDto>(Root, budget: 3);
         Check.That(today.Profile.Id == "7001" && today.Profile.TargetLanguage == "ja" && today.IsLanguageEnabled &&
             today.AsOf == now && today.VocabularyReview.AsOf == now, "Profile and all due calculations share one UTC AsOf.");
         Check.That(today.VocabularyReview.Total == 5 && today.VocabularyReview.New == 2 && today.VocabularyReview.Learning == 1 &&
@@ -88,8 +88,8 @@ internal static class ApiChecks
             !counter.Sql(key).Contains("OFFSET", StringComparison.OrdinalIgnoreCase) && !counter.Sql(key).Contains("audio_url", StringComparison.OrdinalIgnoreCase) &&
             !counter.Sql(key).Contains("correct_option_index", StringComparison.OrdinalIgnoreCase), "SQL bounds every branch/global page and does not fetch answers or audio payloads.");
         await CompareSummaries(today, path => GetBody(client, path));
-        var (small, _) = await Get<TodayOverviewDto>(Root + "?continueLimit=1", budget: 2);
-        var (large, _) = await Get<TodayOverviewDto>(Root + "?continueLimit=20", budget: 2);
+        var (small, _) = await Get<TodayOverviewDto>(Root + "?continueLimit=1", budget: 3);
+        var (large, _) = await Get<TodayOverviewDto>(Root + "?continueLimit=20", budget: 3);
         Check.That(small.ContinueLearning.Count == 1 && small.ContinueLearning[0].Id == expectedIds[0] && small.HasMoreContinueLearning,
             "Limit one retains the globally latest session, not one per module.");
         Check.That(large.ContinueLearning.Count == 6 && !large.HasMoreContinueLearning && large.ContinueLearning[^1].Id == fixture.OlderId.ToString(), "All in-progress roots fit a larger preview; terminal sessions are excluded.");
@@ -108,12 +108,12 @@ internal static class ApiChecks
             Check.That(root.GetProperty("id").GetString() == item.Id && root.GetProperty("version").GetInt64() == item.Version,
                 "Every Today resume card opens the existing detail API with the same ID/version.");
         }
-        var (german, _) = await Get<TodayOverviewDto>(Root.Replace("7001", "7002"), budget: 2);
+        var (german, _) = await Get<TodayOverviewDto>(Root.Replace("7001", "7002"), budget: 3);
         Check.That(german.Profile.TargetLanguage == "de" && german.VocabularyReview.Total == 1 && german.ContinueLearning.Count == 1 &&
             !german.ContinueLearning.Any(row => expectedIds.Contains(row.Id)), "The same endpoint supports German and isolates profiles of one user.");
         foreach (var profileId in new[] { "7003", "7004" })
         {
-            var (empty, _) = await Get<TodayOverviewDto>(Root.Replace("7001", profileId), budget: 2);
+            var (empty, _) = await Get<TodayOverviewDto>(Root.Replace("7001", profileId), budget: 3);
             Check.That(empty.ContinueLearning.Count == 0 && !empty.HasMoreContinueLearning && empty.VocabularyReview.Total == 0 &&
                 empty.Progress.WritingSystems.Total == 0 && empty.Progress.Grammar.Total == 0 && empty.Progress.LearningTopics.TotalTopicCount == 0 &&
                 empty.Progress.Listening.TotalTopicCount == 0 && empty.IsLanguageEnabled == (profileId == "7003"), "Owned empty/unsupported languages return a valid empty overview.");
@@ -128,7 +128,7 @@ internal static class ApiChecks
             profile.UpdatePreferences(profile.NativeLanguage, "fr", profile.ProficiencyLevel, profile.PrimaryGoal, profile.GoalNote, now);
             await db.SaveChangesAsync();
         }
-        var (fallback, _) = await Get<TodayOverviewDto>(Root, budget: 2);
+        var (fallback, _) = await Get<TodayOverviewDto>(Root, budget: 3);
         Check.That(fallback.Profile.ExplanationLanguage == "fr", "Overview reads the current explanation language.");
         await using (var scope = app.Services.CreateAsyncScope())
         {
@@ -152,7 +152,7 @@ internal static class ApiChecks
             await db.LearningTopics.Where(row => row.Id == topicScope).ExecuteUpdateAsync(set => set.SetProperty(row => row.IsPublished, false));
             await db.WritingSystemTranslations.Where(row => row.WritingSystemId == writingScope).ExecuteDeleteAsync();
         }
-        var (hidden, _) = await Get<TodayOverviewDto>(Root, budget: 2);
+        var (hidden, _) = await Get<TodayOverviewDto>(Root, budget: 3);
         Check.That(hidden.ContinueLearning.Select(row => row.Id).SequenceEqual(expectedIds) && hidden.Progress.LearningTopics.CompletedSessionCount == 1,
             "Unpublishing scope metadata preserves issued resume cards and recorded topic history.");
         await CompareSummaries(hidden, path => GetBody(client, path));
@@ -167,7 +167,7 @@ internal static class ApiChecks
             await db.WritingSystemPracticeSessions.Where(row => row.Id == fixture.WritingId).ExecuteUpdateAsync(set => set.SetProperty(row => row.UpdatedAt, tie));
             await db.GrammarPracticeSessions.Where(row => row.Id == fixture.GrammarId).ExecuteUpdateAsync(set => set.SetProperty(row => row.UpdatedAt, tie));
         }
-        var (tied, _) = await Get<TodayOverviewDto>(Root + "?continueLimit=2", budget: 2);
+        var (tied, _) = await Get<TodayOverviewDto>(Root + "?continueLimit=2", budget: 3);
         Check.That(tied.ContinueLearning.Select(row => row.Id).SequenceEqual(new[] { fixture.GrammarId.ToString(), fixture.WritingId.ToString() }) && tied.HasMoreContinueLearning,
             "Equal update timestamps are resolved by descending Snowflake ID across modules.");
         await using (var scope = app.Services.CreateAsyncScope())
@@ -175,14 +175,14 @@ internal static class ApiChecks
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
             await db.Languages.Where(row => row.Code == "ja").ExecuteUpdateAsync(set => set.SetProperty(row => row.IsEnabled, false));
         }
-        var (disabled, _) = await Get<TodayOverviewDto>(Root, budget: 2);
+        var (disabled, _) = await Get<TodayOverviewDto>(Root, budget: 3);
         Check.That(!disabled.IsLanguageEnabled && disabled.VocabularyReview.Total == 0 && disabled.Progress.WritingSystems.Total == 0 &&
             disabled.Progress.Grammar.Total == 0 && disabled.Progress.LearningTopics.CompletedSessionCount == 1 && disabled.ContinueLearning.Count == 5,
             "Disabled catalog hides live study totals/cards but retains topic progress and resumable snapshots.");
         await CompareSummaries(disabled, path => GetBody(client, path));
         await using (var scope = app.Services.CreateAsyncScope())
             await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Languages.Where(row => row.Code == "ja").ExecuteUpdateAsync(set => set.SetProperty(row => row.IsEnabled, true));
-        // Complete a listening session in another transaction precisely between the two Today queries.
+        // Complete a listening session in another transaction precisely between the Today snapshot queries.
         var hook = app.Services.GetRequiredService<SnapshotHook>();
         hook.BeforeContinue = async () =>
         {
@@ -194,16 +194,16 @@ internal static class ApiChecks
             progress.RecordCompletedSession(session, now);
             await writer.SaveChangesAsync();
         };
-        var (coherent, _) = await Get<TodayOverviewDto>(Root, budget: 2, snapshot: true);
+        var (coherent, _) = await Get<TodayOverviewDto>(Root, budget: 3, snapshot: true);
         Check.That(hook.ObservedIsolation == IsolationLevel.RepeatableRead && coherent.Progress.Listening.CompletedSessionCount == 0 &&
-            coherent.ContinueLearning.Any(row => row.Id == fixture.ListeningId.ToString()), "Both read queries observe the same snapshot despite a concurrent completion commit.");
-        var (fresh, _) = await Get<TodayOverviewDto>(Root, budget: 2);
+            coherent.ContinueLearning.Any(row => row.Id == fixture.ListeningId.ToString()), "All Today read queries observe the same snapshot despite a concurrent completion commit.");
+        var (fresh, _) = await Get<TodayOverviewDto>(Root, budget: 3);
         Check.That(fresh.Progress.Listening.CompletedSessionCount == 1 && !fresh.ContinueLearning.Any(row => row.Id == fixture.ListeningId.ToString()),
             "The next request observes both the committed progress and terminal session together.");
         await using (var scope = app.Services.CreateAsyncScope())
             await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Users.Where(user => user.Id == 7000).ExecuteDeleteAsync();
         await Reject(Root, 404, 1);
-        var (other, _) = await Get<TodayOverviewDto>(Root.Replace("7001", "8001"), user: "b", budget: 2);
+        var (other, _) = await Get<TodayOverviewDto>(Root.Replace("7001", "8001"), user: "b", budget: 3);
         Check.That(other.ContinueLearning.Count == 1 && other.VocabularyReview.Total == 1, "Deleting one owner preserves the other user's Today data.");
         await app.StopAsync();
         await using var limited = TestApiHost.Build(database, 1);

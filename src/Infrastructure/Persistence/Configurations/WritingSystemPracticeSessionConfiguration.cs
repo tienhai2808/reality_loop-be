@@ -52,5 +52,6 @@ internal sealed class WritingSystemPracticeSessionConfiguration : IEntityTypeCon
         builder.HasIndex(x => new { x.LearningProfileId, x.Id }).IsDescending(false, true)
             .HasDatabaseName("ix_ws_practice_sessions_profile_id_id");
         builder.HasIndex(x => x.WritingSystemId).HasDatabaseName("ix_ws_practice_sessions_writing_system_id");
+        builder.HasAlternateKey(x => new { x.Id, x.LearningProfileId, x.WritingSystemId }).HasName("ak_writing_system_session_lesson_scope");
     }
 }

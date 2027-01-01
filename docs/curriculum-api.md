@@ -2,7 +2,7 @@
 
 API phục vụ màn hình chọn khóa học, nhóm bài, bài học và mở từng hoạt động bằng các module hiện có. Cấu trúc catalog nằm trong [curriculum-model.md](curriculum-model.md). Các GET trả nội dung đã xuất bản, bản dịch hiện hành và metadata nguồn để FE điều hướng.
 
-Catalog ở bước model khởi tạo rỗng. Nội dung khóa học cần được biên soạn và xuất bản để xuất hiện. Phiên học, điều kiện hoàn thành khóa và tiến độ curriculum thuộc bước tích hợp tiếp theo. Các lượt luyện từ vựng, bảng chữ, ngữ pháp, chủ đề, nghe và đọc tiếp tục dùng API của module tương ứng.
+Sau migration `20261231032221_SeedIntroductoryCurriculum`, catalog có sẵn khóa `intro` cho Nhật và Đức: 8 unit/ngôn ngữ, tổng 49 lesson và 337 activity, đầy đủ Việt/Anh. Xem [nội dung seed và lệnh BE](curriculum-seed.md). Phiên học, ghi nhận hoạt động, tiến độ lesson và bài kế tiếp đã có trong [learning-lessons-api.md](learning-lessons-api.md). Các lượt luyện từ vựng, bảng chữ, ngữ pháp, chủ đề, nghe và đọc tiếp tục dùng API của module tương ứng.
 
 ## Chạy backend
 
@@ -244,3 +244,5 @@ Ngày 2026-12-20 trên PostgreSQL17 cô lập.
 - Suite kiểm tra trang100 activity, pool bảng chữ có alias/multiple transcription systems và mở lượt luyện qua API bảng chữ thực tế.
 - Activity/source snapshot được kiểm tra bằng writer độc lập thay publication giữa hai SELECT.
 - Build toàn solution thành công. Các lượt build ghi nhận warning OAuth CS8604 hiện có, NU1903 tại Microsoft.Bcl.Cryptography10.0.2 và NU1900 khi truy cập metadata audit NuGet.
+
+Kết quả kiểm thử sau khi bổ sung lộ trình nhập môn và hướng dẫn áp dụng nằm trong [curriculum-seed.md](curriculum-seed.md).

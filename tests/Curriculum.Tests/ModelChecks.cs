@@ -23,7 +23,7 @@ internal static class ModelChecks
             var entity = model.FindEntityType(type)!;
             Check.That(entity.FindProperty("Id")!.ValueGenerated == ValueGenerated.Never && entity.FindProperty("Version")!.IsConcurrencyToken &&
                 entity.GetProperties().All(property => !property.IsShadowProperty()), "IDs use Snowflake and all FK columns/concurrency tokens are explicit.");
-            Check.That(!entity.GetSeedData().Any(), "The structural catalog starts empty for deliberate curriculum authoring.");
+            Check.That(entity.GetSeedData().Any(), "Each curriculum entity has deterministic introductory content.");
             foreach (var timestamp in entity.GetProperties().Where(property => property.ClrType == typeof(DateTimeOffset)))
                 Check.That(timestamp.GetColumnType() == "timestamp with time zone", "Every timestamp persists as timestamptz.");
         }

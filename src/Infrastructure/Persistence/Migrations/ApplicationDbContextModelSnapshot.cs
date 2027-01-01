@@ -217,6 +217,34 @@ namespace Infrastructure.Persistence.Migrations
 
                             t.HasCheckConstraint("ck_learning_courses_version", "version > 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173047809L,
+                            Code = "intro",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            NativeDescription = "Mit Schrift und Lauten beginnen und Grundlagen für Begrüßung, Zahlen, Zeit, Familie, Einkaufen, Reisen und Arbeit lernen. Der Kurs führt durch vorhandene Lerntexte und Übungen.",
+                            NativeTitle = "Erste Schritte auf Deutsch",
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853505L,
+                            Code = "intro",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            NativeDescription = "文字と音から始め、挨拶、数字、日時、家族、買い物、移動、仕事の基礎を学びます。既存の学習教材と練習を順番に進める入門コースです。",
+                            NativeTitle = "日本語の第一歩",
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        });
                 });
 
             modelBuilder.Entity("Domain.Curriculum.LearningCourseTranslation", b =>
@@ -284,6 +312,56 @@ namespace Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_learning_course_translations_timestamps", "updated_at >= created_at");
 
                             t.HasCheckConstraint("ck_learning_course_translations_versions", "version > 0 AND course_version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173047818L,
+                            CourseVersion = 1L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Bắt đầu từ chữ viết và phát âm, rồi học chào hỏi, số, thời gian, gia đình, mua sắm, đi lại và công việc qua nội dung cùng bài luyện hiện có.",
+                            LearningCourseId = 1563703640173047809L,
+                            Locale = "vi",
+                            Title = "Tiếng Đức nhập môn",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047819L,
+                            CourseVersion = 1L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Start with script and sounds, then explore greetings, numbers, time, family, shopping, transport and work using the existing study materials and practice activities.",
+                            LearningCourseId = 1563703640173047809L,
+                            Locale = "en",
+                            Title = "First steps in German",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853514L,
+                            CourseVersion = 1L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Bắt đầu từ chữ viết và phát âm, rồi học chào hỏi, số, thời gian, gia đình, mua sắm, đi lại và công việc qua nội dung cùng bài luyện hiện có.",
+                            LearningCourseId = 1563703640168853505L,
+                            Locale = "vi",
+                            Title = "Tiếng Nhật nhập môn",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853515L,
+                            CourseVersion = 1L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Start with script and sounds, then explore greetings, numbers, time, family, shopping, transport and work using the existing study materials and practice activities.",
+                            LearningCourseId = 1563703640168853505L,
+                            Locale = "en",
+                            Title = "First steps in Japanese",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
                         });
                 });
 
@@ -370,6 +448,694 @@ namespace Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_learning_lessons_timestamps", "updated_at >= created_at");
 
                             t.HasCheckConstraint("ck_learning_lessons_version", "version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173048209L,
+                            Code = "alphabet-basics",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047909L,
+                            NativeObjective = "Groß- und Kleinbuchstaben erkennen und A, a, B und b schreiben.",
+                            NativeTitle = "Das deutsche Alphabet",
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048210L,
+                            Code = "vowels",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047909L,
+                            NativeObjective = "Lange und kurze Vokale, Umlaute sowie ei, ie, au, eu und äu unterscheiden.",
+                            NativeTitle = "Vokale und Umlaute",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048211L,
+                            Code = "consonants",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047909L,
+                            NativeObjective = "Häufige Konsonantengruppen, Auslautverhärtung und Wortakzent an Beispielen erkennen.",
+                            NativeTitle = "Konsonanten und Wortakzent",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048212L,
+                            Code = "greetings",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047910L,
+                            NativeObjective = "Passende Grüße, Dank und Entschuldigung auswählen und du von Sie unterscheiden.",
+                            NativeTitle = "Hallo und guten Tag",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048213L,
+                            Code = "introduce-yourself",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047910L,
+                            NativeObjective = "Personalpronomen und sein verwenden und eine studentische Vorstellung lesen.",
+                            NativeTitle = "Ich bin Student",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048214L,
+                            Code = "simple-questions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047910L,
+                            NativeObjective = "Einfache Aussagen, Ja-Nein-Fragen und W-Fragen nach ihrem Satzbau unterscheiden.",
+                            NativeTitle = "Wer, wo und wie?",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048215L,
+                            Code = "numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047911L,
+                            NativeObjective = "Grundzahlen und ihre Zusammensetzung lesen und beim Hören erkennen.",
+                            NativeTitle = "Zahlen lesen",
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048216L,
+                            Code = "age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047911L,
+                            NativeObjective = "Alter mit Jahr oder Jahre alt ausdrücken und Altersfragen erkennen.",
+                            NativeTitle = "Wie alt bist du?",
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048217L,
+                            Code = "phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047911L,
+                            NativeObjective = "Telefonnummern mit führenden Nullen ziffernweise und in Gruppen lesen.",
+                            NativeTitle = "Die Telefonnummer",
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048218L,
+                            Code = "calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047912L,
+                            NativeObjective = "Wochentage, Monate und Datumsangaben erkennen und Zeitpräpositionen kennenlernen.",
+                            NativeTitle = "Wochentage und Datum",
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048219L,
+                            Code = "clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047912L,
+                            NativeObjective = "Offizielle und gebräuchliche Uhrzeiten einschließlich halb, vor und nach verstehen.",
+                            NativeTitle = "Wie spät ist es?",
+                            SortOrder = 10,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048220L,
+                            Code = "daily-routine",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047912L,
+                            NativeObjective = "Regelmäßige und trennbare Verben im Präsens erkennen und zwei Tagesabläufe lesen.",
+                            NativeTitle = "Mein Tagesablauf",
+                            SortOrder = 11,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048221L,
+                            Code = "family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047913L,
+                            NativeObjective = "Familienwörter, haben und Besitzangaben verwenden und eine Familienvorstellung lesen.",
+                            NativeTitle = "Meine Familie",
+                            SortOrder = 12,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048222L,
+                            Code = "home-and-articles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047913L,
+                            NativeObjective = "Wohnräume mit bestimmtem oder unbestimmtem Artikel benennen und Nomengroßschreibung beachten.",
+                            NativeTitle = "Das ist ein Zimmer",
+                            SortOrder = 13,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048223L,
+                            Code = "descriptions-and-negation",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047913L,
+                            NativeObjective = "Gegenstände mit Adjektiven beschreiben und kein von nicht unterscheiden.",
+                            NativeTitle = "Das Zimmer ist nicht groß",
+                            SortOrder = 14,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048224L,
+                            Code = "food-and-drink",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047914L,
+                            NativeObjective = "Speisen und Getränke benennen, höflich bestellen und eine Cafébestellung lesen.",
+                            NativeTitle = "Im Café",
+                            SortOrder = 15,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048225L,
+                            Code = "counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047914L,
+                            NativeObjective = "Häufige Zähleinheiten und Pluralformen beim Zählen erkennen.",
+                            NativeTitle = "Wie viele?",
+                            SortOrder = 16,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048226L,
+                            Code = "prices-and-payment",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047914L,
+                            NativeObjective = "Europreise und Zahlungsangaben verstehen und einen Obsteinkauf lesen.",
+                            NativeTitle = "Was kostet das?",
+                            SortOrder = 17,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048227L,
+                            Code = "destinations",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047915L,
+                            NativeObjective = "Verkehrsmittel benennen und einfache Ortsangaben mit Präpositionen verstehen.",
+                            NativeTitle = "Zum Bahnhof",
+                            SortOrder = 18,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048228L,
+                            Code = "bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047915L,
+                            NativeObjective = "Zeitangaben im Satz erkennen und Informationen aus einer Busfahrt entnehmen.",
+                            NativeTitle = "Mit dem Bus zur Schule",
+                            SortOrder = 19,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048229L,
+                            Code = "day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047915L,
+                            NativeObjective = "Möglichkeiten mit können beschreiben und einen Tagesausflug mit dem Zug verstehen.",
+                            NativeTitle = "Ein Tagesausflug",
+                            SortOrder = 20,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048230L,
+                            Code = "workday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047916L,
+                            NativeObjective = "Arbeitswörter lernen, Akkusativobjekte erkennen und einen Arbeitstag lesen.",
+                            NativeTitle = "Ein Tag im Blumenladen",
+                            SortOrder = 21,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048231L,
+                            Code = "past-actions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047916L,
+                            NativeObjective = "Das Perfekt mit haben und häufigen Partizipien an Beispielen erkennen.",
+                            NativeTitle = "Was hast du gemacht?",
+                            SortOrder = 22,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048232L,
+                            Code = "requests-and-review",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningUnitId = 1563703640173047916L,
+                            NativeObjective = "Einfache Aufforderungen erkennen und die Aufgaben einer Caféschicht lesen.",
+                            NativeTitle = "Bitte helfen Sie",
+                            SortOrder = 23,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853905L,
+                            Code = "hiragana-basics",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853605L,
+                            NativeObjective = "ひらがなを見分け、あいうえおの書き順を練習します。",
+                            NativeTitle = "ひらがなの基礎",
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853906L,
+                            Code = "kana-sound-changes",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853605L,
+                            NativeObjective = "濁点・半濁点と小さいゃゅょによる音の違いを学びます。",
+                            NativeTitle = "濁音と拗音",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853907L,
+                            Code = "katakana-basics",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853605L,
+                            NativeObjective = "カタカナを見分け、アイウエオを書き、外来語の音を確認します。",
+                            NativeTitle = "カタカナの基礎",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853908L,
+                            Code = "rhythm-and-length",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853605L,
+                            NativeObjective = "拍を意識し、長音・促音・んの違いを確認します。",
+                            NativeTitle = "拍と音の長さ",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853909L,
+                            Code = "greetings",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853606L,
+                            NativeObjective = "時間帯に合う挨拶と、お礼・お詫びの言葉を選びます。",
+                            NativeTitle = "毎日の挨拶",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853910L,
+                            Code = "introduce-yourself",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853606L,
+                            NativeObjective = "ですを使って身分を述べ、学生の自己紹介文を読みます。",
+                            NativeTitle = "私は学生です",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853911L,
+                            Code = "simple-questions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853606L,
+                            NativeObjective = "かで質問し、指示詞と助詞の読み方を確認します。",
+                            NativeTitle = "質問してみよう",
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853912L,
+                            Code = "numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853607L,
+                            NativeObjective = "基本の数と桁の組み合わせ方を学び、数字を見て・聞いて練習します。",
+                            NativeTitle = "数を読む",
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853913L,
+                            Code = "age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853607L,
+                            NativeObjective = "歳の読み方と例外を調べ、年齢の質問に慣れます。",
+                            NativeTitle = "年齢を伝える",
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853914L,
+                            Code = "phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853607L,
+                            NativeObjective = "先頭のゼロを残し、電話番号を区切って読みます。",
+                            NativeTitle = "電話番号を読む",
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853915L,
+                            Code = "calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853608L,
+                            NativeObjective = "曜日・月・日付と、その特別な読み方を調べます。",
+                            NativeTitle = "曜日と日付",
+                            SortOrder = 10,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853916L,
+                            Code = "clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853608L,
+                            NativeObjective = "時・分と午前・午後を使い、行動の時刻をにで示します。",
+                            NativeTitle = "何時ですか",
+                            SortOrder = 11,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853917L,
+                            Code = "daily-routine",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853608L,
+                            NativeObjective = "ます・ませんを使い、平日と日曜日の過ごし方を読み取ります。",
+                            NativeTitle = "毎日の予定",
+                            SortOrder = 12,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853918L,
+                            Code = "family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853609L,
+                            NativeObjective = "のを使って家族との関係を示し、家族紹介を読みます。",
+                            NativeTitle = "私の家族",
+                            SortOrder = 13,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853919L,
+                            Code = "home-and-location",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853609L,
+                            NativeObjective = "あります・いますを使い、物と人の場所を区別して表します。",
+                            NativeTitle = "部屋にあります",
+                            SortOrder = 14,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853920L,
+                            Code = "describing-things",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853609L,
+                            NativeObjective = "い形容詞とな形容詞で身近な物や部屋を描写します。",
+                            NativeTitle = "どんな部屋ですか",
+                            SortOrder = 15,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853921L,
+                            Code = "food-and-drink",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853610L,
+                            NativeObjective = "食べる物・飲む物ををで示し、喫茶店の注文を読みます。",
+                            NativeTitle = "食べ物と飲み物",
+                            SortOrder = 16,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853922L,
+                            Code = "counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853610L,
+                            NativeObjective = "数える物に合う助数詞と、よく使う読み方を選びます。",
+                            NativeTitle = "いくつありますか",
+                            SortOrder = 17,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853923L,
+                            Code = "prices-and-payment",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853610L,
+                            NativeObjective = "円の値段と支払いの表現を学び、果物の買い物を読みます。",
+                            NativeTitle = "いくらですか",
+                            SortOrder = 18,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853924L,
+                            Code = "destinations",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853611L,
+                            NativeObjective = "に・へとでを使い、行き先と交通手段を表します。",
+                            NativeTitle = "どこへ行きますか",
+                            SortOrder = 19,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853925L,
+                            Code = "bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853611L,
+                            NativeObjective = "から・までで時間の範囲を示し、通学の情報を読み取ります。",
+                            NativeTitle = "バスで学校へ",
+                            SortOrder = 20,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853926L,
+                            Code = "day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853611L,
+                            NativeObjective = "友達と出かける表現を学び、電車の旅行文を理解します。",
+                            NativeTitle = "電車で日帰り旅行",
+                            SortOrder = 21,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853927L,
+                            Code = "workday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853612L,
+                            NativeObjective = "仕事の言葉を学び、花屋での一日の流れを読み取ります。",
+                            NativeTitle = "花屋の仕事",
+                            SortOrder = 22,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853928L,
+                            Code = "past-actions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853612L,
+                            NativeObjective = "ました・ませんでしたで過去の行動を表します。",
+                            NativeTitle = "昨日したこと",
+                            SortOrder = 23,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853929L,
+                            Code = "requests-and-review",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningUnitId = 1563703640168853612L,
+                            NativeObjective = "て形とてくださいを学び、喫茶店の仕事の文章を読みます。",
+                            NativeTitle = "手伝ってください",
+                            SortOrder = 24,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
                         });
                 });
 
@@ -459,6 +1225,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LearningLessonId", "LanguageId", "Kind")
+                        .HasName("ak_lesson_activities_session_scope");
+
                     b.HasIndex("GrammarPointId", "LanguageId")
                         .HasDatabaseName("ix_learning_lesson_activities_grammar")
                         .HasFilter("grammar_point_id IS NOT NULL");
@@ -513,6 +1282,4852 @@ namespace Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_learning_lesson_activities_timestamps", "updated_at >= created_at");
 
                             t.HasCheckConstraint("ck_learning_lesson_activities_version", "version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173048808L,
+                            Code = "study-latin",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "WritingSystemStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048209L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640076578826L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048809L,
+                            Code = "recognize-latin",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "WritingSystemPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048209L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640076578826L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048810L,
+                            Code = "write-latin-upper-a",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048209L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640076578826L,
+                            WritingSystemItemId = 1563703640076578916L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048811L,
+                            Code = "write-latin-lower-a",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048209L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640076578826L,
+                            WritingSystemItemId = 1563703640076578946L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048812L,
+                            Code = "write-latin-upper-b",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048209L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640076578826L,
+                            WritingSystemItemId = 1563703640076578917L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048813L,
+                            Code = "write-latin-lower-b",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048209L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640076578826L,
+                            WritingSystemItemId = 1563703640076578947L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048848L,
+                            Code = "pronounce-vowel-length",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048210L,
+                            PronunciationRuleId = 1563703640076579316L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048849L,
+                            Code = "pronounce-umlauts",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048210L,
+                            PronunciationRuleId = 1563703640076579317L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048850L,
+                            Code = "pronounce-ei-and-ie",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048210L,
+                            PronunciationRuleId = 1563703640076579318L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048851L,
+                            Code = "pronounce-diphthongs",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048210L,
+                            PronunciationRuleId = 1563703640076579319L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048888L,
+                            Code = "pronounce-ich-ach",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048211L,
+                            PronunciationRuleId = 1563703640076579320L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048889L,
+                            Code = "pronounce-sch-sp-st",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048211L,
+                            PronunciationRuleId = 1563703640076579321L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048890L,
+                            Code = "pronounce-s-ss-eszett",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048211L,
+                            PronunciationRuleId = 1563703640076579323L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048891L,
+                            Code = "pronounce-final-devoicing",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048211L,
+                            PronunciationRuleId = 1563703640076579324L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048892L,
+                            Code = "pronounce-word-stress",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048211L,
+                            PronunciationRuleId = 1563703640076579327L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048928L,
+                            Code = "vocabulary-hello-hello",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579816L,
+                            VocabularySenseId = 1563703640076580116L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048929L,
+                            Code = "vocabulary-morning-morning",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579817L,
+                            VocabularySenseId = 1563703640076580117L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048930L,
+                            Code = "vocabulary-day-greeting-day-greeting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579818L,
+                            VocabularySenseId = 1563703640076580118L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048931L,
+                            Code = "vocabulary-thanks-thanks",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579822L,
+                            VocabularySenseId = 1563703640076580122L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048932L,
+                            Code = "vocabulary-sorry-sorry",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579824L,
+                            VocabularySenseId = 1563703640076580124L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048933L,
+                            Code = "grammar-formal-address",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581024L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048934L,
+                            Code = "grammar-practice-formal-address",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581024L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048212L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048968L,
+                            Code = "vocabulary-i-i",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579827L,
+                            VocabularySenseId = 1563703640076580127L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048969L,
+                            Code = "vocabulary-name-name",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579887L,
+                            VocabularySenseId = 1563703640076580187L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048970L,
+                            Code = "vocabulary-student-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579891L,
+                            VocabularySenseId = 1563703640076580191L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048971L,
+                            Code = "grammar-personal-pronouns",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581019L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048972L,
+                            Code = "grammar-practice-personal-pronouns",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581019L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048973L,
+                            Code = "grammar-sein-present",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581020L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048974L,
+                            Code = "grammar-practice-sein-present",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581020L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048975L,
+                            Code = "read-introductions-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048976L,
+                            Code = "comprehension-introductions-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048213L,
+                            ReadingPassageId = 1563703640164659201L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049008L,
+                            Code = "vocabulary-who-who",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579835L,
+                            VocabularySenseId = 1563703640076580135L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049009L,
+                            Code = "vocabulary-where-where",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579837L,
+                            VocabularySenseId = 1563703640076580137L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049010L,
+                            Code = "vocabulary-how-how",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579839L,
+                            VocabularySenseId = 1563703640076580139L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049011L,
+                            Code = "grammar-statement-v2",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581016L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049012L,
+                            Code = "grammar-practice-statement-v2",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581016L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049013L,
+                            Code = "grammar-yes-no-questions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581017L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049014L,
+                            Code = "grammar-practice-yes-no-questions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581017L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049015L,
+                            Code = "grammar-w-questions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581018L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049016L,
+                            Code = "grammar-practice-w-questions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581018L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048214L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049048L,
+                            Code = "topic-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048215L,
+                            LearningTopicId = 1563703640097550336L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049049L,
+                            Code = "topic-practice-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048215L,
+                            LearningTopicId = 1563703640097550336L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049050L,
+                            Code = "listen-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048215L,
+                            LearningTopicId = 1563703640097550336L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049051L,
+                            Code = "grammar-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581042L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048215L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049052L,
+                            Code = "grammar-practice-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581042L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048215L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049088L,
+                            Code = "topic-age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048216L,
+                            LearningTopicId = 1563703640147881984L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049089L,
+                            Code = "topic-practice-age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048216L,
+                            LearningTopicId = 1563703640147881984L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049090L,
+                            Code = "listen-age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048216L,
+                            LearningTopicId = 1563703640147881984L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049128L,
+                            Code = "vocabulary-phone-phone",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048217L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579938L,
+                            VocabularySenseId = 1563703640076580238L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049129L,
+                            Code = "topic-phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048217L,
+                            LearningTopicId = 1563703640152076288L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049130L,
+                            Code = "topic-practice-phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048217L,
+                            LearningTopicId = 1563703640152076288L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049131L,
+                            Code = "listen-phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048217L,
+                            LearningTopicId = 1563703640152076288L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049168L,
+                            Code = "topic-calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048218L,
+                            LearningTopicId = 1563703640105938944L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049169L,
+                            Code = "topic-practice-calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048218L,
+                            LearningTopicId = 1563703640105938944L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049170L,
+                            Code = "listen-calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048218L,
+                            LearningTopicId = 1563703640105938944L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049171L,
+                            Code = "grammar-time-prepositions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581040L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048218L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049172L,
+                            Code = "grammar-practice-time-prepositions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581040L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048218L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049208L,
+                            Code = "topic-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048219L,
+                            LearningTopicId = 1563703640114327552L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049209L,
+                            Code = "topic-practice-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048219L,
+                            LearningTopicId = 1563703640114327552L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049210L,
+                            Code = "listen-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048219L,
+                            LearningTopicId = 1563703640114327552L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049211L,
+                            Code = "grammar-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581041L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048219L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049212L,
+                            Code = "grammar-practice-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581041L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048219L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049248L,
+                            Code = "vocabulary-learn-learn",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579952L,
+                            VocabularySenseId = 1563703640076580252L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049249L,
+                            Code = "vocabulary-sleep-sleep",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579968L,
+                            VocabularySenseId = 1563703640076580268L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049250L,
+                            Code = "vocabulary-work-verb-work-verb",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579953L,
+                            VocabularySenseId = 1563703640076580253L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049251L,
+                            Code = "grammar-regular-present",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581022L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049252L,
+                            Code = "grammar-practice-regular-present",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581022L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049253L,
+                            Code = "grammar-separable-verbs",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581047L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049254L,
+                            Code = "grammar-practice-separable-verbs",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581047L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049255L,
+                            Code = "read-routine-weekday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049256L,
+                            Code = "comprehension-routine-weekday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            ReadingPassageId = 1563703640164659203L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049257L,
+                            Code = "read-routine-sunday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049258L,
+                            Code = "comprehension-routine-sunday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048220L,
+                            ReadingPassageId = 1563703640164659204L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049288L,
+                            Code = "vocabulary-family-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579877L,
+                            VocabularySenseId = 1563703640076580177L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049289L,
+                            Code = "vocabulary-mother-mother",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579878L,
+                            VocabularySenseId = 1563703640076580178L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049290L,
+                            Code = "vocabulary-father-father",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579879L,
+                            VocabularySenseId = 1563703640076580179L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049291L,
+                            Code = "vocabulary-brother-brother",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579880L,
+                            VocabularySenseId = 1563703640076580180L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049292L,
+                            Code = "vocabulary-sister-sister",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579881L,
+                            VocabularySenseId = 1563703640076580181L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049293L,
+                            Code = "grammar-haben-present",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581021L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049294L,
+                            Code = "grammar-practice-haben-present",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581021L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049295L,
+                            Code = "grammar-possessives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581031L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049296L,
+                            Code = "grammar-practice-possessives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581031L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049297L,
+                            Code = "read-introductions-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049298L,
+                            Code = "comprehension-introductions-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048221L,
+                            ReadingPassageId = 1563703640164659202L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049328L,
+                            Code = "vocabulary-house-house",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579905L,
+                            VocabularySenseId = 1563703640076580205L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049329L,
+                            Code = "vocabulary-room-room",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579907L,
+                            VocabularySenseId = 1563703640076580207L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049330L,
+                            Code = "vocabulary-table-table",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579941L,
+                            VocabularySenseId = 1563703640076580241L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049331L,
+                            Code = "vocabulary-chair-chair",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579942L,
+                            VocabularySenseId = 1563703640076580242L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049332L,
+                            Code = "grammar-noun-capitals",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581025L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049333L,
+                            Code = "grammar-practice-noun-capitals",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581025L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049334L,
+                            Code = "grammar-definite-articles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581026L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049335L,
+                            Code = "grammar-practice-definite-articles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581026L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049336L,
+                            Code = "grammar-indefinite-articles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581027L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049337L,
+                            Code = "grammar-practice-indefinite-articles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581027L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048222L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049368L,
+                            Code = "vocabulary-large-large",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579985L,
+                            VocabularySenseId = 1563703640076580285L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049369L,
+                            Code = "vocabulary-small-small",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579986L,
+                            VocabularySenseId = 1563703640076580286L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049370L,
+                            Code = "vocabulary-new-new",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579987L,
+                            VocabularySenseId = 1563703640076580287L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049371L,
+                            Code = "vocabulary-old-old",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579988L,
+                            VocabularySenseId = 1563703640076580288L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049372L,
+                            Code = "grammar-predicate-adjectives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581032L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049373L,
+                            Code = "grammar-practice-predicate-adjectives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581032L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049374L,
+                            Code = "grammar-negation-kein",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581029L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049375L,
+                            Code = "grammar-practice-negation-kein",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581029L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049376L,
+                            Code = "grammar-negation-nicht",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581030L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049377L,
+                            Code = "grammar-practice-negation-nicht",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581030L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048223L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049408L,
+                            Code = "vocabulary-water-water",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579914L,
+                            VocabularySenseId = 1563703640076580214L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049409L,
+                            Code = "vocabulary-coffee-coffee",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579915L,
+                            VocabularySenseId = 1563703640076580215L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049410L,
+                            Code = "vocabulary-tea-tea",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579916L,
+                            VocabularySenseId = 1563703640076580216L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049411L,
+                            Code = "vocabulary-bread-bread",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579918L,
+                            VocabularySenseId = 1563703640076580218L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049412L,
+                            Code = "vocabulary-eat-eat",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579961L,
+                            VocabularySenseId = 1563703640076580261L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049413L,
+                            Code = "vocabulary-drink-drink",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579962L,
+                            VocabularySenseId = 1563703640076580262L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049414L,
+                            Code = "grammar-polite-requests",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581064L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049415L,
+                            Code = "grammar-practice-polite-requests",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581064L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049416L,
+                            Code = "read-shopping-cafe",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049417L,
+                            Code = "comprehension-shopping-cafe",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048224L,
+                            ReadingPassageId = 1563703640164659206L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049448L,
+                            Code = "topic-counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048225L,
+                            LearningTopicId = 1563703640156270592L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049449L,
+                            Code = "topic-practice-counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048225L,
+                            LearningTopicId = 1563703640156270592L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049450L,
+                            Code = "listen-counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048225L,
+                            LearningTopicId = 1563703640156270592L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049451L,
+                            Code = "grammar-plural-nouns",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581028L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048225L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049452L,
+                            Code = "grammar-practice-plural-nouns",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581028L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048225L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049488L,
+                            Code = "vocabulary-money-money",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579930L,
+                            VocabularySenseId = 1563703640076580230L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049489L,
+                            Code = "vocabulary-price-price",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579931L,
+                            VocabularySenseId = 1563703640076580231L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049490L,
+                            Code = "vocabulary-buy-buy",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579955L,
+                            VocabularySenseId = 1563703640076580255L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049491L,
+                            Code = "vocabulary-pay-pay",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579956L,
+                            VocabularySenseId = 1563703640076580256L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049492L,
+                            Code = "topic-money-and-prices",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            LearningTopicId = 1563703640143687680L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049493L,
+                            Code = "topic-practice-money-and-prices",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            LearningTopicId = 1563703640143687680L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049494L,
+                            Code = "listen-money-and-prices",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            LearningTopicId = 1563703640143687680L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049495L,
+                            Code = "read-shopping-fruit",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049496L,
+                            Code = "comprehension-shopping-fruit",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048226L,
+                            ReadingPassageId = 1563703640164659205L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049528L,
+                            Code = "vocabulary-station-station",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579900L,
+                            VocabularySenseId = 1563703640076580200L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049529L,
+                            Code = "vocabulary-train-train",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579935L,
+                            VocabularySenseId = 1563703640076580235L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049530L,
+                            Code = "vocabulary-bus-bus",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579934L,
+                            VocabularySenseId = 1563703640076580234L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049531L,
+                            Code = "vocabulary-ticket-ticket",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579932L,
+                            VocabularySenseId = 1563703640076580232L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049532L,
+                            Code = "grammar-dative-prepositions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581037L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049533L,
+                            Code = "grammar-practice-dative-prepositions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581037L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049534L,
+                            Code = "grammar-local-in-an-auf",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581039L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049535L,
+                            Code = "grammar-practice-local-in-an-auf",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581039L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048227L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049568L,
+                            Code = "vocabulary-school-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579892L,
+                            VocabularySenseId = 1563703640076580192L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049569L,
+                            Code = "vocabulary-drive-drive",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579969L,
+                            VocabularySenseId = 1563703640076580269L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049570L,
+                            Code = "vocabulary-take-take",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579970L,
+                            VocabularySenseId = 1563703640076580270L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049571L,
+                            Code = "grammar-word-order-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581049L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049572L,
+                            Code = "grammar-practice-word-order-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581049L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049573L,
+                            Code = "read-travel-bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049574L,
+                            Code = "comprehension-travel-bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048228L,
+                            ReadingPassageId = 1563703640164659207L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049608L,
+                            Code = "vocabulary-city-city",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579902L,
+                            VocabularySenseId = 1563703640076580202L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049609L,
+                            Code = "vocabulary-go-go",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579947L,
+                            VocabularySenseId = 1563703640076580247L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049610L,
+                            Code = "vocabulary-come-come",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579948L,
+                            VocabularySenseId = 1563703640076580248L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049611L,
+                            Code = "grammar-modal-can",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581043L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049612L,
+                            Code = "grammar-practice-modal-can",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581043L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049613L,
+                            Code = "read-travel-train-day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049614L,
+                            Code = "comprehension-travel-train-day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048229L,
+                            ReadingPassageId = 1563703640164659208L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049648L,
+                            Code = "vocabulary-work-work",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579894L,
+                            VocabularySenseId = 1563703640076580194L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049649L,
+                            Code = "vocabulary-company-company",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579895L,
+                            VocabularySenseId = 1563703640076580195L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049650L,
+                            Code = "vocabulary-shop-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579913L,
+                            VocabularySenseId = 1563703640076580213L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049651L,
+                            Code = "grammar-accusative",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581033L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049652L,
+                            Code = "grammar-practice-accusative",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581033L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049653L,
+                            Code = "read-work-flower-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049654L,
+                            Code = "comprehension-work-flower-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048230L,
+                            ReadingPassageId = 1563703640164659209L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049688L,
+                            Code = "vocabulary-yesterday-yesterday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579864L,
+                            VocabularySenseId = 1563703640076580164L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049689L,
+                            Code = "vocabulary-make-make",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579954L,
+                            VocabularySenseId = 1563703640076580254L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049690L,
+                            Code = "vocabulary-read-read",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579964L,
+                            VocabularySenseId = 1563703640076580264L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049691L,
+                            Code = "grammar-past-participles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581055L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049692L,
+                            Code = "grammar-practice-past-participles",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581055L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049693L,
+                            Code = "grammar-perfekt-haben",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581053L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049694L,
+                            Code = "grammar-practice-perfekt-haben",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581053L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048231L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049728L,
+                            Code = "vocabulary-help-help",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579972L,
+                            VocabularySenseId = 1563703640076580272L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049729L,
+                            Code = "vocabulary-ask-ask",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579973L,
+                            VocabularySenseId = 1563703640076580273L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049730L,
+                            Code = "vocabulary-answer-answer",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640076579974L,
+                            VocabularySenseId = 1563703640076580274L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049731L,
+                            Code = "grammar-imperative",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581048L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049732L,
+                            Code = "grammar-practice-imperative",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640076581048L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049733L,
+                            Code = "read-work-cafe-shift",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173049734L,
+                            Code = "comprehension-work-cafe-shift",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640076578816L,
+                            LearningLessonId = 1563703640173048232L,
+                            ReadingPassageId = 1563703640164659210L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854504L,
+                            Code = "study-hiragana",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "WritingSystemStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854505L,
+                            Code = "recognize-hiragana",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "WritingSystemPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854506L,
+                            Code = "write-hiragana-kana-r0-c0",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L,
+                            WritingSystemItemId = 1563703640068190308L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854507L,
+                            Code = "write-hiragana-kana-r0-c1",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L,
+                            WritingSystemItemId = 1563703640068190309L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854508L,
+                            Code = "write-hiragana-kana-r0-c2",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L,
+                            WritingSystemItemId = 1563703640068190310L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854509L,
+                            Code = "write-hiragana-kana-r0-c3",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L,
+                            WritingSystemItemId = 1563703640068190311L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854510L,
+                            Code = "write-hiragana-kana-r0-c4",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853905L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190218L,
+                            WritingSystemItemId = 1563703640068190312L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854544L,
+                            Code = "pronounce-dakuten-handakuten",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853906L,
+                            PronunciationRuleId = 1563703640068191208L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854545L,
+                            Code = "pronounce-contracted-sounds",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853906L,
+                            PronunciationRuleId = 1563703640068191209L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854584L,
+                            Code = "study-katakana",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "WritingSystemStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854585L,
+                            Code = "recognize-katakana",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "WritingSystemPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854586L,
+                            Code = "write-katakana-kana-r0-c0",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L,
+                            WritingSystemItemId = 1563703640068190408L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854587L,
+                            Code = "write-katakana-kana-r0-c1",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L,
+                            WritingSystemItemId = 1563703640068190409L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854588L,
+                            Code = "write-katakana-kana-r0-c2",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L,
+                            WritingSystemItemId = 1563703640068190410L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854589L,
+                            Code = "write-katakana-kana-r0-c3",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L,
+                            WritingSystemItemId = 1563703640068190411L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854590L,
+                            Code = "write-katakana-kana-r0-c4",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "HandwritingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            WritingSystemId = 1563703640068190219L,
+                            WritingSystemItemId = 1563703640068190412L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854591L,
+                            Code = "pronounce-loanword-combinations",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853907L,
+                            PronunciationRuleId = 1563703640072386916L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854624L,
+                            Code = "pronounce-mora-timing",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853908L,
+                            PronunciationRuleId = 1563703640072386912L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854625L,
+                            Code = "pronounce-long-vowels",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853908L,
+                            PronunciationRuleId = 1563703640068191211L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854626L,
+                            Code = "pronounce-geminate-consonants",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853908L,
+                            PronunciationRuleId = 1563703640068191210L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854627L,
+                            Code = "pronounce-syllabic-n",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853908L,
+                            PronunciationRuleId = 1563703640072386913L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854664L,
+                            Code = "vocabulary-ohayou-ohayou",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853909L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385557L,
+                            VocabularySenseId = 1563703640072385757L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854665L,
+                            Code = "vocabulary-konnichiwa-konnichiwa",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853909L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385556L,
+                            VocabularySenseId = 1563703640072385756L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854666L,
+                            Code = "vocabulary-konbanwa-konbanwa",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853909L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385550L,
+                            VocabularySenseId = 1563703640072385750L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854667L,
+                            Code = "vocabulary-arigatou-arigatou",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853909L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385558L,
+                            VocabularySenseId = 1563703640072385758L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854668L,
+                            Code = "vocabulary-sumimasen-sumimasen",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853909L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385559L,
+                            VocabularySenseId = 1563703640072385759L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854704L,
+                            Code = "vocabulary-watashi-watashi",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385512L,
+                            VocabularySenseId = 1563703640072385712L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854705L,
+                            Code = "vocabulary-gakusei-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192219L,
+                            VocabularySenseId = 1563703640068192319L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854706L,
+                            Code = "vocabulary-sensei-teacher",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192220L,
+                            VocabularySenseId = 1563703640068192320L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854707L,
+                            Code = "grammar-noun-copula",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193708L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854708L,
+                            Code = "grammar-practice-noun-copula",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193708L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854709L,
+                            Code = "grammar-noun-negation",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193709L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854710L,
+                            Code = "grammar-practice-noun-negation",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193709L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854711L,
+                            Code = "read-introductions-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854712L,
+                            Code = "comprehension-introductions-student",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853910L,
+                            ReadingPassageId = 1563703640160464897L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854744L,
+                            Code = "vocabulary-dare-dare",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385517L,
+                            VocabularySenseId = 1563703640072385717L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854745L,
+                            Code = "vocabulary-nani-nani",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385518L,
+                            VocabularySenseId = 1563703640072385718L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854746L,
+                            Code = "vocabulary-kore-kore",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385519L,
+                            VocabularySenseId = 1563703640072385719L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854747L,
+                            Code = "vocabulary-sore-sore",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385520L,
+                            VocabularySenseId = 1563703640072385720L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854748L,
+                            Code = "pronounce-particle-readings",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "PronunciationStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            PronunciationRuleId = 1563703640068191212L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854749L,
+                            Code = "grammar-question-ka",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193710L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854750L,
+                            Code = "grammar-practice-question-ka",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193710L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854751L,
+                            Code = "grammar-demonstratives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193713L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854752L,
+                            Code = "grammar-practice-demonstratives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193713L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853911L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854784L,
+                            Code = "topic-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853912L,
+                            LearningTopicId = 1563703640093356032L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854785L,
+                            Code = "topic-practice-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853912L,
+                            LearningTopicId = 1563703640093356032L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854786L,
+                            Code = "listen-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853912L,
+                            LearningTopicId = 1563703640093356032L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854824L,
+                            Code = "topic-age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853913L,
+                            LearningTopicId = 1563703640131104768L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854825L,
+                            Code = "topic-practice-age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853913L,
+                            LearningTopicId = 1563703640131104768L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854826L,
+                            Code = "listen-age",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853913L,
+                            LearningTopicId = 1563703640131104768L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854864L,
+                            Code = "vocabulary-denwa-denwa",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853914L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385620L,
+                            VocabularySenseId = 1563703640072385820L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854865L,
+                            Code = "vocabulary-keitai-keitai",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853914L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385621L,
+                            VocabularySenseId = 1563703640072385821L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854866L,
+                            Code = "topic-phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853914L,
+                            LearningTopicId = 1563703640135299072L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854867L,
+                            Code = "topic-practice-phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853914L,
+                            LearningTopicId = 1563703640135299072L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854868L,
+                            Code = "listen-phone-numbers",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853914L,
+                            LearningTopicId = 1563703640135299072L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854904L,
+                            Code = "topic-calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853915L,
+                            LearningTopicId = 1563703640101744640L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854905L,
+                            Code = "topic-practice-calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853915L,
+                            LearningTopicId = 1563703640101744640L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854906L,
+                            Code = "listen-calendar",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853915L,
+                            LearningTopicId = 1563703640101744640L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854944L,
+                            Code = "topic-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853916L,
+                            LearningTopicId = 1563703640110133248L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854945L,
+                            Code = "topic-practice-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853916L,
+                            LearningTopicId = 1563703640110133248L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854946L,
+                            Code = "listen-clock-time",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853916L,
+                            LearningTopicId = 1563703640110133248L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854947L,
+                            Code = "grammar-time-ni",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193718L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853916L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854948L,
+                            Code = "grammar-practice-time-ni",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193718L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853916L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854984L,
+                            Code = "vocabulary-okiru-okiru",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385650L,
+                            VocabularySenseId = 1563703640072385850L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854985L,
+                            Code = "vocabulary-neru-neru",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385649L,
+                            VocabularySenseId = 1563703640072385849L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854986L,
+                            Code = "vocabulary-mainichi-mainichi",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385551L,
+                            VocabularySenseId = 1563703640072385751L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854987L,
+                            Code = "grammar-polite-verbs",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193714L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854988L,
+                            Code = "grammar-practice-polite-verbs",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193714L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854989L,
+                            Code = "grammar-polite-verb-negation",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193715L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854990L,
+                            Code = "grammar-practice-polite-verb-negation",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193715L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854991L,
+                            Code = "read-routine-weekday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854992L,
+                            Code = "comprehension-routine-weekday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            ReadingPassageId = 1563703640160464899L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854993L,
+                            Code = "read-routine-sunday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854994L,
+                            Code = "comprehension-routine-sunday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853917L,
+                            ReadingPassageId = 1563703640160464900L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855024L,
+                            Code = "vocabulary-kazoku-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192222L,
+                            VocabularySenseId = 1563703640068192322L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855025L,
+                            Code = "vocabulary-chichi-chichi",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385565L,
+                            VocabularySenseId = 1563703640072385765L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855026L,
+                            Code = "vocabulary-haha-haha",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385566L,
+                            VocabularySenseId = 1563703640072385766L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855027L,
+                            Code = "vocabulary-ani-ani",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385567L,
+                            VocabularySenseId = 1563703640072385767L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855028L,
+                            Code = "vocabulary-ane-ane",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385568L,
+                            VocabularySenseId = 1563703640072385768L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855029L,
+                            Code = "grammar-noun-modifier-no",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193711L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855030L,
+                            Code = "grammar-practice-noun-modifier-no",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193711L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855031L,
+                            Code = "read-introductions-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855032L,
+                            Code = "comprehension-introductions-family",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853918L,
+                            ReadingPassageId = 1563703640160464898L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855064L,
+                            Code = "vocabulary-ie-home",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192223L,
+                            VocabularySenseId = 1563703640068192323L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855065L,
+                            Code = "vocabulary-heya-room",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192224L,
+                            VocabularySenseId = 1563703640068192324L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855066L,
+                            Code = "vocabulary-tsukue-tsukue",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385623L,
+                            VocabularySenseId = 1563703640072385823L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855067L,
+                            Code = "vocabulary-isu-isu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385624L,
+                            VocabularySenseId = 1563703640072385824L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855068L,
+                            Code = "grammar-existence-arimasu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193720L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855069L,
+                            Code = "grammar-practice-existence-arimasu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193720L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855070L,
+                            Code = "grammar-existence-imasu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193721L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855071L,
+                            Code = "grammar-practice-existence-imasu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193721L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853919L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855104L,
+                            Code = "vocabulary-ookii-big",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192243L,
+                            VocabularySenseId = 1563703640068192343L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855105L,
+                            Code = "vocabulary-chiisai-small",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192244L,
+                            VocabularySenseId = 1563703640068192344L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855106L,
+                            Code = "vocabulary-kirei-kirei",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385664L,
+                            VocabularySenseId = 1563703640072385864L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855107L,
+                            Code = "vocabulary-shizuka-shizuka",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385665L,
+                            VocabularySenseId = 1563703640072385865L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855108L,
+                            Code = "grammar-i-adjectives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386512L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855109L,
+                            Code = "grammar-practice-i-adjectives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386512L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855110L,
+                            Code = "grammar-na-adjectives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386515L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855111L,
+                            Code = "grammar-practice-na-adjectives",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386515L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855112L,
+                            Code = "grammar-adjective-noun",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386516L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855113L,
+                            Code = "grammar-practice-adjective-noun",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386516L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853920L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855144L,
+                            Code = "vocabulary-mizu-water",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192208L,
+                            VocabularySenseId = 1563703640068192308L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855145L,
+                            Code = "vocabulary-ocha-tea",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192209L,
+                            VocabularySenseId = 1563703640068192309L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855146L,
+                            Code = "vocabulary-koohii-koohii",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385600L,
+                            VocabularySenseId = 1563703640072385800L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855147L,
+                            Code = "vocabulary-pan-bread",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192211L,
+                            VocabularySenseId = 1563703640068192311L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855148L,
+                            Code = "vocabulary-taberu-eat",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192235L,
+                            VocabularySenseId = 1563703640068192335L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855149L,
+                            Code = "vocabulary-nomu-drink",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192236L,
+                            VocabularySenseId = 1563703640068192336L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855150L,
+                            Code = "grammar-object-o",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193717L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855151L,
+                            Code = "grammar-practice-object-o",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193717L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855152L,
+                            Code = "read-shopping-cafe",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855153L,
+                            Code = "comprehension-shopping-cafe",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853921L,
+                            ReadingPassageId = 1563703640160464902L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855184L,
+                            Code = "topic-counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853922L,
+                            LearningTopicId = 1563703640139493376L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855185L,
+                            Code = "topic-practice-counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853922L,
+                            LearningTopicId = 1563703640139493376L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855186L,
+                            Code = "listen-counting",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853922L,
+                            LearningTopicId = 1563703640139493376L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855187L,
+                            Code = "grammar-quantity-counters",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386545L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853922L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855188L,
+                            Code = "grammar-practice-quantity-counters",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386545L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853922L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855224L,
+                            Code = "vocabulary-okane-okane",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385612L,
+                            VocabularySenseId = 1563703640072385812L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855225L,
+                            Code = "vocabulary-nedan-nedan",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385614L,
+                            VocabularySenseId = 1563703640072385814L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855226L,
+                            Code = "vocabulary-kau-kau",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385634L,
+                            VocabularySenseId = 1563703640072385834L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855227L,
+                            Code = "topic-money-and-prices",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            LearningTopicId = 1563703640126910464L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855228L,
+                            Code = "topic-practice-money-and-prices",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "LearningTopicPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            LearningTopicId = 1563703640126910464L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855229L,
+                            Code = "listen-money-and-prices",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ListeningPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            LearningTopicId = 1563703640126910464L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855230L,
+                            Code = "read-shopping-fruit",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855231L,
+                            Code = "comprehension-shopping-fruit",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853923L,
+                            ReadingPassageId = 1563703640160464901L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855264L,
+                            Code = "vocabulary-eki-station",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192225L,
+                            VocabularySenseId = 1563703640068192325L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855265L,
+                            Code = "vocabulary-densha-train",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192226L,
+                            VocabularySenseId = 1563703640068192326L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855266L,
+                            Code = "vocabulary-basu-basu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385583L,
+                            VocabularySenseId = 1563703640072385783L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855267L,
+                            Code = "vocabulary-gakkou-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192218L,
+                            VocabularySenseId = 1563703640068192318L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855268L,
+                            Code = "grammar-destination-ni-e",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386520L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855269L,
+                            Code = "grammar-practice-destination-ni-e",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386520L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855270L,
+                            Code = "grammar-transport-de",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386521L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855271L,
+                            Code = "grammar-practice-transport-de",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386521L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853924L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855304L,
+                            Code = "vocabulary-kippu-kippu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853925L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385588L,
+                            VocabularySenseId = 1563703640072385788L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855305L,
+                            Code = "vocabulary-matsu-matsu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853925L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385642L,
+                            VocabularySenseId = 1563703640072385842L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855306L,
+                            Code = "grammar-from-until",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386523L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853925L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855307L,
+                            Code = "grammar-practice-from-until",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386523L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853925L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855308L,
+                            Code = "read-travel-bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853925L,
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855309L,
+                            Code = "comprehension-travel-bus-to-school",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853925L,
+                            ReadingPassageId = 1563703640160464903L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855344L,
+                            Code = "vocabulary-tomodachi-friend",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853926L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192221L,
+                            VocabularySenseId = 1563703640068192321L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855345L,
+                            Code = "vocabulary-kaeru-kaeru",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853926L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385640L,
+                            VocabularySenseId = 1563703640072385840L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855346L,
+                            Code = "grammar-companion-to",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386522L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853926L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855347L,
+                            Code = "grammar-practice-companion-to",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386522L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853926L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855348L,
+                            Code = "read-travel-train-day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853926L,
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855349L,
+                            Code = "comprehension-travel-train-day-trip",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853926L,
+                            ReadingPassageId = 1563703640160464904L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855384L,
+                            Code = "vocabulary-shigoto-shigoto",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385573L,
+                            VocabularySenseId = 1563703640072385773L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855385L,
+                            Code = "vocabulary-hataraku-hataraku",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385638L,
+                            VocabularySenseId = 1563703640072385838L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855386L,
+                            Code = "vocabulary-mise-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192227L,
+                            VocabularySenseId = 1563703640068192327L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855387L,
+                            Code = "grammar-action-location-de",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193719L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855388L,
+                            Code = "grammar-practice-action-location-de",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193719L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855389L,
+                            Code = "grammar-frequency",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386524L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855390L,
+                            Code = "grammar-practice-frequency",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386524L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855391L,
+                            Code = "read-work-flower-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855392L,
+                            Code = "comprehension-work-flower-shop",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853927L,
+                            ReadingPassageId = 1563703640160464905L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855424L,
+                            Code = "vocabulary-kinou-yesterday",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853928L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192232L,
+                            VocabularySenseId = 1563703640068192332L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855425L,
+                            Code = "vocabulary-yasumu-yasumu",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853928L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385639L,
+                            VocabularySenseId = 1563703640072385839L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855426L,
+                            Code = "vocabulary-yomu-read",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853928L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192240L,
+                            VocabularySenseId = 1563703640068192340L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855427L,
+                            Code = "grammar-polite-verb-past",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193716L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853928L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855428L,
+                            Code = "grammar-practice-polite-verb-past",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640068193716L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853928L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855464L,
+                            Code = "vocabulary-kaku-write",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640068192241L,
+                            VocabularySenseId = 1563703640068192341L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855465L,
+                            Code = "vocabulary-oshieru-oshieru",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "VocabularyStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L,
+                            VocabularyEntryId = 1563703640072385648L,
+                            VocabularySenseId = 1563703640072385848L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855466L,
+                            Code = "grammar-verb-te-form",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386526L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855467L,
+                            Code = "grammar-practice-verb-te-form",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386526L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855468L,
+                            Code = "grammar-requests-te-kudasai",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386527L,
+                            IsPublished = true,
+                            Kind = "GrammarStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855469L,
+                            Code = "grammar-practice-requests-te-kudasai",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            GrammarPointId = 1563703640072386527L,
+                            IsPublished = true,
+                            Kind = "GrammarPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855470L,
+                            Code = "read-work-cafe-shift",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingStudy",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168855471L,
+                            Code = "comprehension-work-cafe-shift",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            Kind = "ReadingPractice",
+                            LanguageId = 1563703640068190208L,
+                            LearningLessonId = 1563703640168853929L,
+                            ReadingPassageId = 1563703640160464906L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
                         });
                 });
 
@@ -581,6 +6196,1184 @@ namespace Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_learning_lesson_translations_timestamps", "updated_at >= created_at");
 
                             t.HasCheckConstraint("ck_learning_lesson_translations_versions", "version > 0 AND lesson_version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173048308L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048209L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết chữ hoa/thường và tập viết A, a, B, b.",
+                            Title = "Bảng chữ cái tiếng Đức",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048309L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048209L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize upper and lower case and practise writing A, a, B and b.",
+                            Title = "The German alphabet",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048310L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048210L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Phân biệt nguyên âm dài/ngắn, umlaut và các nhóm ei, ie, au, eu, äu.",
+                            Title = "Nguyên âm và umlaut",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048311L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048210L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Distinguish long and short vowels, umlauts and the groups ei, ie, au, eu and äu.",
+                            Title = "Vowels and umlauts",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048312L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048211L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết ch, sch, sp, st, s/ss/ß, phụ âm cuối và trọng âm qua ví dụ.",
+                            Title = "Phụ âm và trọng âm",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048313L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048211L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize ch, sch, sp, st, s/ss/ß, final consonant devoicing and word stress in examples.",
+                            Title = "Consonants and stress",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048314L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048212L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Chọn lời chào, cảm ơn, xin lỗi; phân biệt xưng hô du và Sie.",
+                            Title = "Chào hỏi hằng ngày",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048315L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048212L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Choose greetings, thanks and apologies and distinguish du and Sie.",
+                            Title = "Everyday greetings",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048316L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048213L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng đại từ nhân xưng, sein và đọc đoạn giới thiệu của sinh viên.",
+                            Title = "Giới thiệu bản thân",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048317L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048213L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use personal pronouns and sein and read a student introduction.",
+                            Title = "Introduce yourself",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048318L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048214L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Phân biệt vị trí động từ trong câu trần thuật, câu hỏi có/không và câu hỏi W.",
+                            Title = "Đặt câu hỏi đơn giản",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048319L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048214L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Distinguish verb position in statements, yes/no questions and W-questions.",
+                            Title = "Ask simple questions",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048320L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048215L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc số cơ bản, quy tắc ghép số và luyện nhận biết qua âm thanh.",
+                            Title = "Đọc số đếm",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048321L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048215L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read basic numbers and their combinations and recognize them by listening.",
+                            Title = "Read numbers",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048322L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048216L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc tuổi với Jahr/Jahre alt và nhận biết câu hỏi tuổi.",
+                            Title = "Hỏi và nói tuổi",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048323L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048216L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read ages with Jahr or Jahre alt and recognize age questions.",
+                            Title = "Ask and give your age",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048324L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048217L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc từng chữ số, giữ số 0 đầu và ngắt nhóm số điện thoại.",
+                            Title = "Số điện thoại",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048325L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048217L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read phone numbers digit by digit, preserving leading zeroes and grouping.",
+                            Title = "Phone numbers",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048326L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048218L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết thứ, tháng, ngày và làm quen giới từ chỉ thời gian.",
+                            Title = "Thứ và ngày tháng",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048327L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048218L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize weekdays, months and dates and learn time prepositions.",
+                            Title = "Weekdays and dates",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048328L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048219L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc giờ chính thức và cách nói với halb, vor, nach.",
+                            Title = "Hỏi và nói giờ",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048329L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048219L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read official times and everyday forms with halb, vor and nach.",
+                            Title = "Ask and tell the time",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048330L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048220L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết động từ thường, động từ tách ở hiện tại và đọc hai lịch sinh hoạt.",
+                            Title = "Sinh hoạt hằng ngày",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048331L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048220L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize regular and separable present-tense verbs and read two daily routines.",
+                            Title = "Daily routines",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048332L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048221L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Học từ gia đình, haben, sở hữu và đọc đoạn giới thiệu gia đình.",
+                            Title = "Gia đình của tôi",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048333L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048221L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Learn family words, haben and possessives and read a family introduction.",
+                            Title = "My family",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048334L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048222L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Gọi tên phòng, đồ vật với mạo từ xác định/không xác định; chú ý viết hoa danh từ.",
+                            Title = "Nhà ở và mạo từ",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048335L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048222L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Name rooms and objects with definite or indefinite articles and observe noun capitalization.",
+                            Title = "Home and articles",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048336L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048223L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Miêu tả đồ vật bằng tính từ và phân biệt phủ định kein, nicht.",
+                            Title = "Miêu tả và phủ định",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048337L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048223L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Describe objects with adjectives and distinguish kein and nicht.",
+                            Title = "Descriptions and negation",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048338L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048224L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Gọi tên đồ ăn, đồ uống, yêu cầu lịch sự và đọc bài gọi món ở quán.",
+                            Title = "Ở quán cà phê",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048339L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048224L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Name food and drinks, make polite requests and read about a café order.",
+                            Title = "At the café",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048340L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048225L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết đơn vị đếm thông dụng và dạng số nhiều khi đếm.",
+                            Title = "Hỏi số lượng",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048341L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048225L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize common counting units and noun plurals when counting.",
+                            Title = "Ask about quantities",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048342L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048226L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc giá bằng euro, mẫu thanh toán và bài mua trái cây.",
+                            Title = "Giá cả và thanh toán",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048343L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048226L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read euro prices and payment phrases and understand a fruit-shopping passage.",
+                            Title = "Prices and payment",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048344L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048227L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Gọi tên phương tiện và nhận biết chỉ dẫn nơi chốn với giới từ.",
+                            Title = "Đến nhà ga",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048345L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048227L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Name means of transport and recognize simple location phrases with prepositions.",
+                            Title = "To the station",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048346L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048228L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết vị trí cụm thời gian và đọc thông tin chuyến xe buýt đi học.",
+                            Title = "Đi xe buýt đến trường",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048347L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048228L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize time expressions in sentences and extract bus-to-school information.",
+                            Title = "Take the bus to school",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048348L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048229L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Làm quen können để nói khả năng và đọc chuyến đi tàu trong ngày.",
+                            Title = "Chuyến đi trong ngày",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048349L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048229L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use können for possibilities and read about a train day trip.",
+                            Title = "A day trip",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048350L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048230L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Học từ công việc, nhận biết tân ngữ Akkusativ và đọc một ngày làm việc.",
+                            Title = "Một ngày làm việc",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048351L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048230L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Learn work words, recognize accusative objects and read about a working day.",
+                            Title = "A working day",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048352L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048231L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết Perfekt với haben và phân từ quá khứ thông dụng qua ví dụ.",
+                            Title = "Kể việc đã làm",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048353L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048231L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize the perfect tense with haben and common past participles in examples.",
+                            Title = "Talk about past actions",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048354L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048232L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết yêu cầu đơn giản và đọc các nhiệm vụ trong một ca làm quán cà phê.",
+                            Title = "Yêu cầu và ôn tập",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048355L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640173048232L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize simple instructions and read about tasks during a café shift.",
+                            Title = "Requests and review",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854004L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853905L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết Hiragana và luyện thứ tự nét của あ・い・う・え・お.",
+                            Title = "Làm quen Hiragana",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854005L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853905L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize Hiragana and practise the stroke order of あ, い, う, え and お.",
+                            Title = "Hiragana basics",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854006L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853906L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Phân biệt dấu đục, bán đục và âm ghép với ゃ・ゅ・ょ nhỏ.",
+                            Title = "Âm đục và âm ghép",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854007L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853906L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Distinguish voiced and p sounds and combinations with small ゃ, ゅ and ょ.",
+                            Title = "Voiced and contracted sounds",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854008L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853907L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết Katakana, tập viết ア・イ・ウ・エ・オ và xem cách ghi âm từ mượn.",
+                            Title = "Làm quen Katakana",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854009L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853907L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize Katakana, write ア, イ, ウ, エ and オ, and explore loanword sounds.",
+                            Title = "Katakana basics",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854010L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853908L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết nhịp mora, nguyên âm dài, âm ngắt và âm ん qua ví dụ.",
+                            Title = "Nhịp và độ dài âm",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854011L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853908L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize mora timing, long vowels, geminate consonants and ん in examples.",
+                            Title = "Rhythm and sound length",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854012L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853909L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Chọn lời chào theo thời điểm, lời cảm ơn và xin lỗi cơ bản.",
+                            Title = "Chào hỏi hằng ngày",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854013L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853909L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Choose greetings for different times of day and basic thanks and apologies.",
+                            Title = "Everyday greetings",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854014L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853910L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng câu danh từ với です để giới thiệu và đọc đoạn tự giới thiệu của sinh viên.",
+                            Title = "Giới thiệu bản thân",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854015L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853910L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use noun sentences with です to introduce yourself and read a student introduction.",
+                            Title = "Introduce yourself",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854016L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853911L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đặt câu hỏi với か, nhận biết từ chỉ định và cách đọc trợ từ.",
+                            Title = "Đặt câu hỏi đơn giản",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854017L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853911L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Ask questions with か and recognize demonstratives and particle readings.",
+                            Title = "Ask simple questions",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854018L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853912L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc số cơ bản, xem quy tắc ghép hàng và luyện nhận biết qua chữ, âm thanh.",
+                            Title = "Đọc số đếm",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854019L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853912L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read basic numbers, study place-value combinations and practise written and listening recognition.",
+                            Title = "Read numbers",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854020L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853913L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Tra cách đọc tuổi với 歳, các ngoại lệ và mẫu hỏi tuổi.",
+                            Title = "Nói tuổi",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854021L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853913L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Look up age readings with 歳, irregular forms and age questions.",
+                            Title = "Give your age",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854022L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853914L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Giữ số 0 đầu, đọc từng chữ số và ngắt nhóm số điện thoại.",
+                            Title = "Đọc số điện thoại",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854023L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853914L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Keep leading zeroes and read phone numbers digit by digit in groups.",
+                            Title = "Read phone numbers",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854024L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853915L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Nhận biết đủ thứ, tháng, ngày trong tháng và các cách đọc đặc biệt.",
+                            Title = "Thứ và ngày tháng",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854025L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853915L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Recognize weekdays, months and calendar dates with their irregular readings.",
+                            Title = "Weekdays and dates",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854026L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853916L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc giờ phút, phân biệt sáng/chiều và dùng に cho thời điểm hành động.",
+                            Title = "Hỏi và nói giờ",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854027L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853916L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read hours and minutes, distinguish AM/PM and mark action times with に.",
+                            Title = "Ask and tell the time",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854028L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853917L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng ます・ません và đọc hiểu lịch sinh hoạt ngày thường, Chủ nhật.",
+                            Title = "Sinh hoạt hằng ngày",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854029L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853917L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use ます and ません and understand weekday and Sunday routines.",
+                            Title = "Daily routines",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854030L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853918L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng の để diễn đạt quan hệ và đọc đoạn giới thiệu gia đình.",
+                            Title = "Gia đình của tôi",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854031L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853918L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use の to express relationships and read a family introduction.",
+                            Title = "My family",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854032L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853919L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Phân biệt あります・います khi nói vị trí đồ vật và người.",
+                            Title = "Nhà ở và vị trí",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854033L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853919L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Distinguish あります and います when locating objects and people.",
+                            Title = "Home and location",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854034L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853920L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng tính từ い và な để miêu tả đồ vật và phòng ở.",
+                            Title = "Miêu tả sự vật",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854035L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853920L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use i-adjectives and na-adjectives to describe familiar objects and rooms.",
+                            Title = "Describe things",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854036L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853921L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng を cho đối tượng ăn uống và đọc tình huống gọi món ở quán cà phê.",
+                            Title = "Đồ ăn và đồ uống",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854037L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853921L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Mark food and drink objects with を and read about a café order.",
+                            Title = "Food and drink",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854038L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853922L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Chọn nhóm đếm phù hợp và nhận biết các cách đọc lượng từ thường dùng.",
+                            Title = "Hỏi số lượng",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854039L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853922L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Choose suitable counters and recognize common counter readings.",
+                            Title = "Ask about quantities",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854040L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853923L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Đọc giá bằng yên, nhận biết mẫu thanh toán và đọc bài mua trái cây.",
+                            Title = "Giá cả và thanh toán",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854041L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853923L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Read yen prices, recognize payment phrases and read about buying fruit.",
+                            Title = "Prices and payment",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854042L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853924L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng に・へ cho đích đến và で cho phương tiện di chuyển.",
+                            Title = "Đi đến đâu",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854043L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853924L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use に and へ for destinations and で for means of transport.",
+                            Title = "Where are you going?",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854044L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853925L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng から・まで cho mốc đầu cuối và đọc thông tin đi học bằng xe buýt.",
+                            Title = "Đi xe buýt đến trường",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854045L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853925L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use から and まで for time boundaries and read bus-to-school information.",
+                            Title = "Take the bus to school",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854046L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853926L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng と để nói đi cùng ai và đọc hiểu chuyến đi tàu trong ngày.",
+                            Title = "Chuyến đi trong ngày",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854047L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853926L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use と for companions and understand a train day trip.",
+                            Title = "A day trip",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854048L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853927L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Học từ về công việc và đọc trình tự một ngày ở cửa hàng hoa.",
+                            Title = "Một ngày làm việc",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854049L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853927L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Learn work vocabulary and follow a day at a flower shop.",
+                            Title = "A working day",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854050L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853928L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Dùng ました・ませんでした để diễn đạt hành động đã qua.",
+                            Title = "Kể việc đã làm",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854051L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853928L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Use ました and ませんでした to describe past actions.",
+                            Title = "Talk about past actions",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854052L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853929L,
+                            LessonVersion = 1L,
+                            Locale = "vi",
+                            Objective = "Làm quen thể て, yêu cầu với てください và đọc về ca làm quán cà phê.",
+                            Title = "Yêu cầu và ôn tập",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168854053L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LearningLessonId = 1563703640168853929L,
+                            LessonVersion = 1L,
+                            Locale = "en",
+                            Objective = "Learn the te-form and requests with てください and read about a café shift.",
+                            Title = "Requests and review",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
                         });
                 });
 
@@ -668,6 +7461,232 @@ namespace Infrastructure.Persistence.Migrations
 
                             t.HasCheckConstraint("ck_learning_units_version", "version > 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173047909L,
+                            Code = "script-and-sounds",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Buchstabenformen, Buchstabennamen und wichtige Lautmuster kennenlernen.",
+                            NativeTitle = "Schrift und Laute",
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047910L,
+                            Code = "introductions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Begrüßen, sich vorstellen und einfache Fragen stellen.",
+                            NativeTitle = "Begrüßung und Vorstellung",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047911L,
+                            Code = "numbers-and-contact",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Zahlen lesen und Alter sowie Telefonnummern verstehen.",
+                            NativeTitle = "Zahlen und persönliche Angaben",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047912L,
+                            Code = "time-and-routine",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Datum, Uhrzeit und regelmäßige Handlungen im Alltag beschreiben.",
+                            NativeTitle = "Zeit und Alltag",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047913L,
+                            Code = "family-and-home",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Familienmitglieder und Gegenstände mit Artikeln und Besitzangaben benennen.",
+                            NativeTitle = "Familie und Wohnen",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047914L,
+                            Code = "food-and-shopping",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Lebensmittel, Mengen, Preise und höfliche Bestellungen kennenlernen.",
+                            NativeTitle = "Essen und Einkaufen",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047915L,
+                            Code = "travel",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Verkehrsmittel, Orte und kurze Reisebeschreibungen verstehen.",
+                            NativeTitle = "Unterwegs",
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173047916L,
+                            Code = "work-and-review",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640076578816L,
+                            LearningCourseId = 1563703640173047809L,
+                            NativeDescription = "Arbeitssituationen, vergangene Handlungen und einfache Anweisungen kennenlernen.",
+                            NativeTitle = "Arbeit und Wiederholung",
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853605L,
+                            Code = "script-and-sounds",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "仮名の形、読み方、書き順と基本の音を学びます。",
+                            NativeTitle = "文字と音",
+                            SortOrder = 0,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853606L,
+                            Code = "introductions",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "挨拶から自己紹介と簡単な質問へ進みます。",
+                            NativeTitle = "挨拶と自己紹介",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853607L,
+                            Code = "numbers-and-contact",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "数字を使って年齢や電話番号を伝える練習をします。",
+                            NativeTitle = "数字と個人情報",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853608L,
+                            Code = "time-and-routine",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "日付・時刻を確認し、毎日の行動を丁寧な形で表します。",
+                            NativeTitle = "日時と毎日の生活",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853609L,
+                            Code = "family-and-home",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "家族を紹介し、人や物がある場所を説明します。",
+                            NativeTitle = "家族と住まい",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853610L,
+                            Code = "food-and-shopping",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "食べ物・数量・値段を学び、店での短い文章を読みます。",
+                            NativeTitle = "食事と買い物",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853611L,
+                            Code = "travel",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "行き先・交通手段・時間を使って短い移動の話を理解します。",
+                            NativeTitle = "移動とお出かけ",
+                            SortOrder = 6,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853612L,
+                            Code = "work-and-review",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsPublished = true,
+                            LanguageId = 1563703640068190208L,
+                            LearningCourseId = 1563703640168853505L,
+                            NativeDescription = "仕事の話、過去の行動、簡単な依頼を学びます。",
+                            NativeTitle = "仕事と振り返り",
+                            SortOrder = 7,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        });
                 });
 
             modelBuilder.Entity("Domain.Curriculum.LearningUnitTranslation", b =>
@@ -735,6 +7754,392 @@ namespace Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_learning_unit_translations_timestamps", "updated_at >= created_at");
 
                             t.HasCheckConstraint("ck_learning_unit_translations_versions", "version > 0 AND unit_version > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1563703640173048008L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Phân biệt dạng chữ, tên chữ cái và các nhóm âm cơ bản trong từ.",
+                            LearningUnitId = 1563703640173047909L,
+                            Locale = "vi",
+                            Title = "Chữ viết và âm thanh",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048009L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Distinguish letter forms, letter names and basic sound patterns in words.",
+                            LearningUnitId = 1563703640173047909L,
+                            Locale = "en",
+                            Title = "Script and sounds",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048010L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học chào hỏi, giới thiệu và hỏi thông tin đơn giản.",
+                            LearningUnitId = 1563703640173047910L,
+                            Locale = "vi",
+                            Title = "Chào hỏi và giới thiệu",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048011L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Learn greetings, introductions and simple information questions.",
+                            LearningUnitId = 1563703640173047910L,
+                            Locale = "en",
+                            Title = "Greetings and introductions",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048012L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Đọc số, tuổi và số điện thoại.",
+                            LearningUnitId = 1563703640173047911L,
+                            Locale = "vi",
+                            Title = "Số đếm và thông tin cá nhân",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048013L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Read numbers, ages and phone numbers.",
+                            LearningUnitId = 1563703640173047911L,
+                            Locale = "en",
+                            Title = "Numbers and personal details",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048014L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học ngày, giờ và diễn đạt sinh hoạt thường ngày.",
+                            LearningUnitId = 1563703640173047912L,
+                            Locale = "vi",
+                            Title = "Thời gian và sinh hoạt",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048015L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Learn dates and times and describe everyday routines.",
+                            LearningUnitId = 1563703640173047912L,
+                            Locale = "en",
+                            Title = "Time and daily routines",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048016L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Giới thiệu gia đình, đồ vật và làm quen mạo từ, sở hữu.",
+                            LearningUnitId = 1563703640173047913L,
+                            Locale = "vi",
+                            Title = "Gia đình và nhà ở",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048017L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Introduce family members and objects using articles and possessives.",
+                            LearningUnitId = 1563703640173047913L,
+                            Locale = "en",
+                            Title = "Family and home",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048018L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học thức ăn, số lượng, giá tiền và gọi món lịch sự.",
+                            LearningUnitId = 1563703640173047914L,
+                            Locale = "vi",
+                            Title = "Ăn uống và mua sắm",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048019L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Study food, quantities, prices and polite ordering.",
+                            LearningUnitId = 1563703640173047914L,
+                            Locale = "en",
+                            Title = "Food and shopping",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048020L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học phương tiện, địa điểm và đọc các chuyến đi ngắn.",
+                            LearningUnitId = 1563703640173047915L,
+                            Locale = "vi",
+                            Title = "Đi lại và chuyến đi",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048021L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Study transport and places and read short journey descriptions.",
+                            LearningUnitId = 1563703640173047915L,
+                            Locale = "en",
+                            Title = "Transport and outings",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048022L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Đọc tình huống công việc, làm quen quá khứ và yêu cầu đơn giản.",
+                            LearningUnitId = 1563703640173047916L,
+                            Locale = "vi",
+                            Title = "Công việc và ôn tập",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640173048023L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Read work situations and learn basic past actions and instructions.",
+                            LearningUnitId = 1563703640173047916L,
+                            Locale = "en",
+                            Title = "Work and review",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853704L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Nhận biết, luyện đọc và tập viết kana; phân biệt các đặc điểm phát âm cơ bản.",
+                            LearningUnitId = 1563703640168853605L,
+                            Locale = "vi",
+                            Title = "Chữ viết và âm thanh",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853705L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Recognize, read and write kana, then distinguish basic sound patterns.",
+                            LearningUnitId = 1563703640168853605L,
+                            Locale = "en",
+                            Title = "Script and sounds",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853706L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học chào hỏi, giới thiệu bản thân và đặt câu hỏi đơn giản.",
+                            LearningUnitId = 1563703640168853606L,
+                            Locale = "vi",
+                            Title = "Chào hỏi và giới thiệu",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853707L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Move from greetings to introducing yourself and asking simple questions.",
+                            LearningUnitId = 1563703640168853606L,
+                            Locale = "en",
+                            Title = "Greetings and introductions",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853708L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Dùng số để đọc tuổi và trao đổi số điện thoại.",
+                            LearningUnitId = 1563703640168853607L,
+                            Locale = "vi",
+                            Title = "Số đếm và thông tin cá nhân",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853709L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Use numbers to read ages and exchange phone numbers.",
+                            LearningUnitId = 1563703640168853607L,
+                            Locale = "en",
+                            Title = "Numbers and personal details",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853710L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học ngày giờ và diễn đạt hoạt động hằng ngày bằng dạng lịch sự.",
+                            LearningUnitId = 1563703640168853608L,
+                            Locale = "vi",
+                            Title = "Thời gian và sinh hoạt",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853711L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Study dates and times and describe everyday actions with polite verb forms.",
+                            LearningUnitId = 1563703640168853608L,
+                            Locale = "en",
+                            Title = "Time and daily routines",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853712L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Giới thiệu gia đình, mô tả nơi ở và vị trí người, đồ vật.",
+                            LearningUnitId = 1563703640168853609L,
+                            Locale = "vi",
+                            Title = "Gia đình và nhà ở",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853713L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Introduce family members and describe homes and the location of people and objects.",
+                            LearningUnitId = 1563703640168853609L,
+                            Locale = "en",
+                            Title = "Family and home",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853714L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học thức ăn, cách đếm, giá tiền và đọc tình huống mua hàng.",
+                            LearningUnitId = 1563703640168853610L,
+                            Locale = "vi",
+                            Title = "Ăn uống và mua sắm",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853715L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Study food, quantities and prices and read short shopping situations.",
+                            LearningUnitId = 1563703640168853610L,
+                            Locale = "en",
+                            Title = "Food and shopping",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853716L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Học đích đến, phương tiện, mốc thời gian và đọc về chuyến đi.",
+                            LearningUnitId = 1563703640168853611L,
+                            Locale = "vi",
+                            Title = "Đi lại và chuyến đi",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853717L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Study destinations, transport and time boundaries and read about journeys.",
+                            LearningUnitId = 1563703640168853611L,
+                            Locale = "en",
+                            Title = "Transport and outings",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853718L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Đọc tình huống công việc, kể hoạt động đã qua và làm quen yêu cầu đơn giản.",
+                            LearningUnitId = 1563703640168853612L,
+                            Locale = "vi",
+                            Title = "Công việc và ôn tập",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = 1563703640168853719L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Read work situations, describe past actions and learn simple requests.",
+                            LearningUnitId = 1563703640168853612L,
+                            Locale = "en",
+                            Title = "Work and review",
+                            UnitVersion = 1L,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Version = 1L
                         });
                 });
 
@@ -40816,6 +48221,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LearningProfileId", "LanguageId")
+                        .HasName("ak_grammar_session_lesson_scope");
+
                     b.HasIndex("GrammarPointId")
                         .HasDatabaseName("ix_grammar_practice_sessions_point");
 
@@ -41030,6 +48438,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LearningProfileId", "WritingSystemId")
+                        .HasName("ak_handwriting_attempt_lesson_scope");
+
                     b.HasIndex("WritingSystemId")
                         .HasDatabaseName("ix_handwriting_attempts_writing_system_id");
 
@@ -41106,6 +48517,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("version");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "AttemptId", "TemplateId")
+                        .HasName("ak_handwriting_characters_result_scope");
 
                     b.HasIndex("TemplateId")
                         .HasDatabaseName("ix_handwriting_characters_template_id");
@@ -41212,6 +48626,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("writing_system_item_id");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "WritingSystemItemId")
+                        .HasName("ak_handwriting_templates_id_item");
 
                     b.HasIndex("WritingSystemItemId", "Revision")
                         .IsUnique()
@@ -46268,6 +53685,416 @@ namespace Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Domain.LearningLessons.LearningLessonSession", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<int>("ActivityCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("activity_count");
+
+                    b.Property<string>("ContentRevision")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("content_revision");
+
+                    b.Property<long>("CourseVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("course_version");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<string>("ExplanationLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("explanation_language");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningLessonId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_lesson_id");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<string>("LessonCode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("lesson_code");
+
+                    b.Property<long>("LessonVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("lesson_version");
+
+                    b.Property<string>("NativeObjective")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("native_objective");
+
+                    b.Property<string>("NativeTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("native_title");
+
+                    b.Property<string>("Objective")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("objective");
+
+                    b.Property<DateTimeOffset?>("ProgressRecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("progress_recorded_at");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("request_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("status");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<string>("TranslationLocale")
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("translation_locale");
+
+                    b.Property<long?>("TranslationVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("translation_version");
+
+                    b.Property<long>("UnitVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("unit_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LearningProfileId", "LearningLessonId", "LanguageId")
+                        .HasName("ak_lesson_sessions_scope");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_learning_lesson_sessions_language");
+
+                    b.HasIndex("LearningLessonId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_sessions_lesson");
+
+                    b.HasIndex("LearningProfileId", "Id")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("ix_lesson_sessions_history");
+
+                    b.HasIndex("LearningProfileId", "LearningLessonId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_sessions_active")
+                        .HasFilter("status = 'InProgress'");
+
+                    b.HasIndex("LearningProfileId", "RequestId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_sessions_profile_request");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage");
+
+                    b.HasIndex("LearningProfileId", "LearningLessonId", "Id")
+                        .IsDescending(false, false, true)
+                        .HasDatabaseName("ix_lesson_sessions_lesson_history");
+
+                    b.ToTable("learning_lesson_sessions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_lesson_sessions_ids", "id > 0 AND learning_profile_id > 0 AND learning_lesson_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_lesson_sessions_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_lesson_sessions_version", "version > 0");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_code", "lesson_code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_editions", "lesson_version > 0 AND unit_version > 0 AND course_version > 0 AND content_revision ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_end_state", "(status = 'InProgress' AND ended_at IS NULL AND progress_recorded_at IS NULL)\nOR (status = 'Abandoned' AND ended_at IS NOT NULL AND ended_at >= created_at\n    AND ended_at = updated_at AND progress_recorded_at IS NULL)\nOR (status = 'Completed' AND ended_at IS NOT NULL AND ended_at >= created_at AND ended_at <= updated_at\n    AND ((progress_recorded_at IS NULL AND ended_at = updated_at)\n        OR (progress_recorded_at IS NOT NULL AND progress_recorded_at >= ended_at AND progress_recorded_at = updated_at)))");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_languages", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$' AND explanation_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_request", "request_id <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_size", "activity_count BETWEEN 1 AND 100");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_status", "status IN ('InProgress', 'Completed', 'Abandoned')");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_text", "native_title ~ '[^[:space:]]' AND native_objective ~ '[^[:space:]]' AND title ~ '[^[:space:]]' AND objective ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("ck_lesson_sessions_translation", "(translation_locale IS NULL AND translation_version IS NULL AND title = native_title AND objective = native_objective)\nOR (translation_locale IS NOT NULL AND translation_locale ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'\n    AND translation_locale IN (explanation_language, 'en') AND translation_version IS NOT NULL AND translation_version > 0)");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.LearningLessons.LearningLessonSessionItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ActivityCode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("activity_code");
+
+                    b.Property<long>("ActivityVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("activity_version");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTimeOffset?>("EvidenceCompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("evidence_completed_at");
+
+                    b.Property<long?>("EvidenceVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("evidence_version");
+
+                    b.Property<long?>("GrammarPointId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("grammar_point_id");
+
+                    b.Property<long?>("GrammarPracticeSessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("grammar_practice_session_id");
+
+                    b.Property<long?>("HandwritingAttemptId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("handwriting_attempt_id");
+
+                    b.Property<long?>("HandwritingCharacterId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("handwriting_character_id");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("kind");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<long>("LearningLessonActivityId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_lesson_activity_id");
+
+                    b.Property<long>("LearningLessonId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_lesson_id");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<long?>("LearningTopicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_topic_id");
+
+                    b.Property<long?>("ListeningPracticeSessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("listening_practice_session_id");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<long?>("PronunciationRuleId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pronunciation_rule_id");
+
+                    b.Property<long?>("ReadingPassageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_passage_id");
+
+                    b.Property<long?>("ReadingPracticeSessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reading_practice_session_id");
+
+                    b.Property<long?>("RelatedSourceVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("related_source_version");
+
+                    b.Property<long>("SessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("session_id");
+
+                    b.Property<long>("SourceVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_version");
+
+                    b.Property<long?>("TemplateId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("template_id");
+
+                    b.Property<long?>("TemplateVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("template_version");
+
+                    b.Property<long?>("TopicPracticeSessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("topic_practice_session_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.Property<long?>("VocabularyEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_entry_id");
+
+                    b.Property<long?>("VocabularySenseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("vocabulary_sense_id");
+
+                    b.Property<long?>("WritingPracticeSessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("writing_practice_session_id");
+
+                    b.Property<long?>("WritingSystemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("writing_system_id");
+
+                    b.Property<long?>("WritingSystemItemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("writing_system_item_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SessionId", "Position")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_position");
+
+                    b.HasIndex("TemplateId", "WritingSystemItemId")
+                        .HasDatabaseName("ix_lesson_items_template")
+                        .HasFilter("template_id IS NOT NULL");
+
+                    b.HasIndex("GrammarPracticeSessionId", "LearningProfileId", "LanguageId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_grammar_practice_session_id")
+                        .HasFilter("grammar_practice_session_id IS NOT NULL");
+
+                    b.HasIndex("HandwritingAttemptId", "LearningProfileId", "WritingSystemId")
+                        .HasDatabaseName("ix_lesson_items_handwriting_attempt_id")
+                        .HasFilter("handwriting_attempt_id IS NOT NULL");
+
+                    b.HasIndex("HandwritingCharacterId", "HandwritingAttemptId", "TemplateId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_handwriting_character")
+                        .HasFilter("handwriting_character_id IS NOT NULL");
+
+                    b.HasIndex("ListeningPracticeSessionId", "LearningProfileId", "LearningTopicId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_listening_practice_session_id")
+                        .HasFilter("listening_practice_session_id IS NOT NULL");
+
+                    b.HasIndex("ReadingPracticeSessionId", "LearningProfileId", "ReadingPassageId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_reading_practice_session_id")
+                        .HasFilter("reading_practice_session_id IS NOT NULL");
+
+                    b.HasIndex("TopicPracticeSessionId", "LearningProfileId", "LearningTopicId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_topic_practice_session_id")
+                        .HasFilter("topic_practice_session_id IS NOT NULL");
+
+                    b.HasIndex("WritingPracticeSessionId", "LearningProfileId", "WritingSystemId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_writing_practice_session_id")
+                        .HasFilter("writing_practice_session_id IS NOT NULL");
+
+                    b.HasIndex("LearningLessonActivityId", "LearningLessonId", "LanguageId", "Kind")
+                        .HasDatabaseName("ix_lesson_items_activity");
+
+                    b.HasIndex("SessionId", "LearningProfileId", "LearningLessonId", "LanguageId", "LearningLessonActivityId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_items_source");
+
+                    b.ToTable("learning_lesson_session_items", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_lesson_items_code", "activity_code ~ '^[a-z][a-z0-9-]*$'");
+
+                            t.HasCheckConstraint("ck_lesson_items_evidence", "(completed_at IS NULL AND version = 1 AND updated_at = created_at AND num_nonnulls(writing_practice_session_id, handwriting_attempt_id, grammar_practice_session_id, topic_practice_session_id, listening_practice_session_id, reading_practice_session_id) = 0\n    AND handwriting_character_id IS NULL AND evidence_version IS NULL AND evidence_completed_at IS NULL)\nOR (completed_at IS NOT NULL AND completed_at >= created_at AND completed_at = updated_at AND version > 1 AND (\n    (kind IN ('WritingSystemStudy','PronunciationStudy','VocabularyStudy','GrammarStudy','LearningTopicStudy','ReadingStudy')\n        AND num_nonnulls(writing_practice_session_id, handwriting_attempt_id, grammar_practice_session_id, topic_practice_session_id, listening_practice_session_id, reading_practice_session_id) = 0 AND handwriting_character_id IS NULL AND evidence_version IS NULL AND evidence_completed_at IS NULL)\n    OR (num_nonnulls(writing_practice_session_id, handwriting_attempt_id, grammar_practice_session_id, topic_practice_session_id, listening_practice_session_id, reading_practice_session_id) = 1 AND evidence_version IS NOT NULL AND evidence_version > 0\n        AND evidence_completed_at IS NOT NULL AND evidence_completed_at >= created_at AND evidence_completed_at <= completed_at\n        AND (\n            (kind = 'WritingSystemPractice' AND writing_practice_session_id IS NOT NULL AND handwriting_character_id IS NULL)\n            OR (kind = 'HandwritingPractice' AND handwriting_attempt_id IS NOT NULL AND handwriting_character_id IS NOT NULL)\n            OR (kind = 'GrammarPractice' AND grammar_practice_session_id IS NOT NULL AND handwriting_character_id IS NULL)\n            OR (kind = 'LearningTopicPractice' AND topic_practice_session_id IS NOT NULL AND handwriting_character_id IS NULL)\n            OR (kind = 'ListeningPractice' AND listening_practice_session_id IS NOT NULL AND handwriting_character_id IS NULL)\n            OR (kind = 'ReadingPractice' AND reading_practice_session_id IS NOT NULL AND handwriting_character_id IS NULL)\n        ))))");
+
+                            t.HasCheckConstraint("ck_lesson_items_ids", "id > 0 AND session_id > 0 AND learning_profile_id > 0 AND learning_lesson_id > 0 AND language_id > 0 AND learning_lesson_activity_id > 0");
+
+                            t.HasCheckConstraint("ck_lesson_items_kind", "kind IN ('WritingSystemStudy', 'WritingSystemPractice', 'HandwritingPractice', 'PronunciationStudy', 'VocabularyStudy', 'GrammarStudy', 'GrammarPractice', 'LearningTopicStudy', 'LearningTopicPractice', 'ListeningPractice', 'ReadingStudy', 'ReadingPractice')");
+
+                            t.HasCheckConstraint("ck_lesson_items_optional_ids", "(writing_system_id IS NULL OR writing_system_id > 0) AND (writing_system_item_id IS NULL OR writing_system_item_id > 0) AND (pronunciation_rule_id IS NULL OR pronunciation_rule_id > 0) AND (vocabulary_entry_id IS NULL OR vocabulary_entry_id > 0) AND (vocabulary_sense_id IS NULL OR vocabulary_sense_id > 0) AND (grammar_point_id IS NULL OR grammar_point_id > 0) AND (learning_topic_id IS NULL OR learning_topic_id > 0) AND (reading_passage_id IS NULL OR reading_passage_id > 0) AND (writing_practice_session_id IS NULL OR writing_practice_session_id > 0) AND (handwriting_attempt_id IS NULL OR handwriting_attempt_id > 0) AND (grammar_practice_session_id IS NULL OR grammar_practice_session_id > 0) AND (topic_practice_session_id IS NULL OR topic_practice_session_id > 0) AND (listening_practice_session_id IS NULL OR listening_practice_session_id > 0) AND (reading_practice_session_id IS NULL OR reading_practice_session_id > 0) AND (handwriting_character_id IS NULL OR handwriting_character_id > 0)");
+
+                            t.HasCheckConstraint("ck_lesson_items_paired_version", "(kind IN ('HandwritingPractice','VocabularyStudy')) = (related_source_version IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_lesson_items_position", "position BETWEEN 0 AND 99");
+
+                            t.HasCheckConstraint("ck_lesson_items_source", "(kind IN ('WritingSystemStudy', 'WritingSystemPractice') AND writing_system_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind = 'HandwritingPractice' AND writing_system_id IS NOT NULL AND writing_system_item_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 2)\nOR (kind = 'PronunciationStudy' AND pronunciation_rule_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind = 'VocabularyStudy' AND vocabulary_entry_id IS NOT NULL AND vocabulary_sense_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 2)\nOR (kind IN ('GrammarStudy', 'GrammarPractice') AND grammar_point_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind IN ('LearningTopicStudy', 'LearningTopicPractice', 'ListeningPractice') AND learning_topic_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)\nOR (kind IN ('ReadingStudy', 'ReadingPractice') AND reading_passage_id IS NOT NULL AND num_nonnulls(writing_system_id, writing_system_item_id, pronunciation_rule_id, vocabulary_entry_id, vocabulary_sense_id, grammar_point_id, learning_topic_id, reading_passage_id) = 1)");
+
+                            t.HasCheckConstraint("ck_lesson_items_template", "(kind = 'HandwritingPractice' AND template_id IS NOT NULL AND template_id > 0 AND template_version IS NOT NULL AND template_version > 0)\nOR (kind <> 'HandwritingPractice' AND template_id IS NULL AND template_version IS NULL)");
+
+                            t.HasCheckConstraint("ck_lesson_items_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_lesson_items_versions", "version > 0 AND activity_version > 0 AND source_version > 0 AND (related_source_version IS NULL OR related_source_version > 0)");
+                        });
+                });
+
             modelBuilder.Entity("Domain.LearningProfiles.LearningProfile", b =>
                 {
                     b.Property<long>("Id")
@@ -46450,6 +54277,93 @@ namespace Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_grammar_point_progress_timestamps", "updated_at >= created_at");
 
                             t.HasCheckConstraint("ck_grammar_point_progress_version", "version > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.LearningProgress.LearningLessonProgress", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    b.Property<long>("CompletedSessionCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("completed_session_count");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTimeOffset?>("FirstCompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("first_completed_at");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<DateTimeOffset?>("LastCompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_completed_at");
+
+                    b.Property<string>("LastCompletedContentRevision")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("last_completed_content_revision");
+
+                    b.Property<long?>("LastCompletedLessonVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_completed_lesson_version");
+
+                    b.Property<long>("LearningLessonId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_lesson_id");
+
+                    b.Property<long>("LearningProfileId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("learning_profile_id");
+
+                    b.Property<string>("TargetLanguage")
+                        .IsRequired()
+                        .HasMaxLength(35)
+                        .HasColumnType("character varying(35)")
+                        .HasColumnName("target_language");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LanguageId", "TargetLanguage")
+                        .HasDatabaseName("ix_learning_lesson_progress_language");
+
+                    b.HasIndex("LearningLessonId", "LanguageId")
+                        .HasDatabaseName("ix_learning_lesson_progress_lesson");
+
+                    b.HasIndex("LearningProfileId", "TargetLanguage", "LearningLessonId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_lesson_progress_profile_lesson");
+
+                    b.ToTable("learning_lesson_progress", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_learning_lesson_progress_ids", "id > 0 AND learning_profile_id > 0 AND learning_lesson_id > 0 AND language_id > 0");
+
+                            t.HasCheckConstraint("ck_learning_lesson_progress_timestamps", "updated_at >= created_at");
+
+                            t.HasCheckConstraint("ck_learning_lesson_progress_version", "version > 0");
+
+                            t.HasCheckConstraint("ck_lesson_progress_completion", "(completed_session_count = 0 AND first_completed_at IS NULL AND last_completed_at IS NULL\n    AND last_completed_lesson_version IS NULL AND last_completed_content_revision IS NULL)\nOR (completed_session_count > 0 AND first_completed_at IS NOT NULL AND last_completed_at IS NOT NULL\n    AND first_completed_at <= last_completed_at AND last_completed_at <= updated_at\n    AND last_completed_lesson_version IS NOT NULL AND last_completed_lesson_version > 0\n    AND last_completed_content_revision IS NOT NULL AND last_completed_content_revision ~ '^[0-9a-f]{64}$')");
+
+                            t.HasCheckConstraint("ck_lesson_progress_language", "target_language ~ '^[a-z]{2,8}(-[a-z0-9]{1,8})*$'");
                         });
                 });
 
@@ -46851,6 +54765,9 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnName("version");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LearningProfileId", "LearningTopicId")
+                        .HasName("ak_learning_topic_session_lesson_scope");
 
                     b.HasAlternateKey("Id", "LearningTopicId", "LanguageId")
                         .HasName("ak_topic_practice_sessions_id_topic_language");
@@ -60718,6 +68635,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LearningProfileId", "LearningTopicId")
+                        .HasName("ak_listening_session_lesson_scope");
+
                     b.HasAlternateKey("Id", "LearningTopicId", "LanguageId")
                         .HasName("ak_listening_practice_sessions_id_topic_language");
 
@@ -71776,6 +79696,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasAlternateKey("Id", "ReadingPassageId")
                         .HasName("ak_reading_practice_sessions_id_passage");
+
+                    b.HasAlternateKey("Id", "LearningProfileId", "ReadingPassageId")
+                        .HasName("ak_reading_session_lesson_scope");
 
                     b.HasIndex("LanguageId", "TargetLanguage")
                         .HasDatabaseName("ix_reading_practice_sessions_language");
@@ -129552,6 +137475,9 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Id", "LearningProfileId", "WritingSystemId")
+                        .HasName("ak_writing_system_session_lesson_scope");
+
                     b.HasIndex("WritingSystemId")
                         .HasDatabaseName("ix_ws_practice_sessions_writing_system_id");
 
@@ -137078,6 +145004,102 @@ namespace Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.LearningLessons.LearningLessonSession", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Curriculum.LearningLesson", null)
+                        .WithMany()
+                        .HasForeignKey("LearningLessonId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningLessons.LearningLessonSessionItem", b =>
+                {
+                    b.HasOne("Domain.Handwriting.HandwritingTemplate", null)
+                        .WithMany()
+                        .HasForeignKey("TemplateId", "WritingSystemItemId")
+                        .HasPrincipalKey("Id", "WritingSystemItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.GrammarPractice.GrammarPracticeSession", null)
+                        .WithMany()
+                        .HasForeignKey("GrammarPracticeSessionId", "LearningProfileId", "LanguageId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "LanguageId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_grammar_result");
+
+                    b.HasOne("Domain.Handwriting.HandwritingPracticeAttempt", null)
+                        .WithMany()
+                        .HasForeignKey("HandwritingAttemptId", "LearningProfileId", "WritingSystemId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "WritingSystemId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_handwriting_result");
+
+                    b.HasOne("Domain.Handwriting.HandwritingPracticeCharacter", null)
+                        .WithMany()
+                        .HasForeignKey("HandwritingCharacterId", "HandwritingAttemptId", "TemplateId")
+                        .HasPrincipalKey("Id", "AttemptId", "TemplateId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_handwriting_character");
+
+                    b.HasOne("Domain.ListeningPractice.ListeningPracticeSession", null)
+                        .WithMany()
+                        .HasForeignKey("ListeningPracticeSessionId", "LearningProfileId", "LearningTopicId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "LearningTopicId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_listening_result");
+
+                    b.HasOne("Domain.ReadingPractice.ReadingPracticeSession", null)
+                        .WithMany()
+                        .HasForeignKey("ReadingPracticeSessionId", "LearningProfileId", "ReadingPassageId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "ReadingPassageId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_reading_result");
+
+                    b.HasOne("Domain.LearningTopicPractice.LearningTopicPracticeSession", null)
+                        .WithMany()
+                        .HasForeignKey("TopicPracticeSessionId", "LearningProfileId", "LearningTopicId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "LearningTopicId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_topic_result");
+
+                    b.HasOne("Domain.WritingSystemPractice.WritingSystemPracticeSession", null)
+                        .WithMany()
+                        .HasForeignKey("WritingPracticeSessionId", "LearningProfileId", "WritingSystemId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "WritingSystemId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("fk_lesson_items_writing_result");
+
+                    b.HasOne("Domain.Curriculum.LearningLessonActivity", null)
+                        .WithMany()
+                        .HasForeignKey("LearningLessonActivityId", "LearningLessonId", "LanguageId", "Kind")
+                        .HasPrincipalKey("Id", "LearningLessonId", "LanguageId", "Kind")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningLessons.LearningLessonSession", null)
+                        .WithMany("Items")
+                        .HasForeignKey("SessionId", "LearningProfileId", "LearningLessonId", "LanguageId")
+                        .HasPrincipalKey("Id", "LearningProfileId", "LearningLessonId", "LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.LearningProfiles.LearningProfile", b =>
                 {
                     b.HasOne("Domain.Users.User", null)
@@ -137114,6 +145136,30 @@ namespace Infrastructure.Persistence.Migrations
                     b.HasOne("Domain.LearningProfiles.LearningProfile", null)
                         .WithMany()
                         .HasForeignKey("LearningProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.LearningProgress.LearningLessonProgress", b =>
+                {
+                    b.HasOne("Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "Code")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Curriculum.LearningLesson", null)
+                        .WithMany()
+                        .HasForeignKey("LearningLessonId", "LanguageId")
+                        .HasPrincipalKey("Id", "LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.LearningProfiles.LearningProfile", null)
+                        .WithMany()
+                        .HasForeignKey("LearningProfileId", "TargetLanguage")
+                        .HasPrincipalKey("Id", "TargetLanguage")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -137619,6 +145665,11 @@ namespace Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Domain.Handwriting.HandwritingPracticeAttempt", b =>
                 {
                     b.Navigation("Characters");
+                });
+
+            modelBuilder.Entity("Domain.LearningLessons.LearningLessonSession", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Domain.LearningTopicPractice.LearningTopicPracticeSession", b =>

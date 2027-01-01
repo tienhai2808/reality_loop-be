@@ -1,4 +1,5 @@
 using Domain.Curriculum;
+using Infrastructure.Persistence.Seeding.Curriculum;
 using Domain.Languages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -33,5 +34,6 @@ internal sealed class LearningCourseConfiguration : IEntityTypeConfiguration<Lea
         builder.HasOne<Language>().WithMany().HasForeignKey(x => x.LanguageId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => new { x.LanguageId, x.Code }).IsUnique().HasDatabaseName("ux_learning_courses_language_code");
         builder.HasIndex(x => new { x.LanguageId, x.SortOrder, x.Id }).HasDatabaseName("ix_learning_courses_language_order_id");
+        builder.HasData(CurriculumSeedData.Courses);
     }
 }

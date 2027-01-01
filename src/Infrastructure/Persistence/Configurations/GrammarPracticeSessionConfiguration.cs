@@ -57,5 +57,6 @@ internal sealed class GrammarPracticeSessionConfiguration : IEntityTypeConfigura
             .HasDatabaseName("ix_grammar_practice_sessions_profile_id_id");
         builder.HasIndex(x => x.LanguageId).HasDatabaseName("ix_grammar_practice_sessions_language");
         builder.HasIndex(x => x.GrammarPointId).HasDatabaseName("ix_grammar_practice_sessions_point");
+        builder.HasAlternateKey(x => new { x.Id, x.LearningProfileId, x.LanguageId }).HasName("ak_grammar_session_lesson_scope");
     }
 }

@@ -475,7 +475,12 @@ riêng (0–1023). User-secrets chỉ là nguồn cấu hình cho development.
 
 ## Tài liệu chi tiết
 
+- [API học theo lộ trình và ghép FE](docs/learning-lessons-api.md) gồm bắt đầu/tiếp tục phiên, receipt hoạt động, progress, bài kế tiếp, Today và xử lý concurrency.
+
+- [Model phiên học và tiến độ bài học](docs/learning-lessons-model.md) gồm snapshot, receipt kết quả module, ownership FK, concurrency và migration.
+
 - [API lộ trình học và tích hợp FE](docs/curriculum-api.md) gồm tám GET, publication/locale, nguồn activity, trạng thái khả dụng và điều hướng sang module hiện có.
+- [Lộ trình nhập môn Nhật/Đức và cách chạy seed](docs/curriculum-seed.md)
 - [Model và DB lộ trình học](docs/curriculum-model.md) gồm course/unit/lesson/activity, bản dịch, typed source FK, publication, migration và lệnh backend.
 
 - [API luyện đọc và tiến độ cho FE](docs/reading-practice-api.md) gồm phát/resume/chấm bài, lịch sử, transaction/CAS, Today và lệnh backend.

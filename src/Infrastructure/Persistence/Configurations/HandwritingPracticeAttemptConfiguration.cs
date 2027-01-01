@@ -40,5 +40,6 @@ internal sealed class HandwritingPracticeAttemptConfiguration : IEntityTypeConfi
         builder.HasIndex(x => new { x.LearningProfileId, x.Id }).IsDescending(false, true)
             .HasDatabaseName("ix_handwriting_attempts_profile_id_id");
         builder.HasIndex(x => x.WritingSystemId).HasDatabaseName("ix_handwriting_attempts_writing_system_id");
+        builder.HasAlternateKey(x => new { x.Id, x.LearningProfileId, x.WritingSystemId }).HasName("ak_handwriting_attempt_lesson_scope");
     }
 }

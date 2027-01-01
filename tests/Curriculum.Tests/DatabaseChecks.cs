@@ -39,6 +39,7 @@ internal static class DatabaseChecks
         if (await Scalar("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'") != 0)
             throw new InvalidOperationException("Use an empty isolated curriculum_tests database.");
         const string previous = "20261220030238_AddReadingPracticeAndProgress";
+        const string structure = "20261220102515_AddLearningCurriculum";
         var migrator = db.GetService<IMigrator>();
         await migrator.MigrateAsync(previous);
         var now = DomainChecks.Now.ToUniversalTime();
@@ -56,7 +57,7 @@ internal static class DatabaseChecks
         await db.SaveChangesAsync(); db.ChangeTracker.Clear();
         var baselineTables = await ExistingTables(connection);
         var oldFingerprint = await Fingerprint(connection, baselineTables);
-        await migrator.MigrateAsync();
+        await migrator.MigrateAsync(structure);
         Check.That(oldFingerprint == await Fingerprint(connection, baselineTables), "Up preserves every existing user/profile/content/audio/history table byte-for-byte.");
         Check.That(await db.LearningCourses.CountAsync() == 0 && await db.LearningLessonActivities.CountAsync() == 0, "The catalog schema starts empty.");
         var course = LearningCourse.Create(80000, ja.Id, "intro", "入門", "基本を学ぶ。", false, 0, now);
@@ -180,7 +181,7 @@ internal static class DatabaseChecks
             "Empty Down removes only the seven tables and preserves every prior data table.");
         Check.That(await Scalar("SELECT count(*) FROM pg_constraint WHERE conname IN ('ak_writing_systems_id_language','ak_writing_system_items_id_system','ak_pronunciation_rules_id_language','ak_vocabulary_senses_id_entry','ak_grammar_points_id_language')") == 0,
             "Down removes only its five added source keys.");
-        await migrator.MigrateAsync(); await migrator.MigrateAsync();
+        await migrator.MigrateAsync(structure); await migrator.MigrateAsync(structure);
         Check.That(!db.Database.HasPendingModelChanges() && await db.LearningCourses.CountAsync() == 0 && oldFingerprint == await Fingerprint(connection, baselineTables), "Reapply is deterministic and source/history data remains intact.");
     }
 

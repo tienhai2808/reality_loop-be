@@ -84,5 +84,6 @@ internal sealed class ReadingPracticeSessionConfiguration : IEntityTypeConfigura
             .HasDatabaseName("ix_reading_practice_sessions_profile_passage_history");
         builder.HasIndex(x => new { x.LanguageId, x.TargetLanguage }).HasDatabaseName("ix_reading_practice_sessions_language");
         builder.HasIndex(x => new { x.ReadingPassageId, x.LanguageId }).HasDatabaseName("ix_reading_practice_sessions_passage");
+        builder.HasAlternateKey(x => new { x.Id, x.LearningProfileId, x.ReadingPassageId }).HasName("ak_reading_session_lesson_scope");
     }
 }

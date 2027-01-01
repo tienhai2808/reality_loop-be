@@ -1,4 +1,5 @@
 using Domain.Curriculum;
+using Domain.LearningLessons;
 using Infrastructure.Persistence.Entities;
 using Domain.Users;
 using Domain.AI;
@@ -32,6 +33,10 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<AiConnectionCreation> AiConnectionCreations => Set<AiConnectionCreation>();
     public DbSet<LearningProfile> LearningProfiles => Set<LearningProfile>();
     public DbSet<LearningProfileSelection> LearningProfileSelections => Set<LearningProfileSelection>();
+
+    public DbSet<LearningLessonSession> LearningLessonSessions => Set<LearningLessonSession>();
+    public DbSet<LearningLessonSessionItem> LearningLessonSessionItems => Set<LearningLessonSessionItem>();
+    public DbSet<LearningLessonProgress> LearningLessonProgress => Set<LearningLessonProgress>();
 
     public DbSet<LearningCourse> LearningCourses => Set<LearningCourse>();
     public DbSet<LearningCourseTranslation> LearningCourseTranslations => Set<LearningCourseTranslation>();

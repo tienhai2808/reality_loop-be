@@ -2,7 +2,7 @@
 
 Module Curriculum tổ chức nội dung học theo chuỗi LearningCourse → LearningUnit → LearningLesson → LearningLessonActivity. Một activity tham chiếu nội dung của module nguồn. Khóa học thuộc một language và mọi node con cùng ngôn ngữ đó.
 
-Phạm vi bước này gồm bốn entity cấu trúc, ba entity dịch, enum, input nguồn có kiểm soát, EF mappings, constraints/index, migration và kiểm thử. Catalog khởi tạo rỗng để biên soạn lộ trình phù hợp nội dung nguồn. API khám phá lộ trình và nguồn hoạt động được mô tả trong [curriculum-api.md](curriculum-api.md). Lượt học và tiến độ cá nhân thuộc bước tích hợp tiếp theo.
+Phạm vi bước này gồm bốn entity cấu trúc, ba entity dịch, enum, input nguồn có kiểm soát, EF mappings, constraints/index, migration và kiểm thử. Migration cấu trúc khởi tạo catalog rỗng; migration `20261231032221_SeedIntroductoryCurriculum` sau đó bổ sung hai lộ trình nhập môn Nhật/Đức, 16 unit, 49 lesson và 337 activity. Xem [dữ liệu và triển khai seed](curriculum-seed.md). API khám phá lộ trình và nguồn hoạt động được mô tả trong [curriculum-api.md](curriculum-api.md). Lượt học, receipt kết quả module, tiến độ cá nhân và Today được mô tả trong [learning-lessons-api.md](learning-lessons-api.md).
 
 ## Bố cục code
 
@@ -204,3 +204,5 @@ Ngày 2026-12-20 trên PostgreSQL17 cô lập.
 Hai helper fingerprint của test migration Reading/ReadingPractice được cập nhật để giữ cố định danh sách bảng ở baseline trước migration. Mỗi lần đối chiếu tiếp tục kiểm tra đầy đủ các bảng đó khi những migration mới thêm bảng khác.
 
 Kiểm tra hồi quy bổ sung trên Domain/scoring/scheduler gồm Grammar7484, Handwriting81 và VocabularyLearning63 kiểm tra đều qua. Các lượt này chạy chế độ Domain của từng suite. Build cuối toàn solution có0 lỗi, với warning NU1903 và NU1900 đã ghi nhận ở trên.
+
+Kết quả kiểm thử sau migration seed và cơ chế bảo vệ rollback dữ liệu nhập môn nằm trong [curriculum-seed.md](curriculum-seed.md).
